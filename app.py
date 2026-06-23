@@ -317,13 +317,19 @@ with st.expander("Loaded Cell Profile Data (SOC vs DCIR)"):
 fig, axes = plt.subplots(3, 1, figsize=(11, 9), sharex=True)
 fig.suptitle("Parallel Pack: Current Sharing & SOC Divergence", fontsize=14)
 
-# Dynamically scale y-axis to data range with 10% margin
+# Dynamically scale y-axis to data range with 10% margin, including reference line
 ia_min, ia_max = min(ia_trace), max(ia_trace)
+ia_ref = ia_1c if current_mode == "Discharge" else -ia_1c
+ia_min = min(ia_min, ia_ref)
+ia_max = max(ia_max, ia_ref)
 ia_margin = (ia_max - ia_min) * 0.1 if (ia_max - ia_min) > 1e-6 else 1.0
 ia_y_min = ia_min - ia_margin
 ia_y_max = ia_max + ia_margin
 
 ib_min, ib_max = min(ib_trace), max(ib_trace)
+ib_ref = ib_1c if current_mode == "Discharge" else -ib_1c
+ib_min = min(ib_min, ib_ref)
+ib_max = max(ib_max, ib_ref)
 ib_margin = (ib_max - ib_min) * 0.1 if (ib_max - ib_min) > 1e-6 else 1.0
 ib_y_min = ib_min - ib_margin
 ib_y_max = ib_max + ib_margin
