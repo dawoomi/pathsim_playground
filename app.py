@@ -317,17 +317,34 @@ with st.expander("Loaded Cell Profile Data (SOC vs DCIR)"):
 fig, axes = plt.subplots(3, 1, figsize=(11, 9), sharex=True)
 fig.suptitle("Parallel Pack: Current Sharing & SOC Divergence", fontsize=14)
 
+# Dynamically scale y-axis to data range with 10% margin
+ia_min, ia_max = min(ia_trace), max(ia_trace)
+ia_margin = (ia_max - ia_min) * 0.1 if (ia_max - ia_min) > 1e-6 else 1.0
+ia_y_min = ia_min - ia_margin
+ia_y_max = ia_max + ia_margin
+
+ib_min, ib_max = min(ib_trace), max(ib_trace)
+ib_margin = (ib_max - ib_min) * 0.1 if (ib_max - ib_min) > 1e-6 else 1.0
+ib_y_min = ib_min - ib_margin
+ib_y_max = ib_max + ib_margin
+
 axes[0].plot(time_trace, ia_trace, color="tab:red", linewidth=2, label="Cell A")
-axes[0].axhline(ia_1c, color="tab:red", linestyle="--", linewidth=1.2, alpha=0.7, label=f"1C (+{ia_1c:.2f}A)")
-axes[0].axhline(-ia_1c, color="tab:red", linestyle=":", linewidth=1.0, alpha=0.6, label=f"-1C (-{ia_1c:.2f}A)")
+if current_mode == "Discharge":
+    axes[0].axhline(ia_1c, color="tab:red", linestyle="--", linewidth=1.2, alpha=0.7, label=f"1C (+{ia_1c:.2f}A)")
+else:
+    axes[0].axhline(-ia_1c, color="tab:red", linestyle=":", linewidth=1.0, alpha=0.6, label=f"-1C (-{ia_1c:.2f}A)")
 axes[0].set_ylabel("Cell A Current [A]")
+axes[0].set_ylim(ia_y_min, ia_y_max)
 axes[0].grid(True, alpha=0.4)
 axes[0].legend(fontsize=8, loc="upper right")
 
 axes[1].plot(time_trace, ib_trace, color="tab:blue", linewidth=2, label="Cell B")
-axes[1].axhline(ib_1c, color="tab:blue", linestyle="--", linewidth=1.2, alpha=0.7, label=f"1C (+{ib_1c:.2f}A)")
-axes[1].axhline(-ib_1c, color="tab:blue", linestyle=":", linewidth=1.0, alpha=0.6, label=f"-1C (-{ib_1c:.2f}A)")
+if current_mode == "Discharge":
+    axes[1].axhline(ib_1c, color="tab:blue", linestyle="--", linewidth=1.2, alpha=0.7, label=f"1C (+{ib_1c:.2f}A)")
+else:
+    axes[1].axhline(-ib_1c, color="tab:blue", linestyle=":", linewidth=1.0, alpha=0.6, label=f"-1C (-{ib_1c:.2f}A)")
 axes[1].set_ylabel("Cell B Current [A]")
+axes[1].set_ylim(ib_y_min, ib_y_max)
 axes[1].grid(True, alpha=0.4)
 axes[1].legend(fontsize=8, loc="upper right")
 
