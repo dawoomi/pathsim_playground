@@ -15,7 +15,10 @@ st.set_page_config(page_title="Parallel Pack S1", layout="wide")
 st.title("Mixed Cell Pack Design (Parallel) - S1")
 
 st.sidebar.header("Simulation Parameters")
-pack_current = st.sidebar.slider("Pack Current [A]", -20.0, 20.0, 8.0, 0.5)
+current_mode = st.sidebar.radio("Pack Current Direction", ["Discharge", "Charge"], horizontal=True)
+pack_current_mA = st.sidebar.slider("Pack Current Magnitude [mA]", 0, 20000, 8000, 50)
+pack_current = (pack_current_mA / 1000.0) * (1.0 if current_mode == "Discharge" else -1.0)
+st.sidebar.caption(f"Applied Pack Current: {pack_current:+.3f} A ({pack_current_mA} mA)")
 cellA_profile_name = st.sidebar.selectbox("Cell A Profile", get_profile_names(), index=0)
 cellB_profile_name = st.sidebar.selectbox("Cell B Profile", get_profile_names(), index=1)
 
@@ -45,11 +48,27 @@ cellA_capacity_ah = float(cellA_profile["capacity_ah"])
 cellB_capacity_ah = float(cellB_profile["capacity_ah"])
 cellA_capacity_mah = cellA_capacity_ah * 1000.0
 cellB_capacity_mah = cellB_capacity_ah * 1000.0
+pack_capacity_ah = cellA_capacity_ah + cellB_capacity_ah
+pack_capacity_mah = pack_capacity_ah * 1000.0
+pack_1c_current_a = pack_capacity_ah
+pack_c_rate = (pack_current / pack_1c_current_a) if pack_1c_current_a > 1e-12 else 0.0
+
+# Directional available charge reference from initial SOC (ideal Ah, before cutoff effects).
+if current_mode == "Discharge":
+    available_pack_ah = (cellA_capacity_ah * initial_soc_a_pct / 100.0) + (cellB_capacity_ah * initial_soc_b_pct / 100.0)
+else:
+    available_pack_ah = (cellA_capacity_ah * (100.0 - initial_soc_a_pct) / 100.0) + (cellB_capacity_ah * (100.0 - initial_soc_b_pct) / 100.0)
+available_pack_mah = available_pack_ah * 1000.0
 cellA_dcir_table = list(cellA_profile["soc_dcir_ohm"])
 cellB_dcir_table = list(cellB_profile["soc_dcir_ohm"])
 
 st.sidebar.caption(f"Cell A Capacity Auto-Loaded: {cellA_capacity_mah:.0f} mAh")
 st.sidebar.caption(f"Cell B Capacity Auto-Loaded: {cellB_capacity_mah:.0f} mAh")
+st.sidebar.markdown("**Pack Capacity Reference**")
+st.sidebar.caption(f"Nominal Pack Capacity (A+B): {pack_capacity_ah:.3f} Ah ({pack_capacity_mah:.0f} mAh)")
+st.sidebar.caption(f"Pack 1C Current: {pack_1c_current_a:.3f} A")
+st.sidebar.caption(f"Applied Pack C-rate: {pack_c_rate:+.3f} C")
+st.sidebar.caption(f"Initial available ({current_mode}) charge: {available_pack_ah:.3f} Ah ({available_pack_mah:.0f} mAh)")
 
 # Calculate initial DCIR at initial SOC for display
 cellA_preview_model = LookupCellModel(
@@ -270,10 +289,18 @@ col5, col6 = st.columns(2)
 col5.metric("Final Cell A Current [A]", f"{ia_final:.3f}")
 col6.metric("Final Cell B Current [A]", f"{ib_final:.3f}")
 st.caption(f"Final C-rate (A/B): {ca_rate:.2f}C / {cb_rate:.2f}C")
+st.caption(f"Applied pack current: {pack_current:+.3f} A ({pack_current_mA} mA), mode={current_mode}")
+st.caption(f"Pack 1C reference: {pack_1c_current_a:.3f} A for nominal {pack_capacity_ah:.3f} Ah -> applied {pack_c_rate:+.3f} C")
 
 st.caption(
     f"1C 기준: Cell A = {ia_1c:.3f} A ({cellA_profile_name}, {cellA_capacity_mah:.0f} mAh, +{cellA_resistance_mOhm} mOhm offset), "
     f"Cell B = {ib_1c:.3f} A ({cellB_profile_name}, {cellB_capacity_mah:.0f} mAh, +{cellB_resistance_mOhm} mOhm offset)."
+)
+
+st.caption(
+    "Why current change may look small near 1C: This model is linear for current split "
+    "(IA/Ipack = RB/(RA+RB), IB/Ipack = RA/(RA+RB)). Changing |Ipack| mainly scales time-to-end and I^2R loss, "
+    "while split ratio is mostly set by resistance difference."
 )
 
 with st.expander("Loaded Cell Profile Data (SOC vs DCIR)"):
