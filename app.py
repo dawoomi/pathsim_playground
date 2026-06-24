@@ -16,9 +16,7 @@ st.title("Mixed Cell Pack Design (Parallel) - S1")
 
 st.sidebar.header("Simulation Parameters")
 current_mode = st.sidebar.radio("Pack Current Direction", ["Discharge", "Charge"], horizontal=True)
-pack_current_mA = st.sidebar.slider("Pack Current Magnitude [mA]", 0, 20000, 8000, 50)
-pack_current = (pack_current_mA / 1000.0) * (1.0 if current_mode == "Discharge" else -1.0)
-st.sidebar.caption(f"Applied Pack Current: {pack_current:+.3f} A ({pack_current_mA} mA)")
+pack_c_rate_magnitude = st.sidebar.slider("Pack Current Magnitude [C-rate]", 0.0, 3.0, 1.0, 0.01)
 cellA_profile_name = st.sidebar.selectbox("Cell A Profile", get_profile_names(), index=0)
 cellB_profile_name = st.sidebar.selectbox("Cell B Profile", get_profile_names(), index=1)
 
@@ -51,7 +49,9 @@ cellB_capacity_mah = cellB_capacity_ah * 1000.0
 pack_capacity_ah = cellA_capacity_ah + cellB_capacity_ah
 pack_capacity_mah = pack_capacity_ah * 1000.0
 pack_1c_current_a = pack_capacity_ah
-pack_c_rate = (pack_current / pack_1c_current_a) if pack_1c_current_a > 1e-12 else 0.0
+pack_c_rate = pack_c_rate_magnitude * (1.0 if current_mode == "Discharge" else -1.0)
+pack_current = pack_c_rate * pack_1c_current_a
+pack_current_mA = int(round(pack_current * 1000.0))
 
 # Directional available charge reference from initial SOC (ideal Ah, before cutoff effects).
 if current_mode == "Discharge":
@@ -68,6 +68,7 @@ st.sidebar.markdown("**Pack Capacity Reference**")
 st.sidebar.caption(f"Nominal Pack Capacity (A+B): {pack_capacity_ah:.3f} Ah ({pack_capacity_mah:.0f} mAh)")
 st.sidebar.caption(f"Pack 1C Current: {pack_1c_current_a:.3f} A")
 st.sidebar.caption(f"Applied Pack C-rate: {pack_c_rate:+.3f} C")
+st.sidebar.caption(f"Applied Pack Current: {pack_current:+.3f} A ({pack_current_mA:+d} mA)")
 st.sidebar.caption(f"Initial available ({current_mode}) charge: {available_pack_ah:.3f} Ah ({available_pack_mah:.0f} mAh)")
 
 # Calculate initial DCIR at initial SOC for display
@@ -215,6 +216,12 @@ ia_1c = float(cellA_capacity_ah)
 ib_1c = float(cellB_capacity_ah)
 ca_rate = ia_final / ia_1c
 cb_rate = ib_final / ib_1c
+ca_trace = [ia / ia_1c for ia in ia_trace]
+cb_trace = [ib / ib_1c for ib in ib_trace]
+peak_ca_rate = max(abs(x) for x in ca_trace)
+peak_cb_rate = max(abs(x) for x in cb_trace)
+avg_ca_rate = sum(abs(x) for x in ca_trace) / len(ca_trace)
+avg_cb_rate = sum(abs(x) for x in cb_trace) / len(cb_trace)
 
 # Offset-only thermal loss metrics (designer trade-off): P_loss = I^2 * R_offset
 p_loss_a_trace = [(ia * ia) * cellA_resistance for ia in ia_trace]
@@ -289,8 +296,17 @@ col5, col6 = st.columns(2)
 col5.metric("Final Cell A Current [A]", f"{ia_final:.3f}")
 col6.metric("Final Cell B Current [A]", f"{ib_final:.3f}")
 st.caption(f"Final C-rate (A/B): {ca_rate:.2f}C / {cb_rate:.2f}C")
-st.caption(f"Applied pack current: {pack_current:+.3f} A ({pack_current_mA} mA), mode={current_mode}")
+st.caption(f"Applied pack current: {pack_current:+.3f} A ({pack_current_mA:+d} mA), mode={current_mode}")
 st.caption(f"Pack 1C reference: {pack_1c_current_a:.3f} A for nominal {pack_capacity_ah:.3f} Ah -> applied {pack_c_rate:+.3f} C")
+
+st.markdown("---")
+st.subheader("C-rate Summary")
+scol1, scol2, scol3, scol4 = st.columns(4)
+scol1.metric("Peak Cell A C-rate", f"{peak_ca_rate:.3f}C")
+scol2.metric("Peak Cell B C-rate", f"{peak_cb_rate:.3f}C")
+scol3.metric("Average Cell A C-rate", f"{avg_ca_rate:.3f}C")
+scol4.metric("Average Cell B C-rate", f"{avg_cb_rate:.3f}C")
+st.caption(f"Cell A: {ca_rate:.2f}C ({ia_final:.2f}A) | Cell B: {cb_rate:.2f}C ({ib_final:.2f}A)")
 
 st.caption(
     f"1C 기준: Cell A = {ia_1c:.3f} A ({cellA_profile_name}, {cellA_capacity_mah:.0f} mAh, +{cellA_resistance_mOhm} mOhm offset), "
@@ -317,40 +333,57 @@ with st.expander("Loaded Cell Profile Data (SOC vs DCIR)"):
 fig, axes = plt.subplots(3, 1, figsize=(11, 9), sharex=True)
 fig.suptitle("Parallel Pack: Current Sharing & SOC Divergence", fontsize=14)
 
-# Dynamically scale y-axis to data range with 10% margin, including reference line
-ia_min, ia_max = min(ia_trace), max(ia_trace)
-ia_ref = ia_1c if current_mode == "Discharge" else -ia_1c
-ia_min = min(ia_min, ia_ref)
-ia_max = max(ia_max, ia_ref)
-ia_margin = (ia_max - ia_min) * 0.1 if (ia_max - ia_min) > 1e-6 else 1.0
-ia_y_min = ia_min - ia_margin
-ia_y_max = ia_max + ia_margin
+# Dynamically scale y-axis around 1C and the actual C-rate trace for readability.
+rate_sign = 1.0 if current_mode == "Discharge" else -1.0
+rate_ref = 1.0 * rate_sign
 
-ib_min, ib_max = min(ib_trace), max(ib_trace)
-ib_ref = ib_1c if current_mode == "Discharge" else -ib_1c
-ib_min = min(ib_min, ib_ref)
-ib_max = max(ib_max, ib_ref)
-ib_margin = (ib_max - ib_min) * 0.1 if (ib_max - ib_min) > 1e-6 else 1.0
-ib_y_min = ib_min - ib_margin
-ib_y_max = ib_max + ib_margin
+ca_dev = max(abs(x - rate_ref) for x in ca_trace)
+ca_span = max(ca_dev * 1.25, 0.05)
+ca_y_min = rate_ref - ca_span
+ca_y_max = rate_ref + ca_span
 
-axes[0].plot(time_trace, ia_trace, color="tab:red", linewidth=2, label="Cell A")
-if current_mode == "Discharge":
-    axes[0].axhline(ia_1c, color="tab:red", linestyle="--", linewidth=1.2, alpha=0.7, label=f"1C (+{ia_1c:.2f}A)")
-else:
-    axes[0].axhline(-ia_1c, color="tab:red", linestyle=":", linewidth=1.0, alpha=0.6, label=f"-1C (-{ia_1c:.2f}A)")
-axes[0].set_ylabel("Cell A Current [A]")
-axes[0].set_ylim(ia_y_min, ia_y_max)
+cb_dev = max(abs(x - rate_ref) for x in cb_trace)
+cb_span = max(cb_dev * 1.25, 0.05)
+cb_y_min = rate_ref - cb_span
+cb_y_max = rate_ref + cb_span
+
+axes[0].plot(
+    time_trace,
+    ca_trace,
+    color="tab:red",
+    linewidth=2,
+    label=f"Cell A ({ca_rate:.2f}C, {ia_final:.2f}A)",
+)
+axes[0].axhline(
+    rate_ref,
+    color="tab:red",
+    linestyle="--",
+    linewidth=1.2,
+    alpha=0.65,
+    label="1C",
+)
+axes[0].set_ylabel("Cell A C-rate")
+axes[0].set_ylim(ca_y_min, ca_y_max)
 axes[0].grid(True, alpha=0.4)
 axes[0].legend(fontsize=8, loc="upper right")
 
-axes[1].plot(time_trace, ib_trace, color="tab:blue", linewidth=2, label="Cell B")
-if current_mode == "Discharge":
-    axes[1].axhline(ib_1c, color="tab:blue", linestyle="--", linewidth=1.2, alpha=0.7, label=f"1C (+{ib_1c:.2f}A)")
-else:
-    axes[1].axhline(-ib_1c, color="tab:blue", linestyle=":", linewidth=1.0, alpha=0.6, label=f"-1C (-{ib_1c:.2f}A)")
-axes[1].set_ylabel("Cell B Current [A]")
-axes[1].set_ylim(ib_y_min, ib_y_max)
+axes[1].plot(
+    time_trace,
+    cb_trace,
+    color="tab:blue",
+    linewidth=2,
+    label=f"Cell B ({cb_rate:.2f}C, {ib_final:.2f}A)",
+)
+axes[1].axhline(
+    rate_ref,
+    color="tab:blue",
+    linestyle="--",
+    linewidth=1.2,
+    alpha=0.65,
+    label="1C",
+)
+axes[1].set_ylabel("Cell B C-rate")
+axes[1].set_ylim(cb_y_min, cb_y_max)
 axes[1].grid(True, alpha=0.4)
 axes[1].legend(fontsize=8, loc="upper right")
 
