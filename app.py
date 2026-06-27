@@ -1,6 +1,8 @@
 """Main Streamlit app for S1 parallel-pack current sharing visualization."""
 
 from datetime import datetime
+import pickle
+import os
 
 import streamlit as st
 import matplotlib.pyplot as plt
@@ -9,6 +11,7 @@ from pathsim import Connection
 
 from cell_profiles import CELL_PROFILES, get_profile_names
 from cell_model import LookupCellModel
+from pybamm_cell_model import PyBaMMCellModel
 from current_block import CurrentSource
 from parallel_pack_block import ParallelPackBlock
 from simulation_engine import run_simulation
@@ -20,8 +23,30 @@ st.title("Mixed Cell Pack Design (Parallel) - S1")
 st.sidebar.header("Simulation Parameters")
 current_mode = st.sidebar.radio("Pack Current Direction", ["Discharge", "Charge"], horizontal=True)
 pack_c_rate_magnitude = st.sidebar.slider("Pack Current Magnitude [C-rate]", 0.0, 3.0, 1.0, 0.01)
-cellA_profile_name = st.sidebar.selectbox("Cell A Profile", get_profile_names(), index=0)
-cellB_profile_name = st.sidebar.selectbox("Cell B Profile", get_profile_names(), index=1)
+cell_model_backend = st.sidebar.selectbox(
+    "Cell Model Backend",
+    ["LookupCellModel", "PyBaMM DFN (Chen2020)"],
+    index=0,
+)
+
+_dfn_mode = (cell_model_backend == "PyBaMM DFN (Chen2020)")
+
+if _dfn_mode:
+    # DFN uses Chen2020 (NCM) built-in parameters — profile selection does not apply
+    st.sidebar.info(
+        "DFN mode: Cell chemistry is **Chen2020 (NCM, 4.2V)**.\n"
+        "Cell profiles (LCO, 4.4V) are ignored.\n"
+        "Capacity is set below."
+    )
+    cellA_profile_name = "Mahimahi_T_25C"  # cosmetic only — not used for DFN electrochemistry
+    cellB_profile_name = "Cos_25C"
+    dfn_cellA_capacity_ah = st.sidebar.number_input("Cell A Capacity [Ah] (DFN)", min_value=0.1, max_value=20.0, value=3.0, step=0.1)
+    dfn_cellB_capacity_ah = st.sidebar.number_input("Cell B Capacity [Ah] (DFN)", min_value=0.1, max_value=20.0, value=2.7, step=0.1)
+else:
+    cellA_profile_name = st.sidebar.selectbox("Cell A Profile", get_profile_names(), index=0)
+    cellB_profile_name = st.sidebar.selectbox("Cell B Profile", get_profile_names(), index=1)
+    dfn_cellA_capacity_ah = None
+    dfn_cellB_capacity_ah = None
 
 # Resistance offsets (added to profile DCIR)
 cellA_resistance_mOhm = st.sidebar.slider("Cell A Additional Resistance Offset [mOhm]", 0, 200, 0, 1)
@@ -105,6 +130,19 @@ else:
     cycle_window_start = 1
     cycle_window_end = max(1, viewer_max_cycles)
 
+if cell_model_backend == "PyBaMM DFN (Chen2020)":
+    st.sidebar.markdown("**DFN Validation**")
+    run_dfn_sensitivity_test = st.sidebar.checkbox("Run DFN Sensitivity Test", value=False)
+    dfn_cell_b_ambient_temp_k = st.sidebar.slider("Cell B DFN Ambient Temperature [K]", 273.15, 353.15, 333.15, 0.5)
+    current_sharing_source = st.sidebar.radio(
+        "Current Sharing Source",
+        ["Placeholder Resistance", "DFN Effective Resistance"],
+    )
+else:
+    run_dfn_sensitivity_test = False
+    dfn_cell_b_ambient_temp_k = 298.15
+    current_sharing_source = "Placeholder Resistance"
+
 st.sidebar.markdown("**Simulation Execution**")
 run_simulation_clicked = st.sidebar.button("Run Simulation", type="primary")
 
@@ -114,8 +152,13 @@ cellB_profile = CELL_PROFILES[cellB_profile_name]
 
 cellA_resistance = cellA_resistance_mOhm / 1000.0  # mOhm -> Ohm
 cellB_resistance = cellB_resistance_mOhm / 1000.0  # mOhm -> Ohm
-cellA_capacity_ah = float(cellA_profile["capacity_ah"])
-cellB_capacity_ah = float(cellB_profile["capacity_ah"])
+# DFN mode: use user-specified capacity (Chen2020 NCM); LookupModel: use profile capacity (LCO)
+if _dfn_mode:
+    cellA_capacity_ah = float(dfn_cellA_capacity_ah)
+    cellB_capacity_ah = float(dfn_cellB_capacity_ah)
+else:
+    cellA_capacity_ah = float(cellA_profile["capacity_ah"])
+    cellB_capacity_ah = float(cellB_profile["capacity_ah"])
 cellA_capacity_mah = cellA_capacity_ah * 1000.0
 cellB_capacity_mah = cellB_capacity_ah * 1000.0
 pack_capacity_ah = cellA_capacity_ah + cellB_capacity_ah
@@ -143,25 +186,76 @@ st.sidebar.caption(f"Applied Pack C-rate: {pack_c_rate:+.3f} C")
 st.sidebar.caption(f"Applied Pack Current: {pack_current:+.3f} A ({pack_current_mA:+d} mA)")
 st.sidebar.caption(f"Initial available ({current_mode}) charge: {available_pack_ah:.3f} Ah ({available_pack_mah:.0f} mAh)")
 
-# Calculate initial DCIR at initial SOC for display
-cellA_preview_model = LookupCellModel(
-    capacity_ah=cellA_capacity_ah,
-    initial_soc_pct=initial_soc_a_pct,
-    resistance_offset_ohm=cellA_resistance,
-    soc_dcir_table=cellA_dcir_table,
-)
-cellB_preview_model = LookupCellModel(
-    capacity_ah=cellB_capacity_ah,
-    initial_soc_pct=initial_soc_b_pct,
-    resistance_offset_ohm=cellB_resistance,
-    soc_dcir_table=cellB_dcir_table,
-)
+if cell_model_backend == "PyBaMM DFN (Chen2020)":
+    st.markdown("---")
+    st.subheader("PyBaMM Backend: Profile Parameter Mapping")
+    st.caption("When backend is PyBaMM DFN (Chen2020), the following profile fields are used or ignored.")
+
+    st.table(
+        [
+            {
+                "Profile Field": "name",
+                "Cell A": "ignored (display label only)",
+                "Cell B": "ignored (display label only)",
+            },
+            {
+                "Profile Field": "capacity_ah",
+                "Cell A": "used -> capacity_ah",
+                "Cell B": "used -> capacity_ah",
+            },
+            {
+                "Profile Field": "soc_dcir_ohm",
+                "Cell A": "ignored",
+                "Cell B": "ignored",
+            },
+        ]
+    )
+
+    st.caption("Exact constructor path used for PyBaMMCellModel")
+    st.code(
+        "\n".join(
+            [
+                f"cellA_model = PyBaMMCellModel(capacity_ah={cellA_capacity_ah:.6f}, initial_soc_pct={initial_soc_a_pct:.1f}, resistance_offset_ohm={cellA_resistance:.6f}, parameter_set=\"Chen2020\")",
+                f"cellB_model = PyBaMMCellModel(capacity_ah={cellB_capacity_ah:.6f}, initial_soc_pct={initial_soc_b_pct:.1f}, resistance_offset_ohm={cellB_resistance:.6f}, parameter_set=\"Chen2020\")",
+            ]
+        ),
+        language="python",
+    )
+
+# Calculate initial resistance components for display
+if cell_model_backend == "LookupCellModel":
+    cellA_preview_model = LookupCellModel(
+        capacity_ah=cellA_capacity_ah,
+        initial_soc_pct=initial_soc_a_pct,
+        resistance_offset_ohm=cellA_resistance,
+        soc_dcir_table=cellA_dcir_table,
+    )
+    cellB_preview_model = LookupCellModel(
+        capacity_ah=cellB_capacity_ah,
+        initial_soc_pct=initial_soc_b_pct,
+        resistance_offset_ohm=cellB_resistance,
+        soc_dcir_table=cellB_dcir_table,
+    )
+else:
+    cellA_preview_model = PyBaMMCellModel(
+        capacity_ah=cellA_capacity_ah,
+        initial_soc_pct=initial_soc_a_pct,
+        resistance_offset_ohm=cellA_resistance,
+        parameter_set="Chen2020",
+    )
+    cellB_preview_model = PyBaMMCellModel(
+        capacity_ah=cellB_capacity_ah,
+        initial_soc_pct=initial_soc_b_pct,
+        resistance_offset_ohm=cellB_resistance,
+        parameter_set="Chen2020",
+    )
+
 initial_total_a_mohm = cellA_preview_model.get_resistance() * 1000.0
 initial_total_b_mohm = cellB_preview_model.get_resistance() * 1000.0
-initial_dcir_a = initial_total_a_mohm - cellA_resistance_mOhm
-initial_dcir_b = initial_total_b_mohm - cellB_resistance_mOhm
-total_r_a = cellA_resistance_mOhm + initial_dcir_a
-total_r_b = cellB_resistance_mOhm + initial_dcir_b
+initial_model_r_a = initial_total_a_mohm - cellA_resistance_mOhm
+initial_model_r_b = initial_total_b_mohm - cellB_resistance_mOhm
+total_r_a = initial_total_a_mohm
+total_r_b = initial_total_b_mohm
 
 st.markdown("---")
 st.subheader("Cell Resistance Breakdown")
@@ -169,44 +263,59 @@ rcol1, rcol2 = st.columns(2)
 
 with rcol1:
     st.markdown(f"**Cell A ({cellA_profile_name})**")
-    st.write(f"Profile DCIR @{initial_soc_a_pct:.0f}%: {initial_dcir_a:.1f} mΩ")
+    st.write(f"Model R @{initial_soc_a_pct:.0f}%: {initial_model_r_a:.1f} mΩ")
     st.write(f"Offset (slider): {cellA_resistance_mOhm:.1f} mΩ")
     st.write(f"**Total: {total_r_a:.1f} mΩ**")
 
 with rcol2:
     st.markdown(f"**Cell B ({cellB_profile_name})**")
-    st.write(f"Profile DCIR @{initial_soc_b_pct:.0f}%: {initial_dcir_b:.1f} mΩ")
+    st.write(f"Model R @{initial_soc_b_pct:.0f}%: {initial_model_r_b:.1f} mΩ")
     st.write(f"Offset (slider): {cellB_resistance_mOhm:.1f} mΩ")
     st.write(f"**Total: {total_r_b:.1f} mΩ**")
 
 st.write("CurrentSource -> ParallelPackBlock")
 
-current_source = CurrentSource(current=pack_current)
-cellA_model = LookupCellModel(
-    capacity_ah=cellA_capacity_ah,
-    initial_soc_pct=initial_soc_a_pct,
-    resistance_offset_ohm=cellA_resistance,
-    soc_dcir_table=cellA_dcir_table,
-)
-cellB_model = LookupCellModel(
-    capacity_ah=cellB_capacity_ah,
-    initial_soc_pct=initial_soc_b_pct,
-    resistance_offset_ohm=cellB_resistance,
-    soc_dcir_table=cellB_dcir_table,
-)
-parallel_pack = ParallelPackBlock(
-    cell_a=cellA_model,
-    cell_b=cellB_model,
-)
+def _build_pack_system(current_sharing_source_mode: str, cell_b_parameter_overrides: dict | None = None):
+    """Build one simulation system for a given current-sharing source."""
+    current_source_local = CurrentSource(current=pack_current)
+    if cell_model_backend == "LookupCellModel":
+        cellA_model_local = LookupCellModel(
+            capacity_ah=cellA_capacity_ah,
+            initial_soc_pct=initial_soc_a_pct,
+            resistance_offset_ohm=cellA_resistance,
+            soc_dcir_table=cellA_dcir_table,
+        )
+        cellB_model_local = LookupCellModel(
+            capacity_ah=cellB_capacity_ah,
+            initial_soc_pct=initial_soc_b_pct,
+            resistance_offset_ohm=cellB_resistance,
+            soc_dcir_table=cellB_dcir_table,
+        )
+    else:
+        cellA_model_local = PyBaMMCellModel(
+            capacity_ah=cellA_capacity_ah,
+            initial_soc_pct=initial_soc_a_pct,
+            resistance_offset_ohm=cellA_resistance,
+            parameter_set="Chen2020",
+        )
+        cellB_model_local = PyBaMMCellModel(
+            capacity_ah=cellB_capacity_ah,
+            initial_soc_pct=initial_soc_b_pct,
+            resistance_offset_ohm=cellB_resistance,
+            parameter_set="Chen2020",
+            parameter_overrides=cell_b_parameter_overrides,
+        )
+    parallel_pack_local = ParallelPackBlock(
+        cell_a=cellA_model_local,
+        cell_b=cellB_model_local,
+        current_sharing_source=current_sharing_source_mode,
+    )
+    connections_local = [Connection(current_source_local[0], parallel_pack_local[0])]
+    blocks_local = [current_source_local, parallel_pack_local]
+    return current_source_local, parallel_pack_local, connections_local, blocks_local
 
-connections = [
-    Connection(current_source[0], parallel_pack[0]),
-]
 
-blocks = [
-    current_source,
-    parallel_pack,
-]
+current_source, parallel_pack, connections, blocks = _build_pack_system(current_sharing_source)
 
 dt = 1.0
 simulation_signature = {
@@ -222,12 +331,44 @@ simulation_signature = {
     "soc_lower_bound": soc_lower_bound,
     "soc_upper_bound": soc_upper_bound,
     "cycle_pattern": cycle_pattern,
+    "cell_model_backend": cell_model_backend,
     "current_mode": current_mode,
     "pack_c_rate_magnitude": pack_c_rate_magnitude,
     "pack_current": pack_current,
     "cycle_count": cycle_count,
     "alternate_charge_discharge": alternate_charge_discharge,
+    "run_dfn_sensitivity_test": run_dfn_sensitivity_test,
+    "dfn_cell_b_ambient_temp_k": dfn_cell_b_ambient_temp_k,
+    "current_sharing_source": current_sharing_source,
 }
+
+
+def _print_dfn_execution_diagnostics(cell_label, cell_model, sim_result, soc_trace, v_trace):
+    """Console diagnostics to verify DFN state progression (no UI output)."""
+    if not hasattr(cell_model, "get_dfn_debug_snapshot"):
+        return
+
+    dbg = cell_model.get_dfn_debug_snapshot()
+    solution_ids = dbg.get("solution_ids", [])
+
+    print(f"[DFN DIAG][{cell_label}] Initial voltage: {dbg.get('initial_voltage', float('nan')):.6f} V")
+    print(f"[DFN DIAG][{cell_label}] Final voltage: {dbg.get('final_voltage', float('nan')):.6f} V")
+    print(f"[DFN DIAG][{cell_label}] DFN solver steps executed: {dbg.get('step_count', 0)}")
+    print(f"[DFN DIAG][{cell_label}] Solution object changes over time: {dbg.get('solution_changes', False)}")
+    print(f"[DFN DIAG][{cell_label}] extract_voltage() returns different values: {dbg.get('extract_voltage_changes', False)}")
+    if v_trace:
+        print(f"[DFN DIAG][{cell_label}] min(voltage_trace)={min(v_trace):.6f}, max(voltage_trace)={max(v_trace):.6f}")
+
+    for cycle_num in (1, 50, 100):
+        idx_candidates = [i for i, cidx in enumerate(sim_result.cycle_index_trace) if int(cidx) == cycle_num]
+        if not idx_candidates:
+            print(f"[DFN DIAG][{cell_label}] Cycle {cycle_num}: SOC=N/A Voltage=N/A Solution id=N/A")
+            continue
+        i0 = idx_candidates[0]
+        soc_val = float(soc_trace[i0]) if i0 < len(soc_trace) else float("nan")
+        v_val = float(v_trace[i0]) if i0 < len(v_trace) else float("nan")
+        sid = solution_ids[i0] if i0 < len(solution_ids) else "N/A"
+        print(f"[DFN DIAG][{cell_label}] Cycle {cycle_num}: SOC={soc_val:.6f} Voltage={v_val:.6f} Solution id={sid}")
 
 cached_signature = st.session_state.get("simulation_input_signature")
 sim_result = st.session_state.get("simulation_result")
@@ -239,12 +380,104 @@ if run_simulation_clicked:
         print(f"Timestamp: {datetime.now().isoformat(timespec='seconds')}")
         print(f"Cycle Count: {cycle_count}")
         print(f"Display Mode: {display_mode}")
+        sharing_compare_results = None
+        if cell_model_backend == "PyBaMM DFN (Chen2020)":
+            try:
+                sharing_compare_results = {}
+                sharing_compare_packs = {}
+                for sharing_mode in ["Placeholder Resistance", "DFN Effective Resistance"]:
+                    cs_mode, pack_mode, conns_mode, blocks_mode = _build_pack_system(sharing_mode)
+                    sharing_compare_results[sharing_mode] = run_simulation(
+                        blocks=blocks_mode,
+                        connections=conns_mode,
+                        current_source=cs_mode,
+                        parallel_pack=pack_mode,
+                        dt=dt,
+                        simulation_mode=simulation_mode,
+                        sim_duration=sim_duration,
+                        max_cycle_time=max_cycle_time,
+                        pack_current=pack_current,
+                        cycle_count=cycle_count,
+                        alternate_charge_discharge=alternate_charge_discharge,
+                        soc_lower_bound=soc_lower_bound,
+                        soc_upper_bound=soc_upper_bound,
+                    )
+                    sharing_compare_packs[sharing_mode] = pack_mode
+                sim_result = sharing_compare_results[current_sharing_source]
+                parallel_pack = sharing_compare_packs[current_sharing_source]
+            except ValueError as exc:
+                st.error(str(exc))
+                st.stop()
+        else:
+            try:
+                sim_result = run_simulation(
+                    blocks=blocks,
+                    connections=connections,
+                    current_source=current_source,
+                    parallel_pack=parallel_pack,
+                    dt=dt,
+                    simulation_mode=simulation_mode,
+                    sim_duration=sim_duration,
+                    max_cycle_time=max_cycle_time,
+                    pack_current=pack_current,
+                    cycle_count=cycle_count,
+                    alternate_charge_discharge=alternate_charge_discharge,
+                    soc_lower_bound=soc_lower_bound,
+                    soc_upper_bound=soc_upper_bound,
+                )
+            except ValueError as exc:
+                st.error(str(exc))
+                st.stop()
+
+        st.session_state["simulation_result"] = sim_result
+        st.session_state["simulation_input_signature"] = simulation_signature
+        st.session_state["simulation_timestamp"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        st.session_state["simulation_run_counter"] = int(st.session_state.get("simulation_run_counter", 0)) + 1
+        st.session_state["runtime_parallel_pack"] = parallel_pack
+        st.session_state["sharing_compare_results"] = sharing_compare_results
+        config_is_stale = False
+
+        # [DIAGNOSTIC] Cache simulation for offline analysis
         try:
-            sim_result = run_simulation(
-                blocks=blocks,
-                connections=connections,
-                current_source=current_source,
-                parallel_pack=parallel_pack,
+            cache_file = "/tmp/pathsim_last_simulation.pkl"
+            # Will be updated again after cycle_metrics are computed
+            with open(cache_file, "wb") as f:
+                pickle.dump({
+                    "sim_result": sim_result,
+                    "stored_signature": simulation_signature,
+                    "cycle_evolution_records": [],  # Will be updated later
+                    "timestamp": datetime.now().isoformat(),
+                }, f)
+        except Exception as cache_err:
+            print(f"[Warning] Could not save diagnostic cache: {cache_err}")
+
+        if cell_model_backend == "PyBaMM DFN (Chen2020)":
+            _print_dfn_execution_diagnostics(
+                cell_label="Cell A",
+                cell_model=parallel_pack.cell_a,
+                sim_result=sim_result,
+                soc_trace=sim_result.soc_a_trace,
+                v_trace=sim_result.va_trace,
+            )
+            _print_dfn_execution_diagnostics(
+                cell_label="Cell B",
+                cell_model=parallel_pack.cell_b,
+                sim_result=sim_result,
+                soc_trace=sim_result.soc_b_trace,
+                v_trace=sim_result.vb_trace,
+            )
+
+        if run_dfn_sensitivity_test and cell_model_backend == "PyBaMM DFN (Chen2020)":
+            sens_current_source, sens_pack, sens_connections, sens_blocks = _build_pack_system(
+                current_sharing_source,
+                cell_b_parameter_overrides={"Ambient temperature [K]": dfn_cell_b_ambient_temp_k},
+            )
+
+            sensitivity_result = run_simulation(
+                blocks=sens_blocks,
+                connections=sens_connections,
+                current_source=sens_current_source,
+                parallel_pack=sens_pack,
                 dt=dt,
                 simulation_mode=simulation_mode,
                 sim_duration=sim_duration,
@@ -255,15 +488,9 @@ if run_simulation_clicked:
                 soc_lower_bound=soc_lower_bound,
                 soc_upper_bound=soc_upper_bound,
             )
-        except ValueError as exc:
-            st.error(str(exc))
-            st.stop()
-
-        st.session_state["simulation_result"] = sim_result
-        st.session_state["simulation_input_signature"] = simulation_signature
-        st.session_state["simulation_timestamp"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        st.session_state["simulation_run_counter"] = int(st.session_state.get("simulation_run_counter", 0)) + 1
-        config_is_stale = False
+            st.session_state["dfn_sensitivity_result"] = sensitivity_result
+        else:
+            st.session_state["dfn_sensitivity_result"] = None
 
 if sim_result is None:
     st.info("No simulation result yet. Configure inputs, then click Run Simulation.")
@@ -273,10 +500,13 @@ if sim_result is None:
 time_trace = sim_result.time_trace
 ia_trace = sim_result.ia_trace
 ib_trace = sim_result.ib_trace
+va_trace = sim_result.va_trace
+vb_trace = sim_result.vb_trace
 soc_a_trace = sim_result.soc_a_trace
 soc_b_trace = sim_result.soc_b_trace
 cycle_index_trace = sim_result.cycle_index_trace
 stop_reason = sim_result.stop_reason
+parallel_pack = st.session_state.get("runtime_parallel_pack", parallel_pack)
 
 if not time_trace:
     st.warning("No simulation data generated. Check simulation settings.")
@@ -310,6 +540,8 @@ if not filtered_idx:
 disp_time_trace = [time_trace[i] for i in filtered_idx]
 disp_ia_trace = [ia_trace[i] for i in filtered_idx]
 disp_ib_trace = [ib_trace[i] for i in filtered_idx]
+disp_va_trace = [va_trace[i] for i in filtered_idx]
+disp_vb_trace = [vb_trace[i] for i in filtered_idx]
 disp_soc_a_trace = [soc_a_trace[i] for i in filtered_idx]
 disp_soc_b_trace = [soc_b_trace[i] for i in filtered_idx]
 disp_cycle_trace = [cycle_index_trace[i] for i in filtered_idx]
@@ -330,9 +562,227 @@ mcol2.metric("Generated", simulation_timestamp)
 mcol3.metric("Cycles Simulated", f"{cycles_simulated}")
 st.caption(
     f"Simulation Mode: {stored_signature.get('simulation_mode', simulation_mode)} | "
+    f"Backend: {stored_signature.get('cell_model_backend', cell_model_backend)} | "
     f"Cell A Profile: {stored_signature.get('cellA_profile_name', cellA_profile_name)} | "
     f"Cell B Profile: {stored_signature.get('cellB_profile_name', cellB_profile_name)}"
 )
+
+ia_final = float(ia_trace[-1])
+ib_final = float(ib_trace[-1])
+soc_a_final = float(soc_a_trace[-1])
+soc_b_final = float(soc_b_trace[-1])
+
+
+def _linearity_metrics(x_trace, y_trace):
+    """Return linear-fit quality metrics: r2, mae, max_abs_error, y_range."""
+    n = min(len(x_trace), len(y_trace))
+    if n < 2:
+        return float("nan"), float("nan"), float("nan"), float("nan")
+
+    x = [float(v) for v in x_trace[:n]]
+    y = [float(v) for v in y_trace[:n]]
+
+    x_mean = sum(x) / n
+    y_mean = sum(y) / n
+    var_x = sum((xi - x_mean) ** 2 for xi in x)
+    if var_x <= 1e-18:
+        return float("nan"), float("nan"), float("nan"), max(y) - min(y)
+
+    cov_xy = sum((xi - x_mean) * (yi - y_mean) for xi, yi in zip(x, y))
+    slope = cov_xy / var_x
+    intercept = y_mean - slope * x_mean
+
+    y_hat = [slope * xi + intercept for xi in x]
+    abs_err = [abs(yi - yhi) for yi, yhi in zip(y, y_hat)]
+    mae = sum(abs_err) / n
+    max_abs_error = max(abs_err)
+    ss_res = sum((yi - yhi) ** 2 for yi, yhi in zip(y, y_hat))
+    ss_tot = sum((yi - y_mean) ** 2 for yi in y)
+    r2 = 1.0 - (ss_res / ss_tot) if ss_tot > 1e-18 else float("nan")
+    y_range = max(y) - min(y)
+    return r2, mae, max_abs_error, y_range
+
+if cell_model_backend == "PyBaMM DFN (Chen2020)":
+    st.markdown("---")
+    st.subheader("DFN Debug Panel")
+
+    ra_placeholder = float(parallel_pack.cell_a.get_resistance())
+    rb_placeholder = float(parallel_pack.cell_b.get_resistance())
+    if hasattr(parallel_pack.cell_a, "get_effective_resistance"):
+        ra_effective = float(parallel_pack.cell_a.get_effective_resistance(current=ia_final))
+    else:
+        ra_effective = ra_placeholder
+    if hasattr(parallel_pack.cell_b, "get_effective_resistance"):
+        rb_effective = float(parallel_pack.cell_b.get_effective_resistance(current=ib_final))
+    else:
+        rb_effective = rb_placeholder
+
+    dcol1, dcol2 = st.columns(2)
+    with dcol1:
+        st.markdown("**Cell A**")
+        st.write(f"SOC: {soc_a_final:.3f} %")
+        st.write(f"Terminal Voltage: {va_trace[-1]:.4f} V")
+        st.write(f"Placeholder Resistance: {ra_placeholder:.6f} Ohm")
+        st.write(f"DFN Effective Resistance: {ra_effective:.6f} Ohm")
+        st.write(f"Current: {ia_final:.4f} A")
+    with dcol2:
+        st.markdown("**Cell B**")
+        st.write(f"SOC: {soc_b_final:.3f} %")
+        st.write(f"Terminal Voltage: {vb_trace[-1]:.4f} V")
+        st.write(f"Placeholder Resistance: {rb_placeholder:.6f} Ohm")
+        st.write(f"DFN Effective Resistance: {rb_effective:.6f} Ohm")
+        st.write(f"Current: {ib_final:.4f} A")
+
+    cycle_snapshot_targets = [1, 50, 100]
+    snapshot_rows = []
+    for cycle_num in cycle_snapshot_targets:
+        idx_candidates = [i for i, cidx in enumerate(cycle_index_trace) if int(cidx) == cycle_num]
+        if idx_candidates:
+            i0 = idx_candidates[0]
+            i1 = idx_candidates[-1]
+            va_cycle = [va_trace[i] for i in idx_candidates]
+            vb_cycle = [vb_trace[i] for i in idx_candidates]
+            snapshot_rows.append(
+                {
+                    "Cycle": cycle_num,
+                    "Cell": "A",
+                    "Start Voltage [V]": f"{va_trace[i0]:.4f}",
+                    "End Voltage [V]": f"{va_trace[i1]:.4f}",
+                    "Min Voltage [V]": f"{min(va_cycle):.4f}",
+                    "Max Voltage [V]": f"{max(va_cycle):.4f}",
+                }
+            )
+            snapshot_rows.append(
+                {
+                    "Cycle": cycle_num,
+                    "Cell": "B",
+                    "Start Voltage [V]": f"{vb_trace[i0]:.4f}",
+                    "End Voltage [V]": f"{vb_trace[i1]:.4f}",
+                    "Min Voltage [V]": f"{min(vb_cycle):.4f}",
+                    "Max Voltage [V]": f"{max(vb_cycle):.4f}",
+                }
+            )
+            print(
+                f"[DFN Cycle Snapshot] Cycle {cycle_num}: "
+                f"V_A start/end/min/max {va_trace[i0]:.4f}/{va_trace[i1]:.4f}/{min(va_cycle):.4f}/{max(va_cycle):.4f}, "
+                f"V_B start/end/min/max {vb_trace[i0]:.4f}/{vb_trace[i1]:.4f}/{min(vb_cycle):.4f}/{max(vb_cycle):.4f}"
+            )
+        else:
+            snapshot_rows.append(
+                {
+                    "Cycle": cycle_num,
+                    "Cell": "A",
+                    "Start Voltage [V]": "N/A",
+                    "End Voltage [V]": "N/A",
+                    "Min Voltage [V]": "N/A",
+                    "Max Voltage [V]": "N/A",
+                }
+            )
+            snapshot_rows.append(
+                {
+                    "Cycle": cycle_num,
+                    "Cell": "B",
+                    "Start Voltage [V]": "N/A",
+                    "End Voltage [V]": "N/A",
+                    "Min Voltage [V]": "N/A",
+                    "Max Voltage [V]": "N/A",
+                }
+            )
+    if snapshot_rows:
+        st.markdown("**DFN Voltage Snapshots (Cycle 1/50/100)**")
+        st.table(snapshot_rows)
+
+    st.markdown("**DFN Voltage Validation: Nonlinearity Check (Voltage vs SOC)**")
+    r2_a, mae_a, max_err_a, vspan_a = _linearity_metrics(disp_soc_a_trace, disp_va_trace)
+    r2_b, mae_b, max_err_b, vspan_b = _linearity_metrics(disp_soc_b_trace, disp_vb_trace)
+    rel_err_a = (max_err_a / vspan_a) if vspan_a and vspan_a > 1e-12 else float("nan")
+    rel_err_b = (max_err_b / vspan_b) if vspan_b and vspan_b > 1e-12 else float("nan")
+    nonlinear_a = rel_err_a > 0.05 if rel_err_a == rel_err_a else False
+    nonlinear_b = rel_err_b > 0.05 if rel_err_b == rel_err_b else False
+    st.write(
+        f"Cell A linear-fit R^2={r2_a:.5f}, MAE={mae_a:.6f} V, MaxErr/Span={rel_err_a:.4f} -> "
+        f"{'nonlinear DFN behavior visible' if nonlinear_a else 'near-linear over selected window'}"
+    )
+    st.write(
+        f"Cell B linear-fit R^2={r2_b:.5f}, MAE={mae_b:.6f} V, MaxErr/Span={rel_err_b:.4f} -> "
+        f"{'nonlinear DFN behavior visible' if nonlinear_b else 'near-linear over selected window'}"
+    )
+
+    sensitivity_result = st.session_state.get("dfn_sensitivity_result")
+    if sensitivity_result is not None:
+        base_vb_final = float(vb_trace[-1])
+        sens_vb_final = float(sensitivity_result.vb_trace[-1]) if sensitivity_result.vb_trace else float("nan")
+        common_len = min(len(vb_trace), len(sensitivity_result.vb_trace))
+        if common_len > 0:
+            mean_abs_v_delta = sum(abs(vb_trace[i] - sensitivity_result.vb_trace[i]) for i in range(common_len)) / common_len
+        else:
+            mean_abs_v_delta = float("nan")
+        st.markdown("**DFN Sensitivity Test (Cell B DFN parameter modified)**")
+        st.write(f"Cell B DFN ambient temperature override: {dfn_cell_b_ambient_temp_k:.2f} K")
+        st.write(f"Cell B final voltage (base): {base_vb_final:.5f} V")
+        st.write(f"Cell B final voltage (modified): {sens_vb_final:.5f} V")
+        st.write(f"Mean |Voltage Delta| over trace: {mean_abs_v_delta:.6f} V")
+
+    sharing_compare_results = st.session_state.get("sharing_compare_results")
+    if sharing_compare_results and all(
+        k in sharing_compare_results for k in ("Placeholder Resistance", "DFN Effective Resistance")
+    ):
+        base_res = sharing_compare_results["Placeholder Resistance"]
+        dfn_res = sharing_compare_results["DFN Effective Resistance"]
+        n = min(len(base_res.ia_trace), len(dfn_res.ia_trace))
+        if n > 0:
+            ia_mae = sum(abs(base_res.ia_trace[i] - dfn_res.ia_trace[i]) for i in range(n)) / n
+            ib_mae = sum(abs(base_res.ib_trace[i] - dfn_res.ib_trace[i]) for i in range(n)) / n
+        else:
+            ia_mae = float("nan")
+            ib_mae = float("nan")
+
+        base_soc_gap_final = abs(base_res.soc_a_trace[-1] - base_res.soc_b_trace[-1]) if base_res.soc_a_trace else float("nan")
+        dfn_soc_gap_final = abs(dfn_res.soc_a_trace[-1] - dfn_res.soc_b_trace[-1]) if dfn_res.soc_a_trace else float("nan")
+        base_v_gap_final = abs(base_res.va_trace[-1] - base_res.vb_trace[-1]) if base_res.va_trace else float("nan")
+        dfn_v_gap_final = abs(dfn_res.va_trace[-1] - dfn_res.vb_trace[-1]) if dfn_res.va_trace else float("nan")
+
+        st.markdown("**Current Sharing Source Comparison (Experimental)**")
+        st.table(
+            [
+                {
+                    "Metric": "Final IA [A]",
+                    "Placeholder Resistance": f"{base_res.ia_trace[-1]:.6f}",
+                    "DFN Effective Resistance": f"{dfn_res.ia_trace[-1]:.6f}",
+                    "Delta": f"{(dfn_res.ia_trace[-1] - base_res.ia_trace[-1]):.6f}",
+                },
+                {
+                    "Metric": "Final IB [A]",
+                    "Placeholder Resistance": f"{base_res.ib_trace[-1]:.6f}",
+                    "DFN Effective Resistance": f"{dfn_res.ib_trace[-1]:.6f}",
+                    "Delta": f"{(dfn_res.ib_trace[-1] - base_res.ib_trace[-1]):.6f}",
+                },
+                {
+                    "Metric": "Mean |IA Delta| over aligned trace [A]",
+                    "Placeholder Resistance": "-",
+                    "DFN Effective Resistance": "-",
+                    "Delta": f"{ia_mae:.6f}",
+                },
+                {
+                    "Metric": "Mean |IB Delta| over aligned trace [A]",
+                    "Placeholder Resistance": "-",
+                    "DFN Effective Resistance": "-",
+                    "Delta": f"{ib_mae:.6f}",
+                },
+                {
+                    "Metric": "Final SOC Difference |SOC_A-SOC_B| [%]",
+                    "Placeholder Resistance": f"{base_soc_gap_final:.6f}",
+                    "DFN Effective Resistance": f"{dfn_soc_gap_final:.6f}",
+                    "Delta": f"{(dfn_soc_gap_final - base_soc_gap_final):.6f}",
+                },
+                {
+                    "Metric": "Final Voltage Difference |V_A-V_B| [V]",
+                    "Placeholder Resistance": f"{base_v_gap_final:.6f}",
+                    "DFN Effective Resistance": f"{dfn_v_gap_final:.6f}",
+                    "Delta": f"{(dfn_v_gap_final - base_v_gap_final):.6f}",
+                },
+            ]
+        )
 
 ia_final = float(ia_trace[-1])
 ib_final = float(ib_trace[-1])
@@ -362,6 +812,204 @@ window_soc_a_end = float(disp_soc_a_trace[-1])
 window_soc_b_start = float(disp_soc_b_trace[0])
 window_soc_b_end = float(disp_soc_b_trace[-1])
 window_max_soc_difference = max(abs(a - b) for a, b in zip(disp_soc_a_trace, disp_soc_b_trace))
+
+cycle_to_indices = {}
+for src_idx in filtered_idx:
+    cidx = int(cycle_index_trace[src_idx])
+    cycle_to_indices.setdefault(cidx, []).append(src_idx)
+available_cycles_in_window = sorted(cycle_to_indices.keys())
+
+
+def _estimate_effective_resistance_from_trace(i_trace, v_trace):
+    """Estimate local effective resistance from cycle trace via linear fit: R ~= -dV/dI."""
+    n = min(len(i_trace), len(v_trace))
+    if n < 2:
+        return float("nan")
+    x = [float(v) for v in i_trace[:n]]
+    y = [float(v) for v in v_trace[:n]]
+    x_mean = sum(x) / n
+    y_mean = sum(y) / n
+    var_x = sum((xi - x_mean) ** 2 for xi in x)
+    if var_x <= 1e-18:
+        i_end = float(x[-1])
+        v_end = float(y[-1])
+        if abs(i_end) <= 1e-12:
+            return float("nan")
+        return abs(v_end / i_end)
+    cov_xy = sum((xi - x_mean) * (yi - y_mean) for xi, yi in zip(x, y))
+    slope = cov_xy / var_x
+    return max(-float(slope), 1e-12)
+
+
+cycle_metrics = []
+for cyc in sorted(set(int(c) for c in cycle_index_trace)):
+    cyc_indices = [i for i, c in enumerate(cycle_index_trace) if int(c) == cyc]
+    if not cyc_indices:
+        continue
+    i0 = cyc_indices[0]
+    i1 = cyc_indices[-1]
+
+    cyc_ia = [ia_trace[i] for i in cyc_indices]
+    cyc_ib = [ib_trace[i] for i in cyc_indices]
+    cyc_va = [va_trace[i] for i in cyc_indices]
+    cyc_vb = [vb_trace[i] for i in cyc_indices]
+    cyc_soc_a = [soc_a_trace[i] for i in cyc_indices]
+    cyc_soc_b = [soc_b_trace[i] for i in cyc_indices]
+
+    avg_ia = sum(cyc_ia) / len(cyc_ia)
+    avg_ib = sum(cyc_ib) / len(cyc_ib)
+
+    eff_ra = _estimate_effective_resistance_from_trace(cyc_ia, cyc_va)
+    eff_rb = _estimate_effective_resistance_from_trace(cyc_ib, cyc_vb)
+
+    soc_diff_series = [abs(a - b) for a, b in zip(cyc_soc_a, cyc_soc_b)]
+    max_soc_diff_cyc = max(soc_diff_series) if soc_diff_series else float("nan")
+    final_soc_diff_cyc = abs(cyc_soc_a[-1] - cyc_soc_b[-1])
+
+    cycle_metrics.append(
+        {
+            "cycle": int(cyc),
+            "start_voltage_a": float(cyc_va[0]),
+            "end_voltage_a": float(cyc_va[-1]),
+            "start_voltage_b": float(cyc_vb[0]),
+            "end_voltage_b": float(cyc_vb[-1]),
+            "start_soc_a": float(cyc_soc_a[0]),
+            "end_soc_a": float(cyc_soc_a[-1]),
+            "start_soc_b": float(cyc_soc_b[0]),
+            "end_soc_b": float(cyc_soc_b[-1]),
+            "reff_a": float(eff_ra),
+            "reff_b": float(eff_rb),
+            "max_soc_diff": float(max_soc_diff_cyc),
+            "final_soc_diff": float(final_soc_diff_cyc),
+            "avg_ia": float(avg_ia),
+            "avg_ib": float(avg_ib),
+        }
+    )
+
+# [DIAGNOSTIC] Cycle Data Collection Verification — placed here so cycle_metrics is already computed
+with st.expander("🔍 Cycle Data Diagnostic (Debug)", expanded=False):
+    st.markdown("**Verify cycle collection: Is data missing or just not displayed?**")
+
+    _diag_requested = int(stored_signature.get("cycle_count", 1))
+    _diag_unique = set(int(c) for c in cycle_index_trace) if cycle_index_trace else set()
+
+    diag_col1, diag_col2, diag_col3 = st.columns(3)
+    diag_col1.metric("Requested Cycles", _diag_requested)
+    diag_col2.metric("Unique Cycles in Trace", len(_diag_unique))
+    diag_col3.metric("Cycle Records Collected", len(cycle_metrics))
+
+    if cycle_metrics:
+        st.subheader("All Collected Cycle Records")
+        _diag_rows = []
+        for m in cycle_metrics:
+            _diag_rows.append({
+                "Cycle": int(m["cycle"]),
+                "Start V_A [V]": f"{m.get('start_voltage_a', float('nan')):.6f}",
+                "End V_A [V]": f"{m.get('end_voltage_a', float('nan')):.6f}",
+                "Start SOC_A [%]": f"{m.get('start_soc_a', float('nan')):.2f}",
+                "End SOC_A [%]": f"{m.get('end_soc_a', float('nan')):.2f}",
+                "Start V_B [V]": f"{m.get('start_voltage_b', float('nan')):.6f}",
+                "End V_B [V]": f"{m.get('end_voltage_b', float('nan')):.6f}",
+                "Start SOC_B [%]": f"{m.get('start_soc_b', float('nan')):.2f}",
+                "End SOC_B [%]": f"{m.get('end_soc_b', float('nan')):.2f}",
+                "Reff_A [mΩ]": f"{m.get('reff_a', float('nan'))*1000:.3f}",
+                "Reff_B [mΩ]": f"{m.get('reff_b', float('nan'))*1000:.3f}",
+            })
+        st.dataframe(_diag_rows, use_container_width=True, height=400)
+        st.info(
+            f"Total cycle records: {len(cycle_metrics)} | "
+            f"First: Cycle {cycle_metrics[0]['cycle']} | Last: Cycle {cycle_metrics[-1]['cycle']}"
+        )
+        if _diag_requested > len(cycle_metrics):
+            st.warning(
+                f"⚠️ MISMATCH: Requested {_diag_requested} cycles but only {len(cycle_metrics)} records collected. "
+                f"Missing {_diag_requested - len(cycle_metrics)} cycles. "
+                f"Likely cause: Max Cycle Time hit before all cycles completed."
+            )
+    else:
+        st.warning(
+            f"⚠️ No cycle metrics collected. "
+            f"Trace has {len(_diag_unique)} unique cycle indices but cycle_metrics is empty. "
+            f"Check that simulation_mode is Full Cycle Mode."
+        )
+
+if cycle_metrics:
+    st.session_state["cycle_evolution_records"] = cycle_metrics
+
+    st.markdown("---")
+    st.subheader("Cycle Evolution Dashboard")
+    st.caption("One summary record per completed cycle (cycle-to-cycle observability).")
+
+    cyc_x = [m["cycle"] for m in cycle_metrics]
+    a_eff_r = [m["reff_a"] for m in cycle_metrics]
+    b_eff_r = [m["reff_b"] for m in cycle_metrics]
+    a_end_v = [m["end_voltage_a"] for m in cycle_metrics]
+    b_end_v = [m["end_voltage_b"] for m in cycle_metrics]
+    max_soc_diff_c = [m["max_soc_diff"] for m in cycle_metrics]
+    final_soc_diff_c = [m["final_soc_diff"] for m in cycle_metrics]
+    a_avg_i_c = [m["avg_ia"] for m in cycle_metrics]
+    b_avg_i_c = [m["avg_ib"] for m in cycle_metrics]
+
+    fig_cycle, axc = plt.subplots(3, 2, figsize=(12, 10))
+
+    axc[0, 0].plot(cyc_x, a_eff_r, color="tab:red", marker="o", label="Cell A")
+    axc[0, 0].plot(cyc_x, b_eff_r, color="tab:blue", marker="o", label="Cell B")
+    axc[0, 0].set_title("Effective Resistance vs Cycle")
+    axc[0, 0].set_xlabel("Cycle")
+    axc[0, 0].set_ylabel("Effective Resistance [Ohm]")
+    axc[0, 0].grid(True, alpha=0.4)
+    axc[0, 0].legend(fontsize=8)
+
+    axc[0, 1].plot(cyc_x, a_end_v, color="tab:red", marker="o", label="Cell A")
+    axc[0, 1].plot(cyc_x, b_end_v, color="tab:blue", marker="o", label="Cell B")
+    axc[0, 1].set_title("End Voltage vs Cycle")
+    axc[0, 1].set_xlabel("Cycle")
+    axc[0, 1].set_ylabel("End Voltage [V]")
+    axc[0, 1].grid(True, alpha=0.4)
+    axc[0, 1].legend(fontsize=8)
+
+    axc[1, 0].plot(cyc_x, max_soc_diff_c, color="tab:purple", marker="o")
+    axc[1, 0].set_title("Max SOC Difference vs Cycle")
+    axc[1, 0].set_xlabel("Cycle")
+    axc[1, 0].set_ylabel("Max SOC Difference [%]")
+    axc[1, 0].grid(True, alpha=0.4)
+
+    axc[1, 1].plot(cyc_x, final_soc_diff_c, color="tab:orange", marker="o")
+    axc[1, 1].set_title("Final SOC Difference vs Cycle")
+    axc[1, 1].set_xlabel("Cycle")
+    axc[1, 1].set_ylabel("Final SOC Difference [%]")
+    axc[1, 1].grid(True, alpha=0.4)
+
+    axc[2, 0].plot(cyc_x, a_avg_i_c, color="tab:red", marker="o", label="Cell A")
+    axc[2, 0].plot(cyc_x, b_avg_i_c, color="tab:blue", marker="o", label="Cell B")
+    axc[2, 0].set_title("Average Current vs Cycle")
+    axc[2, 0].set_xlabel("Cycle")
+    axc[2, 0].set_ylabel("Average Current [A]")
+    axc[2, 0].grid(True, alpha=0.4)
+    axc[2, 0].legend(fontsize=8)
+
+    axc[2, 1].axis("off")
+
+    plt.tight_layout()
+    st.pyplot(fig_cycle)
+
+    st.markdown("**Cycle Evolution Summary (Per Completed Cycle)**")
+    cycle_summary_rows = []
+    for m in cycle_metrics:
+        cycle_summary_rows.append(
+            {
+                "Cycle Index": m["cycle"],
+                "Reff A [Ohm]": f"{m['reff_a']:.6f}",
+                "Reff B [Ohm]": f"{m['reff_b']:.6f}",
+                "End Voltage A [V]": f"{m['end_voltage_a']:.6f}",
+                "End Voltage B [V]": f"{m['end_voltage_b']:.6f}",
+                "Max SOC Difference [%]": f"{m['max_soc_diff']:.6f}",
+                "Final SOC Difference [%]": f"{m['final_soc_diff']:.6f}",
+                "Average IA [A]": f"{m['avg_ia']:.6f}",
+                "Average IB [A]": f"{m['avg_ib']:.6f}",
+            }
+        )
+    st.table(cycle_summary_rows)
 
 # Offset-only thermal loss metrics (designer trade-off): P_loss = I^2 * R_offset
 p_loss_a_trace = [(ia * ia) * cellA_resistance for ia in ia_trace]
@@ -476,6 +1124,13 @@ st.caption(
 )
 
 with st.expander("Loaded Cell Profile Data (SOC vs DCIR)"):
+    if _dfn_mode:
+        st.info(
+            "DFN mode: LCO cell profiles are **not used** for simulation calculations. "
+            "DFN (Chen2020 NCM) has its own electrochemical internal resistance built in. "
+            "The table below is shown for reference only.",
+            icon="ℹ️",
+        )
     dcol1, dcol2 = st.columns(2)
     dcol1.markdown(f"**Cell A: {cellA_profile_name}**")
     dcol1.table(
@@ -556,8 +1211,179 @@ axes[2].set_ylim(-5, 105)
 axes[2].grid(True, alpha=0.4)
 axes[2].legend(fontsize=8, loc="upper right")
 
+st.markdown("---")
+st.subheader("Voltage Validation Viewer")
+st.caption(f"Selected Cycle Window: {displayed_cycle_start} ~ {displayed_cycle_end}")
+st.caption(f"Displayed Cycles: {displayed_cycle_count}")
+
+voltage_display_mode = st.radio(
+    "Voltage Display Mode",
+    ["Full History", "Selected Cycle Only", "Cycle Overlay"],
+    horizontal=True,
+)
+
+selected_cycle_for_voltage = None
+overlay_cycles = []
+if voltage_display_mode == "Selected Cycle Only":
+    selected_cycle_for_voltage = st.selectbox(
+        "Selected Cycle",
+        options=available_cycles_in_window,
+        index=max(0, len(available_cycles_in_window) - 1),
+    )
+elif voltage_display_mode == "Cycle Overlay":
+    overlay_options = [c for c in (1, 50, 100) if c in available_cycles_in_window]
+    overlay_cycles = st.multiselect(
+        "Overlay Cycles",
+        options=overlay_options,
+        default=overlay_options,
+    )
+    if not overlay_cycles:
+        st.warning("Select at least one cycle in Cycle Overlay mode.")
+        st.stop()
+
+fig2, vaxes = plt.subplots(2, 2, figsize=(12, 8))
+overlay_color_map = {1: "red", 50: "blue", 100: "green"}
+fallback_colors = ["tab:orange", "tab:purple", "tab:brown", "tab:olive", "tab:pink", "tab:cyan"]
+stats_rows = []
+
+if voltage_display_mode == "Full History":
+    vaxes[0, 0].plot(disp_time_trace, disp_va_trace, color="tab:red", linewidth=2, label="Window")
+    vaxes[0, 1].plot(disp_time_trace, disp_vb_trace, color="tab:blue", linewidth=2, label="Window")
+    vaxes[1, 0].plot(disp_soc_a_trace, disp_va_trace, color="tab:red", linewidth=1.5, label="Window")
+    vaxes[1, 1].plot(disp_soc_b_trace, disp_vb_trace, color="tab:blue", linewidth=1.5, label="Window")
+
+    stats_rows.append(
+        {
+            "Cycle": f"Window {displayed_cycle_start}~{displayed_cycle_end}",
+            "Cell": "A",
+            "Start Voltage [V]": f"{disp_va_trace[0]:.4f}",
+            "End Voltage [V]": f"{disp_va_trace[-1]:.4f}",
+            "Min Voltage [V]": f"{min(disp_va_trace):.4f}",
+            "Max Voltage [V]": f"{max(disp_va_trace):.4f}",
+        }
+    )
+    stats_rows.append(
+        {
+            "Cycle": f"Window {displayed_cycle_start}~{displayed_cycle_end}",
+            "Cell": "B",
+            "Start Voltage [V]": f"{disp_vb_trace[0]:.4f}",
+            "End Voltage [V]": f"{disp_vb_trace[-1]:.4f}",
+            "Min Voltage [V]": f"{min(disp_vb_trace):.4f}",
+            "Max Voltage [V]": f"{max(disp_vb_trace):.4f}",
+        }
+    )
+
+elif voltage_display_mode == "Selected Cycle Only":
+    cycle_idxs = cycle_to_indices.get(int(selected_cycle_for_voltage), [])
+    cycle_t = [time_trace[i] for i in cycle_idxs]
+    cycle_soc_a = [soc_a_trace[i] for i in cycle_idxs]
+    cycle_soc_b = [soc_b_trace[i] for i in cycle_idxs]
+    cycle_va = [va_trace[i] for i in cycle_idxs]
+    cycle_vb = [vb_trace[i] for i in cycle_idxs]
+
+    vaxes[0, 0].plot(cycle_t, cycle_va, color="red", linewidth=2, label=f"Cycle {selected_cycle_for_voltage}")
+    vaxes[0, 1].plot(cycle_t, cycle_vb, color="blue", linewidth=2, label=f"Cycle {selected_cycle_for_voltage}")
+    vaxes[1, 0].plot(cycle_soc_a, cycle_va, color="red", linewidth=1.5, label=f"Cycle {selected_cycle_for_voltage}")
+    vaxes[1, 1].plot(cycle_soc_b, cycle_vb, color="blue", linewidth=1.5, label=f"Cycle {selected_cycle_for_voltage}")
+
+    stats_rows.append(
+        {
+            "Cycle": f"{selected_cycle_for_voltage}",
+            "Cell": "A",
+            "Start Voltage [V]": f"{cycle_va[0]:.4f}",
+            "End Voltage [V]": f"{cycle_va[-1]:.4f}",
+            "Min Voltage [V]": f"{min(cycle_va):.4f}",
+            "Max Voltage [V]": f"{max(cycle_va):.4f}",
+        }
+    )
+    stats_rows.append(
+        {
+            "Cycle": f"{selected_cycle_for_voltage}",
+            "Cell": "B",
+            "Start Voltage [V]": f"{cycle_vb[0]:.4f}",
+            "End Voltage [V]": f"{cycle_vb[-1]:.4f}",
+            "Min Voltage [V]": f"{min(cycle_vb):.4f}",
+            "Max Voltage [V]": f"{max(cycle_vb):.4f}",
+        }
+    )
+
+else:
+    for i, cyc in enumerate(overlay_cycles):
+        cycle_idxs = cycle_to_indices.get(int(cyc), [])
+        if not cycle_idxs:
+            continue
+        cycle_t = [time_trace[j] for j in cycle_idxs]
+        cycle_soc_a = [soc_a_trace[j] for j in cycle_idxs]
+        cycle_soc_b = [soc_b_trace[j] for j in cycle_idxs]
+        cycle_va = [va_trace[j] for j in cycle_idxs]
+        cycle_vb = [vb_trace[j] for j in cycle_idxs]
+
+        color = overlay_color_map.get(int(cyc), fallback_colors[i % len(fallback_colors)])
+        label = f"Cycle {cyc}"
+
+        vaxes[0, 0].plot(cycle_t, cycle_va, color=color, linewidth=2, label=label)
+        vaxes[0, 1].plot(cycle_t, cycle_vb, color=color, linewidth=2, label=label)
+        vaxes[1, 0].plot(cycle_soc_a, cycle_va, color=color, linewidth=1.5, label=label)
+        vaxes[1, 1].plot(cycle_soc_b, cycle_vb, color=color, linewidth=1.5, label=label)
+
+        stats_rows.append(
+            {
+                "Cycle": f"{cyc}",
+                "Cell": "A",
+                "Start Voltage [V]": f"{cycle_va[0]:.4f}",
+                "End Voltage [V]": f"{cycle_va[-1]:.4f}",
+                "Min Voltage [V]": f"{min(cycle_va):.4f}",
+                "Max Voltage [V]": f"{max(cycle_va):.4f}",
+            }
+        )
+        stats_rows.append(
+            {
+                "Cycle": f"{cyc}",
+                "Cell": "B",
+                "Start Voltage [V]": f"{cycle_vb[0]:.4f}",
+                "End Voltage [V]": f"{cycle_vb[-1]:.4f}",
+                "Min Voltage [V]": f"{min(cycle_vb):.4f}",
+                "Max Voltage [V]": f"{max(cycle_vb):.4f}",
+            }
+        )
+
+vaxes[0, 0].set_title("Cell A Voltage vs Time")
+vaxes[0, 0].set_ylabel("Voltage [V]")
+vaxes[0, 0].set_xlabel("Time [s]")
+vaxes[0, 0].grid(True, alpha=0.4)
+vaxes[0, 0].legend(fontsize=8, loc="best")
+
+vaxes[0, 1].set_title("Cell B Voltage vs Time")
+vaxes[0, 1].set_ylabel("Voltage [V]")
+vaxes[0, 1].set_xlabel("Time [s]")
+vaxes[0, 1].grid(True, alpha=0.4)
+vaxes[0, 1].legend(fontsize=8, loc="best")
+
+vaxes[1, 0].set_title("Cell A Voltage vs SOC")
+vaxes[1, 0].set_ylabel("Voltage [V]")
+vaxes[1, 0].set_xlabel("SOC [%]")
+vaxes[1, 0].grid(True, alpha=0.4)
+vaxes[1, 0].legend(fontsize=8, loc="best")
+
+vaxes[1, 1].set_title("Cell B Voltage vs SOC")
+vaxes[1, 1].set_ylabel("Voltage [V]")
+vaxes[1, 1].set_xlabel("SOC [%]")
+vaxes[1, 1].grid(True, alpha=0.4)
+vaxes[1, 1].legend(fontsize=8, loc="best")
+
+st.markdown("**Displayed Voltage Stats**")
+st.table(stats_rows)
+
 plt.tight_layout()
 st.pyplot(fig)
+st.pyplot(fig2)
+
+if cell_model_backend == "PyBaMM DFN (Chen2020)":
+    st.caption(
+        "Validation question: If Voltage vs SOC shows curvature/hysteresis-like shape and deviates from a single linear fit, "
+        "DFN state evolution is visible through voltage behavior; if nearly straight with low deviation, behavior is closer "
+        "to a simple SOC-based approximation in the selected window."
+    )
 
 st.caption(
     "SOC Divergence: Different resistance causes unbalanced current sharing and SOC drift. "

@@ -1,0 +1,115 @@
+{
+  "run_config": {
+    "chemistry": "Chen2020 DFN",
+    "cell_a_capacity_ah": 5.0,
+    "cell_b_capacity_ah": 5.0,
+    "initial_soc_a_pct": 100.0,
+    "initial_soc_b_pct": 100.0,
+    "pack_current_a": 10.0,
+    "dt_s": 1.0,
+    "mode": "Full Cycle Continuous (2 cycles analyzed for first charge cycle)"
+  },
+  "thresholds": [
+    {
+      "name": "CHARGE_VOLTAGE_TARGET",
+      "value_v": 4.15,
+      "used_for": "CV current controller target and taper-termination prerequisite (v_avg >= target)",
+      "level": "average-cell-level",
+      "code_reference": "simulation_engine: CHARGE_VOLTAGE_TARGET"
+    },
+    {
+      "name": "CV_ENTRY_V_PER_CELL",
+      "value_v": 4.15,
+      "used_for": "CC->CV transition trigger (condition on v_max)",
+      "level": "max-cell-level",
+      "code_reference": "simulation_engine: charge loop CV entry condition"
+    },
+    {
+      "name": "SAFETY_MAX_CELL_V",
+      "value_v": 4.2,
+      "used_for": "cell-voltage safety protection",
+      "level": "max-cell-level and cell-level",
+      "code_reference": "simulation_engine: SAFETY_MAX_CELL_V + _calculate_per_cell_cv_currents"
+    },
+    {
+      "name": "DISCHARGE_VOLTAGE_CUTOFF",
+      "value_v": 2.5,
+      "used_for": "discharge cycle termination",
+      "level": "cell-level (any cell)",
+      "code_reference": "simulation_engine: _cycle_end_reason (discharge branch)"
+    },
+    {
+      "name": "MODEL_UPPER_VOLTAGE_CUTOFF",
+      "value_v": 4.2,
+      "used_for": "DFN event bound inside PyBaMM model",
+      "level": "cell-model internal",
+      "code_reference": "PyBaMM Chen2020 parameter set"
+    },
+    {
+      "name": "MODEL_LOWER_VOLTAGE_CUTOFF",
+      "value_v": 2.5,
+      "used_for": "DFN event bound inside PyBaMM model",
+      "level": "cell-model internal",
+      "code_reference": "PyBaMM Chen2020 parameter set"
+    }
+  ],
+  "control_logic_summary": {
+    "cc_to_cv_transition_controller": "v_max >= CV_ENTRY_V_PER_CELL",
+    "charge_termination_controller": "CV termination when (v_avg >= CHARGE_VOLTAGE_TARGET) AND (i_avg_abs <= taper_current_threshold); cv_safety_timeout is fallback only",
+    "transition_level_types": {
+      "v_max": "max-cell-level",
+      "i_avg": "average-of-pack-current-halved in code"
+    }
+  },
+  "soc_definition": {
+    "cell_level_formula": "SOC_cell = initial_soc_pct - discharge_ah / capacity_ah_cell * 100 (clamped 0..100)",
+    "capacity_basis": "individual cell capacity (for this run: 5Ah per cell)",
+    "pack_soc_defined_in_production": false,
+    "pack_soc_note": "No explicit pack SOC state in simulation_engine; app displays per-cell SOC traces.",
+    "average_soc_diagnostic_only": true
+  },
+  "throughput_definition": {
+    "production_metric_defined": false,
+    "production_note": "simulation_engine records current traces only; throughput is post-processed externally.",
+    "diagnostic_computation": {
+      "pack_ah": "integral(|i_a + i_b| dt)",
+      "cell_a_ah": "integral(|i_a| dt)",
+      "cell_b_ah": "integral(|i_b| dt)"
+    }
+  },
+  "charge_cycle_2_diagnostics": {
+    "initial_soc_a_pct": 0.1935148379494649,
+    "initial_soc_b_pct": 0.1935148379494649,
+    "final_soc_a_pct": 63.076848171271706,
+    "final_soc_b_pct": 63.076848171271706,
+    "pack_soc_if_defined": null,
+    "pack_soc_diagnostic_avg_pct": 63.076848171271706,
+    "initial_voltage_a_v": 2.9083170573871415,
+    "initial_voltage_b_v": 2.9083170573871415,
+    "final_voltage_a_v": 3.884251078387879,
+    "final_voltage_b_v": 3.884251078387879,
+    "pack_ah_throughput": 6.291111111111088,
+    "cell_a_ah_throughput": 3.145555555555544,
+    "cell_b_ah_throughput": 3.145555555555544,
+    "capacity_basis_used_for_soc": "cell-wise 5Ah each",
+    "cc_duration_s": 2262.0,
+    "cv_duration_s": 1800.0,
+    "cc_to_cv_transition": {
+      "timestamp_s": 5854.0,
+      "va_v": 4.150013767056727,
+      "vb_v": 4.150013767056727,
+      "v_avg_v": 4.150013767056727,
+      "v_max_v": 4.150013767056727
+    },
+    "termination_reason": "Cycle 2 (Charge): cv_safety_timeout: cv_elapsed=1801s > 1800s (V_avg=3.884V, I_avg_abs=0.0050A)",
+    "termination_current": {
+      "cell_a_a": -0.005,
+      "cell_b_a": -0.005,
+      "pack_a": -0.01,
+      "i_avg_abs_a": 0.005
+    },
+    "max_cell_voltage_v": 4.150013767056727,
+    "cv_ended_by_taper_current": false,
+    "cv_ended_by_safety_timeout": true
+  }
+}

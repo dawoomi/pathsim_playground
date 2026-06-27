@@ -45,11 +45,13 @@ class ParallelPackBlock(Block):
         self,
         cell_a: CellModel,
         cell_b: CellModel,
+        current_sharing_source: str = "Placeholder Resistance",
     ):
         super().__init__()
 
         self.cell_a = cell_a
         self.cell_b = cell_b
+        self.current_sharing_source = str(current_sharing_source)
         self._last_t = None
         self._debug_printed = False
 
@@ -70,12 +72,21 @@ class ParallelPackBlock(Block):
 
         soc_a = self.cell_a.get_soc()
         soc_b = self.cell_b.get_soc()
-        r_a = max(float(self.cell_a.get_resistance()), 1e-12)
-        r_b = max(float(self.cell_b.get_resistance()), 1e-12)
+        if (
+            self.current_sharing_source == "DFN Effective Resistance"
+            and hasattr(self.cell_a, "get_effective_resistance")
+            and hasattr(self.cell_b, "get_effective_resistance")
+        ):
+            r_a = max(float(self.cell_a.get_effective_resistance(current=i_pack)), 1e-12)
+            r_b = max(float(self.cell_b.get_effective_resistance(current=i_pack)), 1e-12)
+        else:
+            r_a = max(float(self.cell_a.get_resistance()), 1e-12)
+            r_b = max(float(self.cell_b.get_resistance()), 1e-12)
 
         # DEBUG: Print on first update or when SOC is at boundaries
         if not self._debug_printed or (abs(soc_a - 100.0) < 0.1 and abs(soc_b - 100.0) < 0.1):
             print(f"\n[ParallelPackBlock.update] t={t:.2f}s, SOC_A={soc_a:.1f}%, SOC_B={soc_b:.1f}%")
+            print(f"  Current-sharing source: {self.current_sharing_source}")
             print(f"  r_a_total = {r_a:.6f} Ohm (from cell_a.get_resistance())")
             print(f"  r_b_total = {r_b:.6f} Ohm (from cell_b.get_resistance())")
             print(f"  Current sharing: i_a = i_pack * ({r_b:.6f} / {r_a + r_b:.6f}), i_b = i_pack * ({r_a:.6f} / {r_a + r_b:.6f})")
