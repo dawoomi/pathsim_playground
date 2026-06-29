@@ -316,45 +316,52 @@ def run_simulation(
 
         cycle_reason = ""
         
-        # CC/CV state tracking for charge cycles
+        # ===== CC/CV state tracking for charge cycles =====
         cv_mode_active = False
         cv_mode_duration = 0.0
         cc_current_magnitude = abs(cycle_current)
         
         for _ in range(max_steps):
             elapsed = _record_step(sim, parallel_pack, dt, elapsed, result, cycle_index=cycle_idx + 1)
-            termination_logged = False
 
+            # ===== Stage 1: Read State =====
+            # Gather all voltages, currents, SOC, and derived values
             soc_a = result.soc_a_trace[-1]
             soc_b = result.soc_b_trace[-1]
             va = result.va_trace[-1]
             vb = result.vb_trace[-1]
             ia = result.ia_trace[-1]
             ib = result.ib_trace[-1]
-            
-            # ===== CC/CV Control for Charge Cycles =====
-            if not is_discharge:  # Charge cycle
-                v_avg = (va + vb) / 2.0
-                v_max = max(va, vb)
-                
-                # Enter CV mode from a target-based per-cell condition and keep CV latched.
+            v_avg = (va + vb) / 2.0
+            v_max = max(va, vb)
+            i_avg_abs = abs((ia + ib) / 2.0)
+            i_pack = ia + ib
+
+            # ===== Stage 2: Phase Evaluation =====
+            # Determine CC/CV state and update CV latch
+            if not is_discharge:  # Charge cycle only
+                # CC->CV transition: target-based per-cell entry
                 if cv_mode_active or v_max >= CV_ENTRY_V_PER_CELL:
                     if not cv_mode_active:
                         cv_mode_active = True
                         cv_mode_duration = 0.0
-                        i_pack_entry = ia + ib
                         print(
                             f"[Cycle {cycle_idx + 1}] CV entry t={elapsed:.1f}s "
                             f"V_avg={v_avg:.4f}V V_max={v_max:.4f}V "
-                            f"I_pack={i_pack_entry:.4f}A target={CHARGE_VOLTAGE_TARGET:.4f}V"
+                            f"I_pack={i_pack:.4f}A target={CHARGE_VOLTAGE_TARGET:.4f}V"
                         )
                     cv_mode_duration += dt
-                    
+                else:
+                    cv_mode_duration = 0.0
+
+            # ===== Stage 3: Command Generation =====
+            # Generate current command based on phase
+            if not is_discharge:  # Charge cycle
+                if cv_mode_active:
                     # CV mode: pack-level proportional control
                     i_cv_pack = _calculate_cv_charge_current(va, vb, cc_current_magnitude, parallel_pack.cell_a.capacity_ah)
                     
-                    # Apply per-cell voltage limiting (experimental: 4.16V limit with 50mV margin)
-                    # Calculate nominal per-cell currents using current divider (resistor network)
+                    # Calculate nominal per-cell currents using current divider
                     r_a = parallel_pack.cell_a.get_resistance()
                     r_b = parallel_pack.cell_b.get_resistance()
                     i_a_nominal = i_cv_pack * r_b / (r_a + r_b)
@@ -370,10 +377,14 @@ def run_simulation(
                     current_source.current = -i_cv_adjusted  # Negative for charging
                 else:
                     # CC mode: constant current
-                    cv_mode_duration = 0.0
                     current_source.current = float(cycle_current)
+
+            # ===== Stage 4: Termination Candidate Evaluation =====
+            # Check all termination conditions and build candidates
+            cycle_reason = ""
+            termination_logged = False
             
-            # Check discharge end condition
+            # Candidate 1: Generic cycle boundary (discharge SOC/voltage, charge SOC)
             cycle_reason = _cycle_end_reason(
                 is_discharge,
                 soc_a,
@@ -384,39 +395,42 @@ def run_simulation(
                 vb,
             )
             
-            # Check charge CV termination condition
+            # Candidate 2: CV taper termination (charge only, when in CV)
             if not is_discharge and cv_mode_active:
                 cv_termination_reason = _check_cv_termination(
                     va, vb, ia, ib, cv_mode_duration, parallel_pack.cell_a.capacity_ah
                 )
                 if cv_termination_reason:
                     cycle_reason = cv_termination_reason
-                    i_avg_abs = abs((ia + ib) / 2.0)
                     print(
                         f"[Cycle {cycle_idx + 1}] Charge termination t={elapsed:.1f}s "
                         f"reason={cv_termination_reason} "
-                        f"I_cell_avg_abs={i_avg_abs:.4f}A I_pack={ia + ib:.4f}A"
+                        f"I_cell_avg_abs={i_avg_abs:.4f}A I_pack={i_pack:.4f}A"
                     )
                     termination_logged = True
 
-            if not is_discharge and max(va, vb) >= SAFETY_MAX_CELL_V:
+            # Candidate 3: Safety termination (charge only, any phase)
+            if not is_discharge and v_max >= SAFETY_MAX_CELL_V:
                 cycle_reason = (
                     "charge_safety_max_cell_v: "
-                    f"V_max={max(va, vb):.4f}V >= {SAFETY_MAX_CELL_V:.4f}V"
+                    f"V_max={v_max:.4f}V >= {SAFETY_MAX_CELL_V:.4f}V"
                 )
                 print(
                     f"[Cycle {cycle_idx + 1}] Charge termination t={elapsed:.1f}s "
-                    f"reason={cycle_reason} I_pack={ia + ib:.4f}A"
+                    f"reason={cycle_reason} I_pack={i_pack:.4f}A"
                 )
                 termination_logged = True
 
+            # ===== Stage 5: Arbitration =====
+            # Apply winning termination reason (already selected above via overwrite precedence)
             if cycle_reason and (not is_discharge) and (not termination_logged):
-                i_avg_abs = abs((ia + ib) / 2.0)
                 print(
                     f"[Cycle {cycle_idx + 1}] Charge termination t={elapsed:.1f}s "
-                    f"reason={cycle_reason} I_cell_avg_abs={i_avg_abs:.4f}A I_pack={ia + ib:.4f}A"
+                    f"reason={cycle_reason} I_cell_avg_abs={i_avg_abs:.4f}A I_pack={i_pack:.4f}A"
                 )
             
+            # ===== Stage 6: Apply Result =====
+            # Break cycle if termination reason exists, otherwise continue to next step
             if cycle_reason:
                 break
 
