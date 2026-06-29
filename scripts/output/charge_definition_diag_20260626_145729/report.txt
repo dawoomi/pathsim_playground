@@ -1,0 +1,32 @@
+Charge Definitions Diagnostic Report
+==========================================
+
+Threshold inventory:
+- CHARGE_VOLTAGE_TARGET: 4.1500V | level=average-cell-level | used_for=CV current controller target and taper-termination prerequisite (v_avg >= target)
+- CV_ENTRY_V_PER_CELL: 4.1500V | level=max-cell-level | used_for=CC->CV transition trigger (condition on v_max)
+- SAFETY_MAX_CELL_V: 4.2000V | level=max-cell-level and cell-level | used_for=cell-voltage safety protection
+- DISCHARGE_VOLTAGE_CUTOFF: 2.5000V | level=cell-level (any cell) | used_for=discharge cycle termination
+- MODEL_UPPER_VOLTAGE_CUTOFF: 4.2000V | level=cell-model internal | used_for=DFN event bound inside PyBaMM model
+- MODEL_LOWER_VOLTAGE_CUTOFF: 2.5000V | level=cell-model internal | used_for=DFN event bound inside PyBaMM model
+
+Control summary:
+- CC->CV: v_max >= CV_ENTRY_V_PER_CELL
+- Charge termination: CV termination when (v_avg >= CHARGE_VOLTAGE_TARGET) AND (i_avg_abs <= taper_current_threshold); cv_safety_timeout is fallback only
+
+Charge cycle #2 diagnostics (5Ah/5Ah Chen2020):
+- Initial SOC A/B: 0.193515% / 0.193515%
+- Final SOC A/B: 74.574432% / 74.574432%
+- Pack SOC defined in production: False
+- Initial V A/B: 2.908317V / 2.908317V
+- Final V A/B: 4.200000V / 4.200000V
+- Throughput Ah (pack): 7.441162
+- Throughput Ah (cell A/B): 3.720581 / 3.720581
+- Capacity basis for SOC: cell-wise 5Ah each
+- CC duration: 2262.000s
+- CV duration: 758.000s
+- CC->CV transition: t=5854.0, v_avg=4.150013767056727, v_max=4.150013767056727
+- Termination reason: Cycle 2 (Charge): charge_safety_max_cell_v: V_max=4.2000V >= 4.2000V
+- Termination current (A): pack=-10.000000, cellA=-5.000000, cellB=-5.000000, i_avg_abs=5.000000
+- Max cell voltage during charge: 4.200000V
+- CV ended by taper current: False
+- CV ended by safety timeout: False

@@ -1,0 +1,29 @@
+Charge Definitions Diagnostic Report
+==========================================
+
+Threshold inventory:
+- CV_START: 4.0600V | level=average-cell-level | used_for=CC->CV transition trigger (condition on v_avg)
+- PER_CELL_LIMIT: 4.1600V | level=max-cell-level and cell-level | used_for=CC->CV transition trigger (condition on v_max) and per-cell CV current reduction
+- CHARGE_VOLTAGE_TARGET: 4.1500V | level=average-cell-level | used_for=CV current controller target and CV termination prerequisite (v_avg >= target)
+- DISCHARGE_VOLTAGE_CUTOFF: 2.5000V | level=cell-level (any cell) | used_for=discharge cycle termination
+- MODEL_UPPER_VOLTAGE_CUTOFF: 4.2000V | level=cell-model internal | used_for=DFN event bound inside PyBaMM model
+- MODEL_LOWER_VOLTAGE_CUTOFF: 2.5000V | level=cell-model internal | used_for=DFN event bound inside PyBaMM model
+
+Control summary:
+- CC->CV: (v_avg >= CV_START) OR (v_max >= PER_CELL_LIMIT)
+- Charge termination: CV termination when (v_avg >= CHARGE_VOLTAGE_TARGET) AND ((i_avg <= I_threshold) OR (cv_elapsed > T_threshold)); also charge can end by SOC upper bound
+
+Charge cycle #2 diagnostics (5Ah/5Ah Chen2020):
+- Initial SOC A/B: 0.193515% / 0.193515%
+- Final SOC A/B: 73.629589% / 73.629589%
+- Pack SOC defined in production: False
+- Initial V A/B: 2.908317V / 2.908317V
+- Final V A/B: 4.191124V / 4.191124V
+- Throughput Ah (pack): 7.346385
+- Throughput Ah (cell A/B): 3.673193 / 3.673193
+- Capacity basis for SOC: cell-wise 5Ah each
+- CC duration: 1919.000s
+- CV duration: 1032.000s
+- CC->CV transition: t=5511.0, v_avg=4.060083179114469, v_max=4.060083179114469
+- Termination reason: Cycle 2 (Charge): CV termination: V_avg=4.191V >= 4.15V AND duration 31s > 30s
+- Termination current (A): pack=-9.824702, cellA=-4.912351, cellB=-4.912351, i_avg_abs=4.912351
