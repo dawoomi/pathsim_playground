@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import List
+from typing import Any, Callable, List
 
 from pathsim import Simulation
 
@@ -68,6 +68,38 @@ _CHARGE_CV_PER_CELL_MARGIN_V = max(1e-6, SAFETY_MAX_CELL_V - CHARGE_VOLTAGE_TARG
 _DISCHARGE_VOLTAGE_CUTOFF_V = 2.5  # DFN voltage cutoff for discharge end (V)
 
 
+def _calculate_power_cv_charge_current(
+    va: float,
+    vb: float,
+    cc_current: float,
+    gamma: float = 1.5,
+) -> float:
+    """Calculate CV charge current with power-law shaping near target."""
+    v_avg = (va + vb) / 2.0
+    voltage_error = CHARGE_VOLTAGE_TARGET - v_avg
+    voltage_window = _CHARGE_CV_PER_CELL_MARGIN_V
+
+    if voltage_window <= 0:
+        return 0.0
+
+    ratio = voltage_error / voltage_window
+    if ratio <= 0.0:
+        i_cv = 0.0
+    else:
+        i_cv = abs(cc_current) * (min(1.0, ratio) ** gamma)
+
+    return max(i_cv, _CHARGE_CV_MIN_CURRENT_A)
+
+
+def _calculate_quadratic_cv_charge_current(
+    va: float,
+    vb: float,
+    cc_current: float,
+) -> float:
+    """Calculate CV charge current with quadratic shaping near target."""
+    return _calculate_power_cv_charge_current(va, vb, cc_current, gamma=2.0)
+
+
 def _calculate_cv_charge_current(
     va: float,
     vb: float,
@@ -101,13 +133,229 @@ def _calculate_cv_charge_current(
     return i_cv
 
 
+def _evaluate_linear_cccv_policy(
+    policy_input: dict[str, Any],
+    policy_params: dict[str, Any],
+    policy_state: dict[str, Any],
+) -> tuple[float, dict[str, Any], dict[str, Any]]:
+    """Default linear CCCV policy evaluator."""
+    _ = policy_params
+    target = _calculate_cv_charge_current(
+        policy_input["va"],
+        policy_input["vb"],
+        policy_input["i_cc_magnitude_a"],
+        policy_input["capacity_ah"],
+    )
+    telemetry = {
+        "policy_mode": "normal",
+        "voltage_error_v": policy_input["charge_voltage_target_v"] - policy_input["v_avg"],
+        "effective_gain_a_per_v": abs(policy_input["i_cc_magnitude_a"]) / max(1e-12, _CHARGE_CV_PER_CELL_MARGIN_V),
+    }
+    return target, policy_state, telemetry
+
+
+def _evaluate_power_cccv_policy(
+    policy_input: dict[str, Any],
+    policy_params: dict[str, Any],
+    policy_state: dict[str, Any],
+) -> tuple[float, dict[str, Any], dict[str, Any]]:
+    """Power-law CCCV policy evaluator."""
+    gamma = float(policy_params.get("gamma", 1.5))
+    target = _calculate_power_cv_charge_current(
+        policy_input["va"],
+        policy_input["vb"],
+        policy_input["i_cc_magnitude_a"],
+        gamma=gamma,
+    )
+    telemetry = {
+        "policy_mode": "normal",
+        "voltage_error_v": policy_input["charge_voltage_target_v"] - policy_input["v_avg"],
+        "effective_gain_a_per_v": "nonlinear",
+        "gamma": gamma,
+    }
+    return target, policy_state, telemetry
+
+
+def _evaluate_quadratic_cccv_policy(
+    policy_input: dict[str, Any],
+    policy_params: dict[str, Any],
+    policy_state: dict[str, Any],
+) -> tuple[float, dict[str, Any], dict[str, Any]]:
+    """Quadratic CCCV policy evaluator."""
+    _ = policy_params
+    target = _calculate_quadratic_cv_charge_current(
+        policy_input["va"],
+        policy_input["vb"],
+        policy_input["i_cc_magnitude_a"],
+    )
+    telemetry = {
+        "policy_mode": "normal",
+        "voltage_error_v": policy_input["charge_voltage_target_v"] - policy_input["v_avg"],
+        "effective_gain_a_per_v": "nonlinear",
+    }
+    return target, policy_state, telemetry
+
+
+CHARGE_POLICY_REGISTRY: dict[str, dict[str, Any]] = {
+    "linear_cccv": {
+        "policy_id": "linear_cccv",
+        "policy_version": "1.0.0",
+        "policy_capabilities": {
+            "supports_cc": True,
+            "supports_cv": True,
+            "supports_step_charge": False,
+            "supports_discharge": False,
+        },
+        "required_signals": ["time_s", "dt_s", "va", "vb", "v_avg", "v_max", "i_pack"],
+        "optional_signals": ["temperature_c", "plating_risk_score", "diffusion_estimator", "anode_potential_v"],
+        "evaluator": _evaluate_linear_cccv_policy,
+    },
+    "power_cccv": {
+        "policy_id": "power_cccv",
+        "policy_version": "1.0.0",
+        "policy_capabilities": {
+            "supports_cc": True,
+            "supports_cv": True,
+            "supports_step_charge": False,
+            "supports_discharge": False,
+        },
+        "required_signals": ["time_s", "dt_s", "va", "vb", "v_avg", "v_max", "i_pack"],
+        "optional_signals": ["temperature_c", "plating_risk_score", "diffusion_estimator", "anode_potential_v"],
+        "evaluator": _evaluate_power_cccv_policy,
+    },
+    "quadratic_cccv": {
+        "policy_id": "quadratic_cccv",
+        "policy_version": "1.0.0",
+        "policy_capabilities": {
+            "supports_cc": True,
+            "supports_cv": True,
+            "supports_step_charge": False,
+            "supports_discharge": False,
+        },
+        "required_signals": ["time_s", "dt_s", "va", "vb", "v_avg", "v_max", "i_pack"],
+        "optional_signals": ["temperature_c", "plating_risk_score", "diffusion_estimator", "anode_potential_v"],
+        "evaluator": _evaluate_quadratic_cccv_policy,
+    },
+}
+
+
+def _get_charge_policy_spec(policy_id: str) -> dict[str, Any]:
+    """Resolve policy metadata and evaluator from registry."""
+    if policy_id not in CHARGE_POLICY_REGISTRY:
+        available = ", ".join(sorted(CHARGE_POLICY_REGISTRY.keys()))
+        raise ValueError(f"Unknown charge policy '{policy_id}'. Available: {available}")
+    return CHARGE_POLICY_REGISTRY[policy_id]
+
+
+def _validate_policy_signals(policy_spec: dict[str, Any], available_signals: set[str]) -> tuple[list[str], list[str]]:
+    """Return missing required/optional signals for a policy."""
+    missing_required = [s for s in policy_spec["required_signals"] if s not in available_signals]
+    missing_optional = [s for s in policy_spec["optional_signals"] if s not in available_signals]
+    return missing_required, missing_optional
+
+
+def _build_stage3_policy_input(
+    elapsed: float,
+    dt: float,
+    cycle_idx: int,
+    va: float,
+    vb: float,
+    ia: float,
+    ib: float,
+    v_avg: float,
+    v_max: float,
+    i_pack: float,
+    cc_current_magnitude: float,
+    capacity_ah: float,
+) -> dict[str, Any]:
+    """Build canonical Stage 3 policy input payload."""
+    return {
+        "time_s": elapsed,
+        "dt_s": dt,
+        "cycle_index": cycle_idx + 1,
+        "va": va,
+        "vb": vb,
+        "v_avg": v_avg,
+        "v_max": v_max,
+        "ia": ia,
+        "ib": ib,
+        "i_pack": i_pack,
+        "i_cc_magnitude_a": cc_current_magnitude,
+        "capacity_ah": capacity_ah,
+        "charge_voltage_target_v": CHARGE_VOLTAGE_TARGET,
+        "safety_max_cell_v": SAFETY_MAX_CELL_V,
+        "cv_margin_v": _CHARGE_CV_PER_CELL_MARGIN_V,
+        "min_charge_current_a": _CHARGE_CV_MIN_CURRENT_A,
+        "temperature_c": None,
+        "plating_risk_score": None,
+        "diffusion_estimator": None,
+        "anode_potential_v": None,
+    }
+
+
+def _smooth_cv_command(
+    target: float,
+    cc_current: float,
+    cv_state: dict,
+    dt: float,
+) -> tuple[float, dict]:
+    """
+    Smooth CV command to prevent bang-bang oscillation (Slice 2).
+    
+    Uses previous command memory to enforce smooth ramp transitions.
+    Prevents sudden jumps between high and low currents.
+    
+    Aggressive asymmetric ramp limiting:
+    - Ramp DOWN: No limit (follow target immediately when decreasing)
+    - Ramp UP: 5% per second (prevents overshoot oscillation)
+    
+    Strategy: Allow current to drop rapidly when proportional law commands low,
+    but prevent rapid rise to reduce oscillatory feedback.
+    
+    Args:
+        target: Target command from proportional control law (A)
+        cc_current: Full CC current magnitude (A)
+        cv_state: State dict with 'prev_command' and 'is_initialized'
+        dt: Time step (s)
+    
+    Returns:
+        (command, updated_cv_state): Smoothed command and updated state
+    """
+    # Initialize on first call
+    if not cv_state.get('is_initialized', False):
+        cv_state['prev_command'] = target
+        cv_state['is_initialized'] = True
+        return target, cv_state
+    
+    # On subsequent calls: smooth the transition with asymmetric ramp
+    prev = cv_state['prev_command']
+    delta = target - prev
+    
+    if delta > 0:
+        # Ramping UP: slow (5% per second) to prevent overshoot
+        max_ramp_per_step = cc_current * 0.05 * (dt / 1.0)
+        if abs(delta) <= max_ramp_per_step:
+            command = target
+        else:
+            command = prev + max_ramp_per_step
+    else:
+        # Ramping DOWN: no limit, follow immediately for taper convergence
+        command = target
+    
+    # Update state for next step
+    cv_state['prev_command'] = command
+    
+    return command, cv_state
+
+
 def _calculate_per_cell_cv_currents(
     va: float,
     vb: float,
     ia_nominal: float,
     ib_nominal: float,
     v_limit: float = CHARGE_VOLTAGE_TARGET,
-) -> tuple[float, float]:
+    per_cell_state: dict = None,
+) -> tuple[float, float, dict]:
     """
     Apply per-cell voltage limiting during CV charging.
     
@@ -118,10 +366,14 @@ def _calculate_per_cell_cv_currents(
         va, vb: Cell A and B voltages (V)
         ia_nominal, ib_nominal: Nominal charging currents (A)
         v_limit: Per-cell voltage limit (V)
+        per_cell_state: State dict (unused for Slice 2 - kept for compatibility)
     
     Returns:
-        (ia_adjusted, ib_adjusted): Adjusted currents with per-cell limiting
+        (ia_adjusted, ib_adjusted, per_cell_state): Adjusted currents and state
     """
+    if per_cell_state is None:
+        per_cell_state = {}
+    
     ia_adjusted = ia_nominal
     ib_adjusted = ib_nominal
     margin = _CHARGE_CV_PER_CELL_MARGIN_V
@@ -145,7 +397,7 @@ def _calculate_per_cell_cv_currents(
             reduction_factor = 0.0 if over_voltage > 0 else 1.0
         ib_adjusted = ib_nominal * reduction_factor
     
-    return ia_adjusted, ib_adjusted
+    return ia_adjusted, ib_adjusted, per_cell_state
 
 
 def _check_cv_termination(
@@ -251,6 +503,8 @@ def run_simulation(
     alternate_charge_discharge: bool = False,
     soc_lower_bound: float = 0.0,
     soc_upper_bound: float = 100.0,
+    charge_policy_id: str = "linear_cccv",
+    charge_policy_params: dict[str, Any] | None = None,
 ) -> SimulationResult:
     """
     Execute pack simulation for fixed-time or cycle mode.
@@ -289,6 +543,27 @@ def run_simulation(
 
     max_steps = int(float(max_cycle_time) / float(dt))
     cycle_count = max(1, int(cycle_count))
+    charge_policy_params = {} if charge_policy_params is None else dict(charge_policy_params)
+    policy_spec = _get_charge_policy_spec(charge_policy_id)
+    available_signals = {
+        "time_s", "dt_s", "cycle_index",
+        "va", "vb", "v_avg", "v_max", "ia", "ib", "i_pack",
+        "i_cc_magnitude_a", "capacity_ah", "charge_voltage_target_v",
+        "safety_max_cell_v", "cv_margin_v", "min_charge_current_a",
+    }
+    missing_required, missing_optional = _validate_policy_signals(policy_spec, available_signals)
+    if missing_required:
+        raise ValueError(
+            f"Charge policy '{charge_policy_id}' missing required signals: {missing_required}"
+        )
+    if missing_optional:
+        print(
+            f"[Stage3Policy] optional signals unavailable for '{charge_policy_id}': {missing_optional}"
+        )
+    print(
+        f"[Stage3Policy] selected='{policy_spec['policy_id']}' "
+        f"version={policy_spec['policy_version']}"
+    )
 
     for cycle_idx in range(cycle_count):
         cycle_current = _current_for_cycle(pack_current, cycle_idx, alternate_charge_discharge)
@@ -320,6 +595,9 @@ def run_simulation(
         cv_mode_active = False
         cv_mode_duration = 0.0
         cc_current_magnitude = abs(cycle_current)
+        cv_command_state = {}  # Slice 2: State for smooth CV command
+        per_cell_state = {}  # Slice 2: State for per-cell limiting hysteresis
+        policy_state: dict[str, Any] = {}
         
         for _ in range(max_steps):
             elapsed = _record_step(sim, parallel_pack, dt, elapsed, result, cycle_index=cycle_idx + 1)
@@ -358,8 +636,27 @@ def run_simulation(
             # Generate current command based on phase
             if not is_discharge:  # Charge cycle
                 if cv_mode_active:
-                    # CV mode: pack-level proportional control
-                    i_cv_pack = _calculate_cv_charge_current(va, vb, cc_current_magnitude, parallel_pack.cell_a.capacity_ah)
+                    # CV mode: policy-driven target generation + existing smoothing chain
+                    policy_input = _build_stage3_policy_input(
+                        elapsed=elapsed,
+                        dt=dt,
+                        cycle_idx=cycle_idx,
+                        va=va,
+                        vb=vb,
+                        ia=ia,
+                        ib=ib,
+                        v_avg=v_avg,
+                        v_max=v_max,
+                        i_pack=i_pack,
+                        cc_current_magnitude=cc_current_magnitude,
+                        capacity_ah=parallel_pack.cell_a.capacity_ah,
+                    )
+                    target, policy_state, _policy_telemetry = policy_spec["evaluator"](
+                        policy_input,
+                        charge_policy_params,
+                        policy_state,
+                    )
+                    i_cv_pack, cv_command_state = _smooth_cv_command(target, cc_current_magnitude, cv_command_state, dt)
                     
                     # Calculate nominal per-cell currents using current divider
                     r_a = parallel_pack.cell_a.get_resistance()
@@ -368,8 +665,8 @@ def run_simulation(
                     i_b_nominal = i_cv_pack * r_a / (r_a + r_b)
                     
                     # Apply per-cell feedback limiting
-                    i_a_adjusted, i_b_adjusted = _calculate_per_cell_cv_currents(
-                        va, vb, i_a_nominal, i_b_nominal, CHARGE_VOLTAGE_TARGET
+                    i_a_adjusted, i_b_adjusted, per_cell_state = _calculate_per_cell_cv_currents(
+                        va, vb, i_a_nominal, i_b_nominal, CHARGE_VOLTAGE_TARGET, per_cell_state
                     )
                     
                     # Total pack current (sum of adjusted per-cell currents)

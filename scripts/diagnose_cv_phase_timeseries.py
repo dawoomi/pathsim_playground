@@ -52,12 +52,14 @@ def _reconstruct_cv_command(va: float, vb: float, cc_current_magnitude: float) -
     # Symmetric nominal split for two identical cells in this diagnostic scenario.
     i_a_nominal = 0.5 * i_cv_commanded
     i_b_nominal = 0.5 * i_cv_commanded
-    i_a_adjusted, i_b_adjusted = se._calculate_per_cell_cv_currents(
+    per_cell_state = {}  # Initialize state for hysteresis tracking (Slice 2)
+    i_a_adjusted, i_b_adjusted, _ = se._calculate_per_cell_cv_currents(
         va,
         vb,
         i_a_nominal,
         i_b_nominal,
         se.CHARGE_VOLTAGE_TARGET,
+        per_cell_state,
     )
     i_cv_adjusted = i_a_adjusted + i_b_adjusted
 
