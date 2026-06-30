@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import csv
+import json
+from datetime import datetime
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Callable, List
 
 from pathsim import Simulation
@@ -23,6 +27,190 @@ class SimulationResult:
     stop_reason: str = ""
     cycle_reasons: List[str] = field(default_factory=list)
     completed_cycles: int = 0
+    cycle_summaries: List[dict[str, Any]] = field(default_factory=list)
+    aging_summary: dict[str, Any] = field(default_factory=dict)
+    aging_artifacts: dict[str, str] = field(default_factory=dict)
+
+
+def _capacity_from_soc_window(delta_soc_pct: float, throughput_ah: float) -> float | None:
+    """Estimate full-capacity equivalent from throughput and SOC window."""
+    soc_window_fraction = abs(delta_soc_pct) / 100.0
+    if soc_window_fraction <= 1e-12:
+        return None
+    return throughput_ah / soc_window_fraction
+
+
+def _build_cycle_summaries(
+    result: SimulationResult,
+    pack_current: float,
+    alternate_charge_discharge: bool,
+    nominal_capacity_a: float,
+    nominal_capacity_b: float,
+) -> list[dict[str, Any]]:
+    """Build cycle-level FCC/SOH summary rows from recorded traces."""
+    rows: list[dict[str, Any]] = []
+    if not result.time_trace or not result.cycle_index_trace:
+        return rows
+
+    nominal_capacity_a = max(float(nominal_capacity_a), 1e-12)
+    nominal_capacity_b = max(float(nominal_capacity_b), 1e-12)
+    nominal_capacity_pack = nominal_capacity_a + nominal_capacity_b
+
+    max_cycle_num = max(int(x) for x in result.cycle_index_trace)
+    for cycle_num in range(1, max_cycle_num + 1):
+        indices = [i for i, c in enumerate(result.cycle_index_trace) if int(c) == cycle_num]
+        if not indices:
+            continue
+
+        i_start = indices[0]
+        i_end = indices[-1]
+
+        start_soc_a = float(result.soc_a_trace[i_start])
+        end_soc_a = float(result.soc_a_trace[i_end])
+        start_soc_b = float(result.soc_b_trace[i_start])
+        end_soc_b = float(result.soc_b_trace[i_end])
+
+        delta_soc_a_pct = end_soc_a - start_soc_a
+        delta_soc_b_pct = end_soc_b - start_soc_b
+
+        throughput_a_ah = abs(delta_soc_a_pct) / 100.0 * nominal_capacity_a
+        throughput_b_ah = abs(delta_soc_b_pct) / 100.0 * nominal_capacity_b
+        throughput_pack_ah = throughput_a_ah + throughput_b_ah
+
+        fcc_estimate_a_ah = _capacity_from_soc_window(delta_soc_a_pct, throughput_a_ah)
+        fcc_estimate_b_ah = _capacity_from_soc_window(delta_soc_b_pct, throughput_b_ah)
+
+        soc_window_pack_fraction = 0.0
+        if nominal_capacity_pack > 0:
+            soc_window_pack_fraction = (
+                (abs(delta_soc_a_pct) / 100.0) * nominal_capacity_a
+                + (abs(delta_soc_b_pct) / 100.0) * nominal_capacity_b
+            ) / nominal_capacity_pack
+        if soc_window_pack_fraction > 1e-12:
+            fcc_estimate_pack_ah = throughput_pack_ah / soc_window_pack_fraction
+        else:
+            fcc_estimate_pack_ah = None
+
+        soh_a_pct = None if fcc_estimate_a_ah is None else (fcc_estimate_a_ah / nominal_capacity_a) * 100.0
+        soh_b_pct = None if fcc_estimate_b_ah is None else (fcc_estimate_b_ah / nominal_capacity_b) * 100.0
+        soh_pack_pct = None
+        if fcc_estimate_pack_ah is not None and nominal_capacity_pack > 0:
+            soh_pack_pct = (fcc_estimate_pack_ah / nominal_capacity_pack) * 100.0
+
+        signed_current = _current_for_cycle(pack_current, cycle_num - 1, alternate_charge_discharge)
+        direction = "Discharge" if signed_current > 0.0 else "Charge"
+
+        cycle_reason = ""
+        if cycle_num - 1 < len(result.cycle_reasons):
+            cycle_reason = result.cycle_reasons[cycle_num - 1]
+
+        rows.append(
+            {
+                "cycle_index": cycle_num,
+                "direction": direction,
+                "time_start_s": float(result.time_trace[i_start]),
+                "time_end_s": float(result.time_trace[i_end]),
+                "duration_s": float(result.time_trace[i_end] - result.time_trace[i_start]),
+                "start_soc_a_pct": start_soc_a,
+                "end_soc_a_pct": end_soc_a,
+                "delta_soc_a_pct": float(delta_soc_a_pct),
+                "start_soc_b_pct": start_soc_b,
+                "end_soc_b_pct": end_soc_b,
+                "delta_soc_b_pct": float(delta_soc_b_pct),
+                "throughput_a_ah": float(throughput_a_ah),
+                "throughput_b_ah": float(throughput_b_ah),
+                "throughput_pack_ah": float(throughput_pack_ah),
+                "fcc_estimate_a_ah": fcc_estimate_a_ah,
+                "fcc_estimate_b_ah": fcc_estimate_b_ah,
+                "fcc_estimate_pack_ah": fcc_estimate_pack_ah,
+                "soh_a_pct": soh_a_pct,
+                "soh_b_pct": soh_b_pct,
+                "soh_pack_pct": soh_pack_pct,
+                "end_va_v": float(result.va_trace[i_end]),
+                "end_vb_v": float(result.vb_trace[i_end]),
+                "termination_reason": cycle_reason,
+            }
+        )
+
+    return rows
+
+
+def _build_aging_summary(cycle_rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Build aggregate FCC/SOH reporting metrics for aging-study observability."""
+    if not cycle_rows:
+        return {
+            "cycle_count": 0,
+            "fcc_tracking_available": False,
+            "soh_tracking_available": False,
+            "notes": "No cycle data recorded.",
+        }
+
+    def _series(key: str) -> list[float]:
+        vals: list[float] = []
+        for row in cycle_rows:
+            v = row.get(key)
+            if isinstance(v, (int, float)):
+                vals.append(float(v))
+        return vals
+
+    fcc_pack = _series("fcc_estimate_pack_ah")
+    soh_pack = _series("soh_pack_pct")
+
+    def _consistency(vals: list[float]) -> dict[str, Any]:
+        if not vals:
+            return {"count": 0, "min": None, "max": None, "span": None, "mean": None}
+        vmin = min(vals)
+        vmax = max(vals)
+        return {
+            "count": len(vals),
+            "min": vmin,
+            "max": vmax,
+            "span": vmax - vmin,
+            "mean": sum(vals) / len(vals),
+        }
+
+    return {
+        "cycle_count": len(cycle_rows),
+        "fcc_tracking_available": bool(fcc_pack),
+        "soh_tracking_available": bool(soh_pack),
+        "fcc_pack_stats": _consistency(fcc_pack),
+        "soh_pack_stats": _consistency(soh_pack),
+        "reporting_columns": [
+            "cycle_index",
+            "direction",
+            "throughput_pack_ah",
+            "fcc_estimate_pack_ah",
+            "soh_pack_pct",
+            "termination_reason",
+        ],
+    }
+
+
+def _write_aging_artifacts(cycle_rows: list[dict[str, Any]], aging_summary: dict[str, Any]) -> dict[str, str]:
+    """Write per-cycle FCC/SOH summary artifacts for aging-study reporting."""
+    if not cycle_rows:
+        return {}
+
+    out_dir = Path("scripts/output") / f"aging_cycle_summary_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    csv_path = out_dir / "cycle_summary.csv"
+    json_path = out_dir / "aging_summary.json"
+
+    fieldnames = list(cycle_rows[0].keys())
+    with csv_path.open("w", newline="") as fp:
+        writer = csv.DictWriter(fp, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(cycle_rows)
+
+    with json_path.open("w") as fp:
+        json.dump({"aging_summary": aging_summary, "cycle_rows": cycle_rows}, fp, indent=2)
+
+    return {
+        "output_dir": str(out_dir),
+        "cycle_summary_csv": str(csv_path),
+        "aging_summary_json": str(json_path),
+    }
 
 
 def _record_step(
@@ -529,6 +717,15 @@ def run_simulation(
             elapsed = _record_step(sim, parallel_pack, dt, elapsed, result, cycle_index=1)
         result.stop_reason = "Fixed duration reached"
         result.completed_cycles = 1
+        result.cycle_summaries = _build_cycle_summaries(
+            result,
+            pack_current=pack_current,
+            alternate_charge_discharge=alternate_charge_discharge,
+            nominal_capacity_a=parallel_pack.cell_a.capacity_ah,
+            nominal_capacity_b=parallel_pack.cell_b.capacity_ah,
+        )
+        result.aging_summary = _build_aging_summary(result.cycle_summaries)
+        result.aging_artifacts = _write_aging_artifacts(result.cycle_summaries, result.aging_summary)
         return result
 
     if abs(float(pack_current)) < 1e-12:
@@ -761,5 +958,15 @@ def run_simulation(
             f"{result.completed_cycles}/{cycle_count} cycles completed. "
             f"Last: {result.stop_reason}"
         )
+
+    result.cycle_summaries = _build_cycle_summaries(
+        result,
+        pack_current=pack_current,
+        alternate_charge_discharge=alternate_charge_discharge,
+        nominal_capacity_a=parallel_pack.cell_a.capacity_ah,
+        nominal_capacity_b=parallel_pack.cell_b.capacity_ah,
+    )
+    result.aging_summary = _build_aging_summary(result.cycle_summaries)
+    result.aging_artifacts = _write_aging_artifacts(result.cycle_summaries, result.aging_summary)
 
     return result
