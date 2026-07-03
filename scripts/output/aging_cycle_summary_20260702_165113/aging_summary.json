@@ -1,0 +1,81 @@
+{
+  "aging_summary": {
+    "cycle_count": 2,
+    "fcc_tracking_available": true,
+    "soh_tracking_available": true,
+    "fcc_pack_stats": {
+      "count": 1,
+      "min": 10.0,
+      "max": 10.0,
+      "span": 0.0,
+      "mean": 10.0
+    },
+    "soh_pack_stats": {
+      "count": 1,
+      "min": 100.0,
+      "max": 100.0,
+      "span": 0.0,
+      "mean": 100.0
+    },
+    "reporting_columns": [
+      "cycle_index",
+      "direction",
+      "throughput_pack_ah",
+      "fcc_estimate_pack_ah",
+      "soh_pack_pct",
+      "termination_reason"
+    ]
+  },
+  "cycle_rows": [
+    {
+      "cycle_index": 1,
+      "direction": "Discharge",
+      "time_start_s": 1.0,
+      "time_end_s": 558.0,
+      "duration_s": 557.0,
+      "start_soc_a_pct": 99.81666666666668,
+      "end_soc_a_pct": 53.43189924010472,
+      "delta_soc_a_pct": -46.38476742656196,
+      "start_soc_b_pct": 99.81666666666668,
+      "end_soc_b_pct": 53.43189924010472,
+      "delta_soc_b_pct": -46.38476742656196,
+      "throughput_a_ah": 2.319238371328098,
+      "throughput_b_ah": 2.319238371328098,
+      "throughput_pack_ah": 4.638476742656196,
+      "fcc_estimate_a_ah": 5.0,
+      "fcc_estimate_b_ah": 5.0,
+      "fcc_estimate_pack_ah": 10.0,
+      "soh_a_pct": 100.0,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "end_va_v": 2.4999999999999885,
+      "end_vb_v": 2.4999999999999885,
+      "termination_reason": "Cycle 1 (Discharge): Discharge end: at least one cell reached voltage cutoff (2.50 V)"
+    },
+    {
+      "cycle_index": 2,
+      "direction": "Charge",
+      "time_start_s": 559.0,
+      "time_end_s": 20558.0,
+      "duration_s": 19999.0,
+      "start_soc_a_pct": 53.43189924010472,
+      "end_soc_a_pct": 53.43189924010472,
+      "delta_soc_a_pct": 0.0,
+      "start_soc_b_pct": 53.43189924010472,
+      "end_soc_b_pct": 53.43189924010472,
+      "delta_soc_b_pct": 0.0,
+      "throughput_a_ah": 0.0,
+      "throughput_b_ah": 0.0,
+      "throughput_pack_ah": 0.0,
+      "fcc_estimate_a_ah": null,
+      "fcc_estimate_b_ah": null,
+      "fcc_estimate_pack_ah": null,
+      "soh_a_pct": null,
+      "soh_b_pct": null,
+      "soh_pack_pct": null,
+      "end_va_v": 2.4999999999999885,
+      "end_vb_v": 2.4999999999999885,
+      "termination_reason": "Cycle 2 (Charge): Max cycle time reached"
+    }
+  ]
+}

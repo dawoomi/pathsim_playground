@@ -1,0 +1,28 @@
+{
+  "requested_cycles": 12,
+  "completed_cycles": 12,
+  "stop_reason": "12/12 cycles completed. Last: Charge end: at least one cell reached upper SOC bound (80.0%)",
+  "artifacts": {
+    "output_dir": "scripts/output/aging_cycle_summary_20260630_151731",
+    "cycle_summary_csv": "scripts/output/aging_cycle_summary_20260630_151731/cycle_summary.csv",
+    "aging_summary_json": "scripts/output/aging_cycle_summary_20260630_151731/aging_summary.json"
+  },
+  "checks": {
+    "fcc_recorded": true,
+    "soh_computed": true,
+    "cycle_summary_accumulated": true,
+    "csv_integrity_ok": true
+  },
+  "rows_in_csv": 12,
+  "fcc_pack_stats": {
+    "min": 6.1,
+    "max": 6.1000000000000005,
+    "mean": 6.099999999999999
+  },
+  "soh_pack_stats": {
+    "min": 100.0,
+    "max": 100.00000000000004,
+    "mean": 100.00000000000001
+  },
+  "json_cycle_count": 12
+}

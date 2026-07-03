@@ -1,0 +1,52 @@
+{
+  "output_dir": "scripts/output/full_cycle_aging_experiment_20260701_151140_50cycles",
+  "required_plots_present": {
+    "voltage_overlay_cycles_1_10_25_50.png": true,
+    "charge_ah_vs_cycle.png": true,
+    "discharge_ah_vs_cycle.png": true,
+    "resistance_vs_cycle.png": true,
+    "lli_vs_cycle.png": true,
+    "lam_neg_vs_cycle.png": true,
+    "lam_pos_vs_cycle.png": true
+  },
+  "capacity_metrics": {
+    "charge_ah_start": 5.359622061097074,
+    "charge_ah_end": 5.315251433008635,
+    "charge_ah_delta": -0.044370628088438835,
+    "charge_ah_pct_change": -0.8278685993645674,
+    "discharge_ah_start": 5.609666666666668,
+    "discharge_ah_end": 5.284875637240681,
+    "discharge_ah_delta": -0.32479102942598725,
+    "discharge_ah_pct_change": -5.789845435129603
+  },
+  "resistance_metrics": {
+    "resistance_a_start": 2.55532526578046,
+    "resistance_a_end": 4.169125301839351,
+    "resistance_a_delta": 1.6138000360588909,
+    "resistance_a_pct_change": 63.15438811919687,
+    "resistance_b_start": 2.688223120986981,
+    "resistance_b_end": 14.404091887126388,
+    "resistance_b_delta": 11.715868766139407,
+    "resistance_b_pct_change": 435.8220370427409
+  },
+  "degradation_metrics": {
+    "lli_a_delta": -4.509350986799283e-06,
+    "lli_b_delta": -5.368404771399944e-06,
+    "lam_neg_a_delta": -0.0001804902456540783,
+    "lam_neg_b_delta": -0.0001829845490276783,
+    "lam_pos_a_delta": 2.8421709430404014e-14,
+    "lam_pos_b_delta": 2.8421709430404014e-14
+  },
+  "voltage_shift_metrics": {
+    "cycle1_duration_s": 18120.0,
+    "cycle50_duration_s": 18960.0,
+    "duration_delta_s": 840.0,
+    "end_vavg_cycle1": 2.5659589159162906,
+    "end_vavg_cycle50": 4.186356773428848,
+    "end_vavg_delta": 1.6203978575125575,
+    "mean_curve_delta_v": 0.14188088133591834,
+    "max_curve_delta_v": 1.6203978575125575,
+    "min_curve_delta_v": -1.2334070124704737,
+    "rmse_curve_delta_v": 0.6143773659429392
+  }
+}

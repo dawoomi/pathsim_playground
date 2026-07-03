@@ -1,0 +1,3 @@
+charge_cycle_index,duration_s,vmax_max_v,i_avg_abs_min_a,end_va_v,end_vb_v,termination_reason
+2,19140.0,4.200000000000026,0.00499999999999871,4.200000000000026,4.179811290732642,"Cycle 2 (Charge): cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.190V, I_avg_abs=0.2077A)"
+36,71940.0,4.199999999999999,0.9999999999999998,4.199999999999999,4.199999999999999,Cycle 36 (Charge): Max cycle time reached

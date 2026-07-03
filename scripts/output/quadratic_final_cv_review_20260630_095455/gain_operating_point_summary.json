@@ -1,0 +1,39 @@
+{
+  "latest_folder": "scripts/output/quadratic_final_cv_review_20260630_095455",
+  "full_csv": "scripts/output/quadratic_final_cv_review_20260630_095455/cv_full_export.csv",
+  "cv_time_start_s": 5854.0,
+  "cv_time_end_s": 7654.0,
+  "cv_duration_s": 1800.0,
+  "voltage_error_range_v": [
+    -1.3767056726621265e-05,
+    0.1353618733967714
+  ],
+  "voltage_error_mean_v": 0.03510561036853677,
+  "late_half_voltage_error_range_v": [
+    0.0176115126160318,
+    0.046874081795222
+  ],
+  "late_half_voltage_error_mean_v": 0.029563158444297095,
+  "regen_steps_count": 629,
+  "regen_error_range_v": [
+    0.0243432832705599,
+    0.1353618733967714
+  ],
+  "regen_error_mean_v": 0.04014328292273733,
+  "theory_gain_range_overall_A_per_V": [
+    0.0,
+    400.0
+  ],
+  "theory_gain_mean_overall_A_per_V": 277.0703614875416,
+  "theory_gain_range_late_half_A_per_V": [
+    140.8921009282544,
+    374.992654361776
+  ],
+  "theory_gain_mean_late_half_A_per_V": 236.50526755437676,
+  "actual_regen_gain_range_A_per_V": [
+    73.79466473092401,
+    369.0967224631552
+  ],
+  "actual_regen_gain_mean_A_per_V": 264.96797528224647,
+  "actual_regen_gain_mean_late_half_A_per_V": 233.93266804749481
+}

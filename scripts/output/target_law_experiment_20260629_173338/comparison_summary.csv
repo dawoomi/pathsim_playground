@@ -1,0 +1,4 @@
+law,oscillation_ratio,voltage_std_v,taper_current_reached,termination_reason,target_current_min_a,target_current_max_a,measured_current_end_abs_a
+linear,0.6179775280898876,0.011096477145716889,False,"Cycle 2 (Charge): cv_safety_timeout: cv_elapsed=1801s > 1800s (V_avg=4.127V, I_avg_abs=0.8973A)",0.01,10.0,1.7945902157853475
+power_1p5,0.6094049904030711,0.0105098927068719,False,"Cycle 2 (Charge): cv_safety_timeout: cv_elapsed=1801s > 1800s (V_avg=4.123V, I_avg_abs=0.8673A)",0.01,10.0,1.734584299606932
+quadratic,0.5274822695035462,0.01037701550837088,False,"Cycle 2 (Charge): cv_safety_timeout: cv_elapsed=1801s > 1800s (V_avg=4.113V, I_avg_abs=0.6852A)",0.01,10.0,1.3704756159467093

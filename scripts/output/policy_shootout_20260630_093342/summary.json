@@ -1,0 +1,49 @@
+[
+  {
+    "policy": "linear_cccv",
+    "policy_params": {},
+    "cv_entry_time_s": 5854.0,
+    "cv_duration_s": 1800.0,
+    "termination_reason": "Cycle 2 (Charge): cv_safety_timeout: cv_elapsed=1801s > 1800s (V_avg=4.127V, I_avg_abs=0.8973A)",
+    "final_soc_pct": 83.05630968376961,
+    "final_current_abs_pack_a": 1.7945902157853475,
+    "final_current_avg_cell_a": 0.8972951078926737,
+    "taper_threshold_a": 0.5,
+    "voltage_std_v": 0.011096477145716889,
+    "oscillation_ratio": 0.6179775280898876,
+    "taper_termination_reached": false,
+    "closest_gap_to_taper_a": 0.39729510789267375
+  },
+  {
+    "policy": "power_cccv",
+    "policy_params": {
+      "gamma": 1.5
+    },
+    "cv_entry_time_s": 5854.0,
+    "cv_duration_s": 1800.0,
+    "termination_reason": "Cycle 2 (Charge): cv_safety_timeout: cv_elapsed=1801s > 1800s (V_avg=4.123V, I_avg_abs=0.8673A)",
+    "final_soc_pct": 82.42201244117662,
+    "final_current_abs_pack_a": 1.734584299606932,
+    "final_current_avg_cell_a": 0.867292149803466,
+    "taper_threshold_a": 0.5,
+    "voltage_std_v": 0.0105098927068719,
+    "oscillation_ratio": 0.6094049904030711,
+    "taper_termination_reached": false,
+    "closest_gap_to_taper_a": 0.36729214980346603
+  },
+  {
+    "policy": "quadratic_cccv",
+    "policy_params": {},
+    "cv_entry_time_s": 5854.0,
+    "cv_duration_s": 1800.0,
+    "termination_reason": "Cycle 2 (Charge): cv_safety_timeout: cv_elapsed=1801s > 1800s (V_avg=4.113V, I_avg_abs=0.6852A)",
+    "final_soc_pct": 81.92868819176881,
+    "final_current_abs_pack_a": 1.3704756159467093,
+    "final_current_avg_cell_a": 0.6852378079733547,
+    "taper_threshold_a": 0.5,
+    "voltage_std_v": 0.01037701550837088,
+    "oscillation_ratio": 0.5274822695035462,
+    "taper_termination_reached": false,
+    "closest_gap_to_taper_a": 0.18523780797335465
+  }
+]

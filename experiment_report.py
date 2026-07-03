@@ -255,6 +255,53 @@ class ExperimentReport:
             "total_cycle_reasons_logged": len(cycle_reasons),
         }
 
+    def get_full_cycle_soh_data(self) -> list[dict[str, Any]]:
+        """Extract SOH (%) data for each Full Cycle (Charge event at end of cycle).
+        
+        Returns list of dicts with keys:
+        - full_cycle_num: Full cycle number (1, 2, 3, ...)
+        - soh_pack_pct: Pack SOH percentage
+        - soh_a_pct: Cell A SOH percentage
+        - soh_b_pct: Cell B SOH percentage
+        """
+        if not self.sim_result.cycle_summaries:
+            return []
+        
+        cycles = self.sim_result.cycle_summaries
+        soh_data = []
+        
+        # Group cycles into Full Cycles and extract SOH from Charge events
+        full_cycle_num = 1
+        i = 0
+        while i < len(cycles):
+            curr = cycles[i]
+            curr_direction = curr.get("direction", "")
+            next_cycle = cycles[i + 1] if i + 1 < len(cycles) else None
+            next_direction = next_cycle.get("direction", "") if next_cycle else ""
+            
+            # Check if this is a full cycle pair
+            if curr_direction in ["Discharge", "Charge"] and next_direction in ["Discharge", "Charge"] and curr_direction != next_direction:
+                charge = next_cycle if curr_direction == "Discharge" else curr
+                
+                # Extract SOH from charge event
+                soh_pack = charge.get("soh_pack_pct")
+                soh_a = charge.get("soh_a_pct")
+                soh_b = charge.get("soh_b_pct")
+                
+                soh_data.append({
+                    "full_cycle_num": full_cycle_num,
+                    "soh_pack_pct": soh_pack,
+                    "soh_a_pct": soh_a,
+                    "soh_b_pct": soh_b,
+                })
+                
+                full_cycle_num += 1
+                i += 2
+            else:
+                i += 1
+        
+        return soh_data
+
     def _determine_status(self) -> dict[str, Any]:
         """Determine Pass/Warning/Fail status indicators."""
         cap_ret = self._compute_capacity_retention()

@@ -1,0 +1,34 @@
+{
+  "experiment": {
+    "model": "PyBaMMCellModel",
+    "parameter_set": "Chen2020",
+    "degradation_options": {
+      "SEI": [
+        "reaction limited",
+        "none"
+      ],
+      "loss of active material": "reaction-driven"
+    },
+    "parameter_overrides": {
+      "SEI kinetic rate constant [m.s-1]": 1e-10,
+      "Negative electrode reaction-driven LAM factor [m3.mol-1]": 1e-06,
+      "Positive electrode reaction-driven LAM factor [m3.mol-1]": 1e-06
+    },
+    "cycles_requested": 6,
+    "cycles_completed": 6,
+    "dt_s": 60.0,
+    "stop_reason": "6/6 cycles completed. Last: Charge end: at least one cell reached upper SOC bound (90.0%)"
+  },
+  "artifacts": {
+    "output_dir": "scripts/output/visible_aging_experiment_20260701_115929",
+    "trace_csv": "scripts/output/visible_aging_experiment_20260701_115929/trace_with_degradation.csv",
+    "cycle_summary_csv": "scripts/output/visible_aging_experiment_20260701_115929/cycle_summary.csv",
+    "plots": [
+      "scripts/output/visible_aging_experiment_20260701_115929/voltage_vs_time.png",
+      "scripts/output/visible_aging_experiment_20260701_115929/soc_vs_time.png",
+      "scripts/output/visible_aging_experiment_20260701_115929/lli_vs_cycle.png",
+      "scripts/output/visible_aging_experiment_20260701_115929/resistance_vs_cycle.png",
+      "scripts/output/visible_aging_experiment_20260701_115929/degradation_variables_vs_cycle.png"
+    ]
+  }
+}

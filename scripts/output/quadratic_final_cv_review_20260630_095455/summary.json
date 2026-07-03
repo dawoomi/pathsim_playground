@@ -1,0 +1,54 @@
+{
+  "report_scope": "quadratic_cccv final CV region",
+  "output_files": {
+    "full": "scripts/output/quadratic_final_cv_review_20260630_095455/cv_full_export.csv",
+    "last_600s": "scripts/output/quadratic_final_cv_review_20260630_095455/cv_last_600s_export.csv",
+    "last_300s": "scripts/output/quadratic_final_cv_review_20260630_095455/cv_last_300s_export.csv"
+  },
+  "thresholds": {
+    "taper_current_cell_a": 0.5,
+    "taper_current_pack_a": 1.0
+  },
+  "final_600s_min_end": {
+    "proportional_target": {
+      "min": 1.2406615064986104,
+      "end": 5.47734243374601
+    },
+    "ramp_limited_command": {
+      "min": 1.2406615064986104,
+      "end": 1.8704756159467093
+    },
+    "adjusted_command": {
+      "min": 1.2406615064986104,
+      "end": 1.8704756159467093
+    },
+    "measured_current": {
+      "min": 1.2406615064986104,
+      "end": 1.3704756159467093
+    }
+  },
+  "trends_a_per_s": {
+    "proportional_target_last_600s": -0.0013312947295280114,
+    "ramp_limited_command_last_600s": -0.0012685305590632555,
+    "adjusted_command_last_600s": -0.0012685305590632555,
+    "measured_current_last_600s": -0.0012693609327439914,
+    "proportional_target_last_300s": -0.0005597261541327271,
+    "ramp_limited_command_last_300s": -0.001124336448291293,
+    "adjusted_command_last_300s": -0.001124336448291293,
+    "measured_current_last_300s": -0.0011437345782623046
+  },
+  "first_reversal_times_gt_0p05A": {
+    "proportional_target": 7056.0,
+    "ramp_limited_command": 7056.0,
+    "adjusted_command": 7056.0,
+    "measured_current": 7055.0
+  },
+  "command_tracking": {
+    "lag0_corr": -0.021502371308290455,
+    "lag1_corr": 1.0,
+    "lag0_rmse": 0.6362600726264779,
+    "lag1_rmse": 4.347389161430119e-17
+  },
+  "first_signal_to_stop_progressing": "measured_current",
+  "first_signal_to_stop_progressing_time_s": 7055.0
+}

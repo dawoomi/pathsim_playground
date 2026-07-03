@@ -1,0 +1,21 @@
+{
+  "output_csv": "scripts/output/cv_phase_diag_20260629_134843/cv_phase_timeseries.csv",
+  "rows_cv": 1801,
+  "cv_start_time_s": 5854.0,
+  "cv_end_time_s": 7654.0,
+  "termination_reason": "Cycle 2 (Charge): cv_safety_timeout: cv_elapsed=1801s > 1800s (V_avg=4.121V, I_avg_abs=0.7203A)",
+  "current_magnitude_decreases_during_cv": true,
+  "i_avg_abs_start_a": 5.0,
+  "i_avg_abs_end_a": 0.7202822001084488,
+  "v_avg_start_v": 4.150013767056727,
+  "v_avg_end_v": 4.121362706192912,
+  "v_avg_max_v": 4.150013767056727,
+  "charge_voltage_target_v": 4.15,
+  "model_upper_v": 4.2,
+  "v_avg_controlled_near_target": true,
+  "v_avg_rises_to_model_upper": false,
+  "current_command_available": false,
+  "current_command_note": "SimulationResult does not store per-step current command; CSV sets current_command=NA.",
+  "i_cv_command_reconstruction": "Computed from production CV equations using per-step measured voltages.",
+  "i_cv_adjusted_note": "Reconstructed with production per-cell limiter under symmetric 2-cell assumption."
+}

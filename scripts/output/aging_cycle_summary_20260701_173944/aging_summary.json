@@ -1,0 +1,81 @@
+{
+  "aging_summary": {
+    "cycle_count": 2,
+    "fcc_tracking_available": true,
+    "soh_tracking_available": true,
+    "fcc_pack_stats": {
+      "count": 2,
+      "min": 5.7,
+      "max": 5.7,
+      "span": 0.0,
+      "mean": 5.7
+    },
+    "soh_pack_stats": {
+      "count": 2,
+      "min": 100.0,
+      "max": 100.0,
+      "span": 0.0,
+      "mean": 100.0
+    },
+    "reporting_columns": [
+      "cycle_index",
+      "direction",
+      "throughput_pack_ah",
+      "fcc_estimate_pack_ah",
+      "soh_pack_pct",
+      "termination_reason"
+    ]
+  },
+  "cycle_rows": [
+    {
+      "cycle_index": 1,
+      "direction": "Discharge",
+      "time_start_s": 1.0,
+      "time_end_s": 6325.0,
+      "duration_s": 6324.0,
+      "start_soc_a_pct": 98.97361111111111,
+      "end_soc_a_pct": 0.0,
+      "delta_soc_a_pct": -98.97361111111111,
+      "start_soc_b_pct": 98.97067901234568,
+      "end_soc_b_pct": 0.0,
+      "delta_soc_b_pct": -98.97067901234568,
+      "throughput_a_ah": 2.9692083333333334,
+      "throughput_b_ah": 2.6722083333333337,
+      "throughput_pack_ah": 5.641416666666667,
+      "fcc_estimate_a_ah": 3.0,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "soh_a_pct": 100.0,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "end_va_v": 2.5,
+      "end_vb_v": 2.5,
+      "termination_reason": "Cycle 1 (Discharge): Discharge end: at least one cell reached voltage cutoff (2.50 V)"
+    },
+    {
+      "cycle_index": 2,
+      "direction": "Charge",
+      "time_start_s": 6326.0,
+      "time_end_s": 16492.0,
+      "duration_s": 10166.0,
+      "start_soc_a_pct": 0.0,
+      "end_soc_a_pct": 98.66874586314506,
+      "delta_soc_a_pct": 98.66874586314506,
+      "start_soc_b_pct": 0.0,
+      "end_soc_b_pct": 98.63193984793895,
+      "delta_soc_b_pct": 98.63193984793895,
+      "throughput_a_ah": 2.960062375894352,
+      "throughput_b_ah": 2.663062375894352,
+      "throughput_pack_ah": 5.623124751788704,
+      "fcc_estimate_a_ah": 3.0,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "soh_a_pct": 100.0,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "end_va_v": 4.190002711777084,
+      "end_vb_v": 4.190002711777084,
+      "termination_reason": "Cycle 2 (Charge): cv_taper_current: V_avg=4.190V >= 4.19V AND I_avg_abs=0.1475A <= 0.1500A"
+    }
+  ]
+}

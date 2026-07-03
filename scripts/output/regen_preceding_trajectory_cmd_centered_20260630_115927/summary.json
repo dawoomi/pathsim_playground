@@ -1,0 +1,46 @@
+{
+  "source_csv": "scripts/output/quadratic_final_cv_review_20260630_095455/cv_full_export.csv",
+  "regen_definition": "local minimum proportional_target followed by next-step rebound > 0.05A",
+  "event_count": 621,
+  "classification_rule": {
+    "basis": "preceding command trajectory (10-step dcommand/dt) with current co-trend",
+    "aggressive_taper_threshold_dcommand_dt_10_A_per_s": -0.09148060737692659,
+    "A": "dcommand_dt_10 <= threshold AND dI_dt_10 < 0",
+    "B": "dcommand_dt_10 < 0 AND dI_dt_10 < 0 but not A",
+    "C": "otherwise (includes non-tapering command or non-decreasing current)"
+  },
+  "classification_counts": {
+    "C_independent_of_taper_rate": 609,
+    "B_normal_taper_rate": 12
+  },
+  "classification_ratios": {
+    "C_independent_of_taper_rate": 0.9806763285024155,
+    "B_normal_taper_rate": 0.01932367149758454
+  },
+  "overall_means": {
+    "dcommand_dt_10_A_per_s": -0.04420305105736651,
+    "dI_dt_10_A_per_s": 0.04931553379103188,
+    "dV_dt_10_mV_per_s": 0.7408565190237273,
+    "dcommand_dt_5_A_per_s": -0.09960895384571322,
+    "dI_dt_5_A_per_s": 0.09133315990196417,
+    "dV_dt_5_mV_per_s": 1.3369009792296356
+  },
+  "means_by_class": {
+    "B_normal_taper_rate": {
+      "dcommand_dt_10_A_per_s": -0.014229754981306852,
+      "dI_dt_10_A_per_s": -0.0031383926557156418,
+      "dV_dt_10_mV_per_s": 0.05004631171113457,
+      "dcommand_dt_5_A_per_s": -0.05994122075543289,
+      "dI_dt_5_A_per_s": 0.11845594277464962,
+      "dV_dt_5_mV_per_s": 1.6005218380710968
+    },
+    "C_independent_of_taper_rate": {
+      "dcommand_dt_10_A_per_s": -0.04479365787659921,
+      "dI_dt_10_A_per_s": 0.05034910869638651,
+      "dV_dt_10_mV_per_s": 0.7544685428131381,
+      "dcommand_dt_5_A_per_s": -0.1003905840543887,
+      "dI_dt_5_A_per_s": 0.0907987208305812,
+      "dV_dt_5_mV_per_s": 1.3317064795480307
+    }
+  }
+}

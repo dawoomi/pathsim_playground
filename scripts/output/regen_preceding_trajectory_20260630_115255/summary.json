@@ -1,0 +1,68 @@
+{
+  "source_csv": "scripts/output/quadratic_final_cv_review_20260630_095455/cv_full_export.csv",
+  "regen_definition": "local minimum proportional_target followed by next-step rebound > 0.05A",
+  "event_count": 621,
+  "dt_median_s": 1.0,
+  "classification_rule": {
+    "primary_metric": "dI_dt_10_A_per_s",
+    "quantiles": {
+      "q33_A_per_s": 0.021241169072747538,
+      "q66_A_per_s": 0.06933734190107702
+    },
+    "independent_override": {
+      "condition": "(dcommand_dt_10_A_per_s >= -0.002) and (dI_dt_10_A_per_s >= -0.002)",
+      "eps_command_A_per_s": 0.002,
+      "eps_current_A_per_s": 0.002
+    },
+    "labels": {
+      "A": "A_aggressive_taper_rate",
+      "B": "B_normal_taper_rate",
+      "C": "C_independent_of_taper_rate"
+    }
+  },
+  "classification_counts": {
+    "C_independent_of_taper_rate": 208,
+    "A_aggressive_taper_rate": 207,
+    "B_normal_taper_rate": 206
+  },
+  "classification_ratios": {
+    "C_independent_of_taper_rate": 0.33494363929146537,
+    "A_aggressive_taper_rate": 0.3333333333333333,
+    "B_normal_taper_rate": 0.33172302737520126
+  },
+  "overall_means": {
+    "dI_dt_5_A_per_s": 0.09133315990196417,
+    "dI_dt_10_A_per_s": 0.04931553379103188,
+    "dV_dt_5_mV_per_s": 1.3369009792296356,
+    "dV_dt_10_mV_per_s": 0.7408565190237273,
+    "dcommand_dt_10_A_per_s": -0.04420305105736651
+  },
+  "means_by_class": {
+    "A_aggressive_taper_rate": {
+      "dI_dt_5_A_per_s": 0.08310137654481484,
+      "dI_dt_10_A_per_s": -0.0016800083894667709,
+      "dV_dt_5_mV_per_s": 1.2044022675131214,
+      "dV_dt_10_mV_per_s": 0.03721484892996263,
+      "dcommand_dt_10_A_per_s": -0.009120827487092932
+    },
+    "B_normal_taper_rate": {
+      "dI_dt_5_A_per_s": 0.10497619729964737,
+      "dI_dt_10_A_per_s": 0.04347274663025272,
+      "dV_dt_5_mV_per_s": 1.582874201820257,
+      "dV_dt_10_mV_per_s": 0.6706210906125184,
+      "dcommand_dt_10_A_per_s": -0.08384445944258677
+    },
+    "C_independent_of_taper_rate": {
+      "dI_dt_5_A_per_s": 0.08601351303180635,
+      "dI_dt_10_A_per_s": 0.1058525116106652,
+      "dV_dt_5_mV_per_s": 1.2251545824587242,
+      "dV_dt_10_mV_per_s": 1.5106753842262193,
+      "dcommand_dt_10_A_per_s": -0.03985636909434371
+    }
+  },
+  "voltage_trend_prior": {
+    "mean_slope_10_mV_per_s": 0.29374145472009083,
+    "min_slope_10_mV_per_s": -0.6115847364009981,
+    "max_slope_10_mV_per_s": 5.649315406002269
+  }
+}

@@ -681,6 +681,61 @@ if "experiment_report_markdown" in st.session_state:
         with rcol2:
             if report_paths.get("json"):
                 st.caption(f"📊 JSON: `{Path(report_paths['json']).name}`")
+    
+    # Display SOH aging curve if we have cycle data
+    try:
+        report_obj = st.session_state.get("_last_report_obj")
+        if report_obj is None and "simulation_result" in st.session_state:
+            # Create report object to access SOH data
+            report_obj = ExperimentReport(
+                sim_result=st.session_state["simulation_result"],
+                sim_config=SimulationConfig(
+                    charge_voltage_target_v=float(stored_signature.get("charge_voltage_target_v", 4.15)),
+                    discharge_voltage_cutoff_v=float(stored_signature.get("discharge_voltage_cutoff_v", 2.5)),
+                    cv_safety_timeout_s=float(stored_signature.get("cv_safety_timeout_s", 43200.0)),
+                ),
+                pack_current=float(stored_signature.get("pack_current", pack_current)),
+                capacity_a_ah=float(stored_signature.get("cellA_capacity_ah", cellA_capacity_ah) if "cellA_capacity_ah" in stored_signature else cellA_capacity_ah),
+                capacity_b_ah=float(stored_signature.get("cellB_capacity_ah", cellB_capacity_ah) if "cellB_capacity_ah" in stored_signature else cellB_capacity_ah),
+                cell_model_backend=str(stored_signature.get("cell_model_backend", cell_model_backend)),
+                runtime_wall_s=0.0,
+                experiment_name="",
+            )
+            st.session_state["_last_report_obj"] = report_obj
+        else:
+            report_obj = st.session_state.get("_last_report_obj")
+        
+        if report_obj:
+            soh_data = report_obj.get_full_cycle_soh_data()
+            if soh_data and len(soh_data) > 0:
+                st.markdown("---")
+                st.subheader("📊 SOH Aging Curve")
+                
+                # Extract SOH data
+                cycles = [d["full_cycle_num"] for d in soh_data]
+                soh_pack = [d["soh_pack_pct"] for d in soh_data]
+                soh_a = [d["soh_a_pct"] for d in soh_data]
+                soh_b = [d["soh_b_pct"] for d in soh_data]
+                
+                # Create plot
+                fig, ax = plt.subplots(figsize=(10, 5))
+                
+                ax.plot(cycles, soh_pack, marker='o', linewidth=2, label="Pack SOH", color="#1f77b4")
+                if any(v is not None for v in soh_a):
+                    ax.plot(cycles, soh_a, marker='s', linewidth=1.5, label="Cell A SOH", color="#ff7f0e", alpha=0.7)
+                if any(v is not None for v in soh_b):
+                    ax.plot(cycles, soh_b, marker='^', linewidth=1.5, label="Cell B SOH", color="#2ca02c", alpha=0.7)
+                
+                ax.set_xlabel("Full Cycle", fontsize=12, fontweight='bold')
+                ax.set_ylabel("SOH (%)", fontsize=12, fontweight='bold')
+                ax.set_title("Battery SOH vs Full Cycle", fontsize=14, fontweight='bold')
+                ax.grid(True, alpha=0.3)
+                ax.legend(loc='best', fontsize=10)
+                ax.set_ylim([min(95, min([v for v in soh_pack if v is not None] or [100])) - 5, 105])
+                
+                st.pyplot(fig)
+    except Exception as e:
+        st.caption(f"⚠️ Could not plot SOH curve: {e}")
 
 ia_final = float(ia_trace[-1])
 ib_final = float(ib_trace[-1])
