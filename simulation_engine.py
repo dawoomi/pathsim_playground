@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 from datetime import datetime
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -27,9 +28,47 @@ class SimulationResult:
     stop_reason: str = ""
     cycle_reasons: List[str] = field(default_factory=list)
     completed_cycles: int = 0
+    full_cycle_count_requested: int = 0
+    event_count_requested: int = 0
+    event_count_executed: int = 0
+    full_cycles_completed: int = 0
     cycle_summaries: List[dict[str, Any]] = field(default_factory=list)
     aging_summary: dict[str, Any] = field(default_factory=dict)
     aging_artifacts: dict[str, str] = field(default_factory=dict)
+
+
+@dataclass
+class SimulationConfig:
+    """Runtime simulation configuration for charge/discharge control limits."""
+
+    charge_voltage_target_v: float = 4.15
+    discharge_voltage_cutoff_v: float = 2.5
+    cv_entry_v_per_cell: float | None = None
+    safety_max_cell_v: float = 4.2
+    cv_taper_current_threshold_a_fraction: float = 0.05
+    cv_safety_timeout_s: float = 43200.0
+    charge_cv_min_current_a: float = 0.01
+    charge_cv_margin_v: float | None = None
+    cv_entry_abs_tol_v: float = 1e-9
+
+    def __post_init__(self) -> None:
+        self.charge_voltage_target_v = float(self.charge_voltage_target_v)
+        self.discharge_voltage_cutoff_v = float(self.discharge_voltage_cutoff_v)
+        self.safety_max_cell_v = float(self.safety_max_cell_v)
+        self.cv_taper_current_threshold_a_fraction = float(self.cv_taper_current_threshold_a_fraction)
+        self.cv_safety_timeout_s = float(self.cv_safety_timeout_s)
+        self.charge_cv_min_current_a = float(self.charge_cv_min_current_a)
+        self.cv_entry_abs_tol_v = float(self.cv_entry_abs_tol_v)
+
+        if self.cv_entry_v_per_cell is None:
+            self.cv_entry_v_per_cell = self.charge_voltage_target_v
+        else:
+            self.cv_entry_v_per_cell = float(self.cv_entry_v_per_cell)
+
+        if self.charge_cv_margin_v is None:
+            self.charge_cv_margin_v = max(1e-6, self.safety_max_cell_v - self.charge_voltage_target_v)
+        else:
+            self.charge_cv_margin_v = max(1e-6, float(self.charge_cv_margin_v))
 
 
 def _capacity_from_soc_window(delta_soc_pct: float, throughput_ah: float) -> float | None:
@@ -244,28 +283,37 @@ def _record_step(
     return elapsed
 
 
-# ===== Charge/CV Control Constants =====
-# NOTE: CHARGE_VOLTAGE_TARGET stays below the Chen2020 DFN physical limit (4.2V).
+# ===== Charge/CV Control Defaults (legacy constants) =====
+# Runtime behavior now uses SimulationConfig passed to run_simulation.
 CHARGE_VOLTAGE_TARGET = 4.15
 CV_ENTRY_V_PER_CELL = CHARGE_VOLTAGE_TARGET
 SAFETY_MAX_CELL_V = 4.2
-CV_TAPER_CURRENT_THRESHOLD_A_FRACTION = 0.1
-CV_SAFETY_TIMEOUT_S = 1800.0
+CV_TAPER_CURRENT_THRESHOLD_A_FRACTION = 0.05
+CV_SAFETY_TIMEOUT_S = 43200.0
 _CHARGE_CV_MIN_CURRENT_A = 0.01
 _CHARGE_CV_PER_CELL_MARGIN_V = max(1e-6, SAFETY_MAX_CELL_V - CHARGE_VOLTAGE_TARGET)
-_DISCHARGE_VOLTAGE_CUTOFF_V = 2.5  # DFN voltage cutoff for discharge end (V)
+_DISCHARGE_VOLTAGE_CUTOFF_V = 2.5
+_CV_ENTRY_ABS_TOL_V = 1e-9
+
+
+def _at_or_above_with_tolerance(value: float, threshold: float, abs_tol: float) -> bool:
+    """Return True when value is at/above threshold, including near-equality float noise."""
+    return value >= (threshold - abs_tol) or math.isclose(value, threshold, rel_tol=0.0, abs_tol=abs_tol)
 
 
 def _calculate_power_cv_charge_current(
     va: float,
     vb: float,
     cc_current: float,
+    charge_voltage_target_v: float,
+    charge_cv_margin_v: float,
+    charge_cv_min_current_a: float,
     gamma: float = 1.5,
 ) -> float:
     """Calculate CV charge current with power-law shaping near target."""
     v_avg = (va + vb) / 2.0
-    voltage_error = CHARGE_VOLTAGE_TARGET - v_avg
-    voltage_window = _CHARGE_CV_PER_CELL_MARGIN_V
+    voltage_error = charge_voltage_target_v - v_avg
+    voltage_window = charge_cv_margin_v
 
     if voltage_window <= 0:
         return 0.0
@@ -276,16 +324,27 @@ def _calculate_power_cv_charge_current(
     else:
         i_cv = abs(cc_current) * (min(1.0, ratio) ** gamma)
 
-    return max(i_cv, _CHARGE_CV_MIN_CURRENT_A)
+    return max(i_cv, charge_cv_min_current_a)
 
 
 def _calculate_quadratic_cv_charge_current(
     va: float,
     vb: float,
     cc_current: float,
+    charge_voltage_target_v: float,
+    charge_cv_margin_v: float,
+    charge_cv_min_current_a: float,
 ) -> float:
     """Calculate CV charge current with quadratic shaping near target."""
-    return _calculate_power_cv_charge_current(va, vb, cc_current, gamma=2.0)
+    return _calculate_power_cv_charge_current(
+        va,
+        vb,
+        cc_current,
+        charge_voltage_target_v,
+        charge_cv_margin_v,
+        charge_cv_min_current_a,
+        gamma=2.0,
+    )
 
 
 def _calculate_cv_charge_current(
@@ -293,6 +352,9 @@ def _calculate_cv_charge_current(
     vb: float,
     cc_current: float,
     capacity_ah: float,
+    charge_voltage_target_v: float,
+    charge_cv_margin_v: float,
+    charge_cv_min_current_a: float,
 ) -> float:
     """
     Calculate proportional CV charge current (pack-level control).
@@ -303,8 +365,8 @@ def _calculate_cv_charge_current(
     Returns minimum _CHARGE_CV_MIN_CURRENT_A to maintain charging phase.
     """
     v_avg = (va + vb) / 2.0
-    voltage_error = CHARGE_VOLTAGE_TARGET - v_avg
-    voltage_window = _CHARGE_CV_PER_CELL_MARGIN_V
+    voltage_error = charge_voltage_target_v - v_avg
+    voltage_window = charge_cv_margin_v
     
     if voltage_window <= 0:
         return 0.0
@@ -316,7 +378,7 @@ def _calculate_cv_charge_current(
         i_cv = abs(cc_current) * min(1.0, ratio)
     
     # Clamp to minimum to prevent oscillation
-    i_cv = max(i_cv, _CHARGE_CV_MIN_CURRENT_A)
+    i_cv = max(i_cv, charge_cv_min_current_a)
     
     return i_cv
 
@@ -333,11 +395,14 @@ def _evaluate_linear_cccv_policy(
         policy_input["vb"],
         policy_input["i_cc_magnitude_a"],
         policy_input["capacity_ah"],
+        policy_input["charge_voltage_target_v"],
+        policy_input["cv_margin_v"],
+        policy_input["min_charge_current_a"],
     )
     telemetry = {
         "policy_mode": "normal",
         "voltage_error_v": policy_input["charge_voltage_target_v"] - policy_input["v_avg"],
-        "effective_gain_a_per_v": abs(policy_input["i_cc_magnitude_a"]) / max(1e-12, _CHARGE_CV_PER_CELL_MARGIN_V),
+        "effective_gain_a_per_v": abs(policy_input["i_cc_magnitude_a"]) / max(1e-12, policy_input["cv_margin_v"]),
     }
     return target, policy_state, telemetry
 
@@ -353,6 +418,9 @@ def _evaluate_power_cccv_policy(
         policy_input["va"],
         policy_input["vb"],
         policy_input["i_cc_magnitude_a"],
+        policy_input["charge_voltage_target_v"],
+        policy_input["cv_margin_v"],
+        policy_input["min_charge_current_a"],
         gamma=gamma,
     )
     telemetry = {
@@ -375,6 +443,9 @@ def _evaluate_quadratic_cccv_policy(
         policy_input["va"],
         policy_input["vb"],
         policy_input["i_cc_magnitude_a"],
+        policy_input["charge_voltage_target_v"],
+        policy_input["cv_margin_v"],
+        policy_input["min_charge_current_a"],
     )
     telemetry = {
         "policy_mode": "normal",
@@ -455,6 +526,10 @@ def _build_stage3_policy_input(
     i_pack: float,
     cc_current_magnitude: float,
     capacity_ah: float,
+    charge_voltage_target_v: float,
+    safety_max_cell_v: float,
+    cv_margin_v: float,
+    min_charge_current_a: float,
 ) -> dict[str, Any]:
     """Build canonical Stage 3 policy input payload."""
     return {
@@ -470,10 +545,10 @@ def _build_stage3_policy_input(
         "i_pack": i_pack,
         "i_cc_magnitude_a": cc_current_magnitude,
         "capacity_ah": capacity_ah,
-        "charge_voltage_target_v": CHARGE_VOLTAGE_TARGET,
-        "safety_max_cell_v": SAFETY_MAX_CELL_V,
-        "cv_margin_v": _CHARGE_CV_PER_CELL_MARGIN_V,
-        "min_charge_current_a": _CHARGE_CV_MIN_CURRENT_A,
+        "charge_voltage_target_v": charge_voltage_target_v,
+        "safety_max_cell_v": safety_max_cell_v,
+        "cv_margin_v": cv_margin_v,
+        "min_charge_current_a": min_charge_current_a,
         "temperature_c": None,
         "plating_risk_score": None,
         "diffusion_estimator": None,
@@ -542,6 +617,7 @@ def _calculate_per_cell_cv_currents(
     ia_nominal: float,
     ib_nominal: float,
     v_limit: float = CHARGE_VOLTAGE_TARGET,
+    margin: float = _CHARGE_CV_PER_CELL_MARGIN_V,
     per_cell_state: dict = None,
 ) -> tuple[float, float, dict]:
     """
@@ -564,7 +640,6 @@ def _calculate_per_cell_cv_currents(
     
     ia_adjusted = ia_nominal
     ib_adjusted = ib_nominal
-    margin = _CHARGE_CV_PER_CELL_MARGIN_V
     
     # Per-cell feedback: reduce current if cell exceeds limit
     if va > v_limit:
@@ -595,7 +670,9 @@ def _check_cv_termination(
     ib: float,
     cv_duration_elapsed: float,
     capacity_ah: float,
-    v_target: float = CHARGE_VOLTAGE_TARGET,
+    v_target: float,
+    cv_safety_timeout_s: float = CV_SAFETY_TIMEOUT_S,
+    cv_taper_current_threshold_a_fraction: float = CV_TAPER_CURRENT_THRESHOLD_A_FRACTION,
 ) -> str:
     """
     Check CV charging termination conditions.
@@ -610,7 +687,7 @@ def _check_cv_termination(
     """
     v_avg = (va + vb) / 2.0
     i_avg_abs = abs((ia + ib) / 2.0)
-    taper_current_threshold = CV_TAPER_CURRENT_THRESHOLD_A_FRACTION * capacity_ah
+    taper_current_threshold = cv_taper_current_threshold_a_fraction * capacity_ah
     
     # Voltage must reach target first
     if v_avg >= v_target and i_avg_abs <= taper_current_threshold:
@@ -620,10 +697,10 @@ def _check_cv_termination(
             f"AND I_avg_abs={i_avg_abs:.4f}A <= {taper_current_threshold:.4f}A"
         )
 
-    if cv_duration_elapsed > CV_SAFETY_TIMEOUT_S:
+    if cv_duration_elapsed > cv_safety_timeout_s:
         return (
             "cv_safety_timeout: "
-            f"cv_elapsed={cv_duration_elapsed:.0f}s > {CV_SAFETY_TIMEOUT_S:.0f}s "
+            f"cv_elapsed={cv_duration_elapsed:.0f}s > {cv_safety_timeout_s:.0f}s "
             f"(V_avg={v_avg:.3f}V, I_avg_abs={i_avg_abs:.4f}A)"
         )
     
@@ -638,17 +715,20 @@ def _cycle_end_reason(
     soc_upper_bound: float,
     va: float = float("nan"),
     vb: float = float("nan"),
+    discharge_voltage_only: bool = False,
+    charge_voltage_only: bool = False,
+    discharge_voltage_cutoff_v: float = _DISCHARGE_VOLTAGE_CUTOFF_V,
 ) -> str:
     """Return cycle end reason, or empty string when cycle should continue."""
     import math
     if is_discharge:
-        if soc_a <= soc_lower_bound or soc_b <= soc_lower_bound:
-            return f"Discharge end: at least one cell reached lower SOC bound ({soc_lower_bound:.1f}%)"
         if not math.isnan(va) and not math.isnan(vb):
-            if va <= _DISCHARGE_VOLTAGE_CUTOFF_V or vb <= _DISCHARGE_VOLTAGE_CUTOFF_V:
-                return f"Discharge end: at least one cell reached voltage cutoff ({_DISCHARGE_VOLTAGE_CUTOFF_V:.2f} V)"
+            if va <= discharge_voltage_cutoff_v or vb <= discharge_voltage_cutoff_v:
+                return f"Discharge end: at least one cell reached voltage cutoff ({discharge_voltage_cutoff_v:.2f} V)"
+        if (not discharge_voltage_only) and (soc_a <= soc_lower_bound or soc_b <= soc_lower_bound):
+            return f"Discharge end: at least one cell reached lower SOC bound ({soc_lower_bound:.1f}%)"
     if not is_discharge:
-        if soc_a >= soc_upper_bound or soc_b >= soc_upper_bound:
+        if (not charge_voltage_only) and (soc_a >= soc_upper_bound or soc_b >= soc_upper_bound):
             return f"Charge end: at least one cell reached upper SOC bound ({soc_upper_bound:.1f}%)"
     return ""
 
@@ -693,16 +773,25 @@ def run_simulation(
     soc_upper_bound: float = 100.0,
     charge_policy_id: str = "linear_cccv",
     charge_policy_params: dict[str, Any] | None = None,
+    discharge_voltage_only: bool = False,
+    charge_voltage_only: bool = False,
+    sim_config: SimulationConfig | None = None,
 ) -> SimulationResult:
     """
     Execute pack simulation for fixed-time or cycle mode.
 
-    Supports:
-    - charge/discharge full-cycle termination
-    - multiple cycle loop
-    - termination conditions per cycle
+        Supports:
+        - charge/discharge full-cycle termination
+        - multiple event loop with alternating charge/discharge
+        - termination conditions per event
+
+        Semantics:
+        - alternate_charge_discharge=False: cycle_count is event count
+        - alternate_charge_discharge=True: cycle_count is full-cycle count,
+            executed internally as 2 * cycle_count events
     """
     result = SimulationResult()
+    runtime_config = SimulationConfig() if sim_config is None else sim_config
 
     sim = Simulation(blocks, connections=connections, dt=dt)
     sim.reset(0.0)
@@ -717,6 +806,10 @@ def run_simulation(
             elapsed = _record_step(sim, parallel_pack, dt, elapsed, result, cycle_index=1)
         result.stop_reason = "Fixed duration reached"
         result.completed_cycles = 1
+        result.full_cycle_count_requested = 0
+        result.event_count_requested = 0
+        result.event_count_executed = 0
+        result.full_cycles_completed = 0
         result.cycle_summaries = _build_cycle_summaries(
             result,
             pack_current=pack_current,
@@ -739,7 +832,14 @@ def run_simulation(
         raise ValueError("SOC bounds must satisfy lower < upper.")
 
     max_steps = int(float(max_cycle_time) / float(dt))
-    cycle_count = max(1, int(cycle_count))
+    full_cycle_count_requested = max(1, int(cycle_count))
+    if alternate_charge_discharge:
+        event_count_requested = full_cycle_count_requested * 2
+    else:
+        event_count_requested = full_cycle_count_requested
+
+    result.full_cycle_count_requested = full_cycle_count_requested
+    result.event_count_requested = event_count_requested
     charge_policy_params = {} if charge_policy_params is None else dict(charge_policy_params)
     policy_spec = _get_charge_policy_spec(charge_policy_id)
     available_signals = {
@@ -762,7 +862,7 @@ def run_simulation(
         f"version={policy_spec['policy_version']}"
     )
 
-    for cycle_idx in range(cycle_count):
+    for cycle_idx in range(event_count_requested):
         cycle_current = _current_for_cycle(pack_current, cycle_idx, alternate_charge_discharge)
         current_source.current = float(cycle_current)
         is_discharge = cycle_current > 0.0
@@ -777,12 +877,19 @@ def run_simulation(
             start_soc_b,
             soc_lower_bound,
             soc_upper_bound,
+            discharge_voltage_only=discharge_voltage_only,
+            charge_voltage_only=charge_voltage_only,
+            discharge_voltage_cutoff_v=runtime_config.discharge_voltage_cutoff_v,
         )
         if start_reason:
             result.cycle_reasons.append(
                 f"Cycle {cycle_idx + 1} ({direction}): start boundary reached ({start_reason})"
             )
             result.completed_cycles = cycle_idx + 1
+            result.event_count_executed = result.completed_cycles
+            result.full_cycles_completed = (
+                result.completed_cycles // 2 if alternate_charge_discharge else result.completed_cycles
+            )
             result.stop_reason = start_reason
             continue
 
@@ -816,14 +923,18 @@ def run_simulation(
             # Determine CC/CV state and update CV latch
             if not is_discharge:  # Charge cycle only
                 # CC->CV transition: target-based per-cell entry
-                if cv_mode_active or v_max >= CV_ENTRY_V_PER_CELL:
+                if cv_mode_active or _at_or_above_with_tolerance(
+                    v_max,
+                    runtime_config.cv_entry_v_per_cell,
+                    runtime_config.cv_entry_abs_tol_v,
+                ):
                     if not cv_mode_active:
                         cv_mode_active = True
                         cv_mode_duration = 0.0
                         print(
                             f"[Cycle {cycle_idx + 1}] CV entry t={elapsed:.1f}s "
                             f"V_avg={v_avg:.4f}V V_max={v_max:.4f}V "
-                            f"I_pack={i_pack:.4f}A target={CHARGE_VOLTAGE_TARGET:.4f}V"
+                            f"I_pack={i_pack:.4f}A target={runtime_config.charge_voltage_target_v:.4f}V"
                         )
                     cv_mode_duration += dt
                 else:
@@ -847,6 +958,10 @@ def run_simulation(
                         i_pack=i_pack,
                         cc_current_magnitude=cc_current_magnitude,
                         capacity_ah=parallel_pack.cell_a.capacity_ah,
+                        charge_voltage_target_v=runtime_config.charge_voltage_target_v,
+                        safety_max_cell_v=runtime_config.safety_max_cell_v,
+                        cv_margin_v=runtime_config.charge_cv_margin_v,
+                        min_charge_current_a=runtime_config.charge_cv_min_current_a,
                     )
                     target, policy_state, _policy_telemetry = policy_spec["evaluator"](
                         policy_input,
@@ -863,7 +978,13 @@ def run_simulation(
                     
                     # Apply per-cell feedback limiting
                     i_a_adjusted, i_b_adjusted, per_cell_state = _calculate_per_cell_cv_currents(
-                        va, vb, i_a_nominal, i_b_nominal, CHARGE_VOLTAGE_TARGET, per_cell_state
+                        va,
+                        vb,
+                        i_a_nominal,
+                        i_b_nominal,
+                        runtime_config.charge_voltage_target_v,
+                        runtime_config.charge_cv_margin_v,
+                        per_cell_state,
                     )
                     
                     # Total pack current (sum of adjusted per-cell currents)
@@ -887,12 +1008,23 @@ def run_simulation(
                 soc_upper_bound,
                 va,
                 vb,
+                discharge_voltage_only=discharge_voltage_only,
+                charge_voltage_only=charge_voltage_only,
+                discharge_voltage_cutoff_v=runtime_config.discharge_voltage_cutoff_v,
             )
             
             # Candidate 2: CV taper termination (charge only, when in CV)
             if not is_discharge and cv_mode_active:
                 cv_termination_reason = _check_cv_termination(
-                    va, vb, ia, ib, cv_mode_duration, parallel_pack.cell_a.capacity_ah
+                    va,
+                    vb,
+                    ia,
+                    ib,
+                    cv_mode_duration,
+                    parallel_pack.cell_a.capacity_ah,
+                    runtime_config.charge_voltage_target_v,
+                    runtime_config.cv_safety_timeout_s,
+                    runtime_config.cv_taper_current_threshold_a_fraction,
                 )
                 if cv_termination_reason:
                     cycle_reason = cv_termination_reason
@@ -904,10 +1036,10 @@ def run_simulation(
                     termination_logged = True
 
             # Candidate 3: Safety termination (charge only, any phase)
-            if not is_discharge and v_max >= SAFETY_MAX_CELL_V:
+            if not is_discharge and v_max >= runtime_config.safety_max_cell_v:
                 cycle_reason = (
                     "charge_safety_max_cell_v: "
-                    f"V_max={v_max:.4f}V >= {SAFETY_MAX_CELL_V:.4f}V"
+                    f"V_max={v_max:.4f}V >= {runtime_config.safety_max_cell_v:.4f}V"
                 )
                 print(
                     f"[Cycle {cycle_idx + 1}] Charge termination t={elapsed:.1f}s "
@@ -937,12 +1069,16 @@ def run_simulation(
 
         if cycle_reason == "Max cycle time reached":
             result.completed_cycles = cycle_idx + 1
+            result.event_count_executed = result.completed_cycles
+            result.full_cycles_completed = (
+                result.completed_cycles // 2 if alternate_charge_discharge else result.completed_cycles
+            )
             result.stop_reason = cycle_reason
             break
 
         # B2 lifecycle transition: rebuild DFN simulations from final per-cell solutions.
         # This prevents reusing event-terminated solutions directly via step(...) in next cycle.
-        if cycle_idx < cycle_count - 1:
+        if cycle_idx < event_count_requested - 1:
             for cell_model in (parallel_pack.cell_a, parallel_pack.cell_b):
                 if hasattr(cell_model, "reinitialize_from_final_solution"):
                     try:
@@ -951,13 +1087,24 @@ def run_simulation(
                         print(f"[SimulationEngine] lifecycle transition warning: {exc}")
 
         result.completed_cycles = cycle_idx + 1
+        result.event_count_executed = result.completed_cycles
+        result.full_cycles_completed = (
+            result.completed_cycles // 2 if alternate_charge_discharge else result.completed_cycles
+        )
         result.stop_reason = cycle_reason
 
-    if cycle_count > 1:
-        result.stop_reason = (
-            f"{result.completed_cycles}/{cycle_count} cycles completed. "
-            f"Last: {result.stop_reason}"
-        )
+    if event_count_requested > 1:
+        if alternate_charge_discharge:
+            result.stop_reason = (
+                f"{result.full_cycles_completed}/{result.full_cycle_count_requested} full cycles completed "
+                f"({result.event_count_executed}/{result.event_count_requested} events). "
+                f"Last: {result.stop_reason}"
+            )
+        else:
+            result.stop_reason = (
+                f"{result.completed_cycles}/{event_count_requested} events completed. "
+                f"Last: {result.stop_reason}"
+            )
 
     result.cycle_summaries = _build_cycle_summaries(
         result,

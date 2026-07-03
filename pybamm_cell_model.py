@@ -52,6 +52,14 @@ class PyBaMMCellModel(CellModel):
         self._last_valid_effective_resistance = None
         self._effective_resistance_cache_age = 0
 
+        # Adaptive SOC-band caching (provisional — re-evaluate after aged-cell simulations).
+        # Policy derived from fresh-cell R(SOC) characterisation:
+        #   SOC  0–10% : 0.5% band  (fast-changing region near empty)
+        #   SOC 10–90% : 2.0% band  (slow-changing plateau)
+        #   SOC 90–100%: 0.5% band  (fast-changing region near full)
+        self._reff_cache_soc: float | None = None   # SOC at which cache was last filled
+        self._reff_cache_current: float | None = None  # current direction at last fill
+
         self._initialize_dfn()
 
     def _initialize_dfn(self) -> None:
@@ -117,6 +125,35 @@ class PyBaMMCellModel(CellModel):
         base_r_ohm = 0.03 + 0.01 * ((100.0 - self.soc_pct) / 100.0)
         return max(base_r_ohm + self.resistance_offset_ohm, 1e-12)
 
+    @staticmethod
+    def _reff_band_threshold(soc_pct: float) -> float:
+        """Return SOC-band width [%] that triggers a resistance re-estimation.
+
+        Policy (provisional — re-evaluate with aged-cell simulations):
+          SOC  0–10% : 0.5%   fast-changing empty region
+          SOC 10–90% : 2.0%   slow plateau
+          SOC 90–100%: 0.5%   fast-changing full region
+        """
+        if soc_pct < 10.0 or soc_pct > 90.0:
+            return 0.5
+        return 2.0
+
+    def _reff_cache_stale(self, current: float) -> bool:
+        """Return True when the cached value should be discarded and recomputed."""
+        if self._last_valid_effective_resistance is None:
+            return True
+        if self._reff_cache_soc is None:
+            return True
+        # Invalidate on current-direction change (discharge <-> charge)
+        if self._reff_cache_current is not None:
+            cached_sign = 1 if self._reff_cache_current >= 0 else -1
+            current_sign = 1 if current >= 0 else -1
+            if cached_sign != current_sign:
+                return True
+        delta_soc = abs(self.soc_pct - self._reff_cache_soc)
+        threshold = self._reff_band_threshold(self.soc_pct)
+        return delta_soc >= threshold
+
     def get_effective_resistance(
         self,
         current: float,
@@ -124,18 +161,18 @@ class PyBaMMCellModel(CellModel):
         delta_i: float | None = None,
     ) -> float:
         """
-        Experimental DFN-derived local effective resistance estimate with caching.
+        DFN-derived local effective resistance with adaptive SOC-band caching.
 
         Method:
-        - Use the same DFN state as operating point.
-        - Probe two short responses at I and I + dI.
-        - Estimate local slope R_eff ~= -dV/dI.
-        - Cache successful results to stabilize during charge/discharge transitions.
+        - Probe two short DFN responses at I and I+dI; estimate R = -dV/dI.
+        - Skip the probe and return cached value when SOC has moved less than the
+          band threshold for the current SOC region (see _reff_band_threshold).
+        - Cache is always invalidated on current-direction reversal.
 
-        Notes:
-        - This is for comparison/diagnostics only.
-        - It does not alter the current-sharing path.
-        - If probe fails (e.g., charge phase numerical issues), reuses cached value.
+        Cache policy (provisional — re-evaluate with aged-cell simulations):
+          SOC  0–10% : 0.5% band
+          SOC 10–90% : 2.0% band
+          SOC 90–100%: 0.5% band
         """
         if dt_probe <= 0.0:
             return float(self.get_resistance())
@@ -150,6 +187,11 @@ class PyBaMMCellModel(CellModel):
         if not self._pybamm_enabled or self._sim is None or self._solution is None:
             return float(self.get_resistance())
 
+        # --- SOC-band cache hit: skip DFN probe entirely ---
+        if not self._reff_cache_stale(current):
+            return float(self._last_valid_effective_resistance)
+
+        # --- Cache miss: run DFN probe ---
         try:
             sol_i = self._sim.step(
                 float(dt_probe),
@@ -167,29 +209,27 @@ class PyBaMMCellModel(CellModel):
             v_i = self._extract_voltage(sol_i)
             v_ip = self._extract_voltage(sol_ip)
             dv_di = (v_ip - v_i) / delta_i
-            r_eff = -dv_di
-            r_eff_clamped = max(float(r_eff), 1e-12)
-            
-            # Cache successful result
+            r_eff_clamped = max(float(-dv_di), 1e-12)
+
+            # Store fresh result and record the SOC at which it was computed.
             self._last_valid_effective_resistance = r_eff_clamped
+            self._reff_cache_soc = float(self.soc_pct)
+            self._reff_cache_current = current
             self._effective_resistance_cache_age = 0
-            
+
             return r_eff_clamped
-            
+
         except Exception as exc:
-            # Increment cache age and use cached value if available
             self._effective_resistance_cache_age += 1
-            
+
             if self._last_valid_effective_resistance is not None:
-                # Reuse cached value (max 5 consecutive calls to avoid stale data)
                 if self._effective_resistance_cache_age <= 5:
                     return self._last_valid_effective_resistance
                 else:
-                    # Cache too old, print warning but still use it
-                    print(f"[PyBaMMCellModel] effective resistance fallback (cache age={self._effective_resistance_cache_age}): {exc}")
+                    print(f"[PyBaMMCellModel] effective resistance fallback "
+                          f"(cache age={self._effective_resistance_cache_age}): {exc}")
                     return self._last_valid_effective_resistance
             else:
-                # No cache available, use placeholder
                 print(f"[PyBaMMCellModel] effective resistance fallback (no cache): {exc}")
                 return float(self.get_resistance())
 
