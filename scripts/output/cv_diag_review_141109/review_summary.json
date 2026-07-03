@@ -1,0 +1,95 @@
+{
+  "source_folder": "scripts/output/cv_phase_diag_20260629_141109",
+  "source_csv": "scripts/output/cv_phase_diag_20260629_141109/cv_phase_timeseries.csv",
+  "export_csv": "scripts/output/cv_diag_review_141109/cv_phase_review_export.csv",
+  "plots": {
+    "voltage_error_vs_time": "scripts/output/cv_diag_review_141109/voltage_error_vs_time.png",
+    "command_current_vs_time": "scripts/output/cv_diag_review_141109/command_current_vs_time.png",
+    "measured_current_vs_time": "scripts/output/cv_diag_review_141109/measured_current_vs_time.png",
+    "measured_voltage_vs_time": "scripts/output/cv_diag_review_141109/measured_voltage_vs_time.png"
+  },
+  "oscillation_ratio": {
+    "proportional_target": 0.6273062730627307,
+    "ramp_limited_command": 0.6164639850327409,
+    "adjusted_command": 0.6164639850327409,
+    "measured_current": 0.6179775280898876
+  },
+  "osc_counts": {
+    "proportional_target": {
+      "up": 680,
+      "down": 1084
+    },
+    "ramp_limited_command": {
+      "up": 1069,
+      "down": 659
+    },
+    "adjusted_command": {
+      "up": 1069,
+      "down": 659
+    },
+    "measured_current": {
+      "up": 1068,
+      "down": 660
+    }
+  },
+  "ramp_impact": {
+    "rms_target": 5.104315217277991,
+    "rms_target_minus_ramp": 1.3998590536570141,
+    "relative_share": 0.2742501185895658
+  },
+  "delay_proxy": {
+    "best_lag_steps": 1,
+    "corr_at_best_lag": 0.9999999993944425,
+    "corr_by_lag_0_to_12": {
+      "0": 0.9131043808523969,
+      "1": 0.9999999993944425,
+      "2": 0.9232088033544007,
+      "3": 0.929417533294448,
+      "4": 0.9529368296213148,
+      "5": 0.9330155348313905,
+      "6": 0.9365989062425772,
+      "7": 0.9350175675019302,
+      "8": 0.9214021573917341,
+      "9": 0.9269959516738839,
+      "10": 0.9220813997170235,
+      "11": 0.9163750919587162,
+      "12": 0.9140177067830957
+    },
+    "mean_oscillation_period_s": 1.3000723065798987
+  },
+  "replay_timestep_sensitivity": [
+    {
+      "dt": 1.0,
+      "rows": 1801,
+      "adjusted_cmd_std": 1.6160612818359177,
+      "adjusted_cmd_osc_ratio": 0.6164639850327409,
+      "adjusted_cmd_mean": 4.00493847706838,
+      "adjusted_cmd_min": 0.009997200000000142,
+      "adjusted_cmd_max": 8.51,
+      "up": 1069,
+      "down": 659
+    },
+    {
+      "dt": 0.5,
+      "rows": 3601,
+      "adjusted_cmd_std": 1.6003065484047594,
+      "adjusted_cmd_osc_ratio": 0.4894459102902375,
+      "adjusted_cmd_mean": 4.045882281921773,
+      "adjusted_cmd_min": 0.009997200000000142,
+      "adjusted_cmd_max": 8.51,
+      "up": 2274,
+      "down": 1113
+    },
+    {
+      "dt": 0.25,
+      "rows": 7201,
+      "adjusted_cmd_std": 1.5961576883657749,
+      "adjusted_cmd_osc_ratio": 0.43071491615180935,
+      "adjusted_cmd_mean": 4.0558111508402455,
+      "adjusted_cmd_min": 0.009997200000000142,
+      "adjusted_cmd_max": 8.51,
+      "up": 4532,
+      "down": 1952
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "runtime_wall_s": 211.22991554500004,
+  "cycles_completed": 36,
+  "stop_reason": "36/36 cycles completed. Last: Max cycle time reached",
+  "early_charge_cycle": 2,
+  "late_charge_cycle": 36,
+  "cv_entry_threshold_v": 4.2,
+  "cv_taper_threshold_a": 0.30000000000000004,
+  "cv_timeout_s": 1800.0,
+  "early_cycle": {
+    "max_vmax_v": 4.200000000000026,
+    "min_i_avg_abs_a": 0.00499999999999871,
+    "termination_reason": "Cycle 2 (Charge): cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.190V, I_avg_abs=0.2077A)"
+  },
+  "late_cycle": {
+    "max_vmax_v": 4.199999999999999,
+    "min_i_avg_abs_a": 0.9999999999999998,
+    "duration_s": 71940.0,
+    "termination_reason": "Cycle 36 (Charge): Max cycle time reached",
+    "cv_entry_reached": false,
+    "cv_entry_margin_v": -8.881784197001252e-16,
+    "taper_reached": false
+  },
+  "artifacts": {
+    "trace_with_currents_csv": "scripts/output/late_cycle_charge_termination_analysis_20260701_145843/trace_with_currents.csv",
+    "cycle_summary_csv": "scripts/output/late_cycle_charge_termination_analysis_20260701_145843/cycle_summary.csv",
+    "charge_current_vs_time_near_termination_png": "scripts/output/late_cycle_charge_termination_analysis_20260701_145843/charge_current_vs_time_near_termination.png",
+    "cell_voltages_vs_time_near_termination_png": "scripts/output/late_cycle_charge_termination_analysis_20260701_145843/cell_voltages_vs_time_near_termination.png",
+    "taper_current_progression_early_vs_late_png": "scripts/output/late_cycle_charge_termination_analysis_20260701_145843/taper_current_progression_early_vs_late.png"
+  }
+}

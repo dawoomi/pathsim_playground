@@ -1,0 +1,54 @@
+{
+  "source_csv": "scripts/output/cv_diag_review_141109/cv_phase_review_export.csv",
+  "final_300s_csv": "scripts/output/cv_plateau_review_141109/final_300s_export.csv",
+  "time_window": {
+    "start_s": 7354.0,
+    "end_s": 7654.0,
+    "rows": 301
+  },
+  "final_values": {
+    "voltage_error_end_v": 0.0225790000000003,
+    "proportional_target_end_a": 4.515800000000086,
+    "ramp_limited_command_end_a": 2.29460000000003,
+    "measured_current_end_a": 1.79459
+  },
+  "minimum_values_final_300s": {
+    "proportional_target_min_a": 1.290000000000018,
+    "ramp_limited_command_min_a": 1.290000000000018,
+    "measured_current_min_a": 1.289983
+  },
+  "trend_a_per_s": {
+    "proportional_target_final_300s": -0.00047904468548558467,
+    "ramp_limited_command_final_300s": -0.0010406852214473329,
+    "measured_current_final_300s": -0.0010338150020901171,
+    "proportional_target_final_60s": -0.002494912744579304,
+    "ramp_limited_command_final_60s": 0.0003699524061338082,
+    "measured_current_final_60s": -0.0002826272342677601
+  },
+  "threshold_crossing_times_s": {
+    "proportional_target": {
+      "1.8": 7357.0,
+      "1.5": 7408.0,
+      "1.0": null,
+      "0.9": null
+    },
+    "ramp_limited_command": {
+      "1.8": 7357.0,
+      "1.5": 7408.0,
+      "1.0": null,
+      "0.9": null
+    },
+    "measured_current": {
+      "1.8": 7358.0,
+      "1.5": 7409.0,
+      "1.0": null,
+      "0.9": null
+    }
+  },
+  "plateau_reference": {
+    "measured_current_first_le_1p8A_s": 7358.0,
+    "proportional_target_at_that_time_a": 5.715000000000023,
+    "ramp_limited_command_at_that_time_a": 2.2820000000000453,
+    "measured_current_at_that_time_a": 1.781908
+  }
+}

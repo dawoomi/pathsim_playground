@@ -1,0 +1,81 @@
+{
+  "pybamm_model": {
+    "class": "PyBaMMCellModel",
+    "parameter_set": "Chen2020",
+    "degradation_options": {
+      "SEI": [
+        "reaction limited",
+        "none"
+      ],
+      "loss of active material": "reaction-driven"
+    },
+    "parameter_overrides": {
+      "SEI kinetic rate constant [m.s-1]": 1e-10,
+      "Negative electrode reaction-driven LAM factor [m3.mol-1]": 1e-06,
+      "Positive electrode reaction-driven LAM factor [m3.mol-1]": 1e-06
+    }
+  },
+  "run": {
+    "requested_cycles": 4,
+    "completed_cycles": 4,
+    "stop_reason": "4/4 cycles completed. Last: Charge end: at least one cell reached upper SOC bound (90.0%)",
+    "runtime_wall_s": 7.262465325999074,
+    "cycle_summary_count": 4,
+    "aging_artifacts": {
+      "output_dir": "scripts/output/aging_cycle_summary_20260630_154313",
+      "cycle_summary_csv": "scripts/output/aging_cycle_summary_20260630_154313/cycle_summary.csv",
+      "aging_summary_json": "scripts/output/aging_cycle_summary_20260630_154313/aging_summary.json"
+    },
+    "aging_summary": {
+      "cycle_count": 4,
+      "fcc_tracking_available": true,
+      "soh_tracking_available": true,
+      "fcc_pack_stats": {
+        "count": 4,
+        "min": 5.7,
+        "max": 5.7,
+        "span": 0.0,
+        "mean": 5.7
+      },
+      "soh_pack_stats": {
+        "count": 4,
+        "min": 100.0,
+        "max": 100.0,
+        "span": 0.0,
+        "mean": 100.0
+      },
+      "reporting_columns": [
+        "cycle_index",
+        "direction",
+        "throughput_pack_ah",
+        "fcc_estimate_pack_ah",
+        "soh_pack_pct",
+        "termination_reason"
+      ]
+    }
+  },
+  "degradation_snapshot": {
+    "cell_a": {
+      "lli_pct": 0.003301864011859834,
+      "lam_ne_pct": 2.842170943040401e-14,
+      "lam_pe_pct": 0.0,
+      "sei_capacity_loss_ah": 0.0,
+      "plating_capacity_loss_ah": null,
+      "resistance_ohm": 6.209173381242412
+    },
+    "cell_b": {
+      "lli_pct": 0.003327660505462404,
+      "lam_ne_pct": 2.842170943040401e-14,
+      "lam_pe_pct": 0.0,
+      "sei_capacity_loss_ah": 0.0,
+      "plating_capacity_loss_ah": null,
+      "resistance_ohm": 6.229826620655812
+    }
+  },
+  "checks": {
+    "fcc_changes_across_cycles": false,
+    "soh_changes_across_cycles": false,
+    "aging_summary_captures_cycle_count": true,
+    "runtime_stable_completed_all_cycles": true
+  }
+}

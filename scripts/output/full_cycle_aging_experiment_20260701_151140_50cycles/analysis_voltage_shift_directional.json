@@ -1,0 +1,30 @@
+{
+  "charge_shift_2_to_50": {
+    "from_cycle": 2,
+    "to_cycle": 50,
+    "duration_from_s": 19140.0,
+    "duration_to_s": 18960.0,
+    "duration_delta_s": -180.0,
+    "end_vavg_from": 4.189905645366334,
+    "end_vavg_to": 4.186356773428848,
+    "end_vavg_delta": -0.0035488719374860977,
+    "mean_curve_delta_v": -0.0028872445126721935,
+    "rmse_curve_delta_v": 0.004071882817226673,
+    "max_curve_delta_v": 0.011289222636344576,
+    "min_curve_delta_v": -0.011592043585297418
+  },
+  "discharge_shift_1_to_49": {
+    "from_cycle": 1,
+    "to_cycle": 49,
+    "duration_from_s": 18120.0,
+    "duration_to_s": 17520.0,
+    "duration_delta_s": -600.0,
+    "end_vavg_from": 2.5659589159162906,
+    "end_vavg_to": 2.582632857137686,
+    "end_vavg_delta": 0.016673941221395427,
+    "mean_curve_delta_v": -0.012323579574787717,
+    "rmse_curve_delta_v": 0.01432320841638259,
+    "max_curve_delta_v": 0.016673941221395427,
+    "min_curve_delta_v": -0.02717313586664538
+  }
+}

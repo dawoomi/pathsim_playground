@@ -1,0 +1,32 @@
+[
+  {
+    "law": "linear",
+    "oscillation_ratio": 0.6179775280898876,
+    "voltage_std_v": 0.011096477145716889,
+    "taper_current_reached": false,
+    "termination_reason": "Cycle 2 (Charge): cv_safety_timeout: cv_elapsed=1801s > 1800s (V_avg=4.127V, I_avg_abs=0.8973A)",
+    "target_current_min_a": 0.01,
+    "target_current_max_a": 10.0,
+    "measured_current_end_abs_a": 1.7945902157853475
+  },
+  {
+    "law": "power_1p5",
+    "oscillation_ratio": 0.6094049904030711,
+    "voltage_std_v": 0.0105098927068719,
+    "taper_current_reached": false,
+    "termination_reason": "Cycle 2 (Charge): cv_safety_timeout: cv_elapsed=1801s > 1800s (V_avg=4.123V, I_avg_abs=0.8673A)",
+    "target_current_min_a": 0.01,
+    "target_current_max_a": 10.0,
+    "measured_current_end_abs_a": 1.734584299606932
+  },
+  {
+    "law": "quadratic",
+    "oscillation_ratio": 0.5274822695035462,
+    "voltage_std_v": 0.01037701550837088,
+    "taper_current_reached": false,
+    "termination_reason": "Cycle 2 (Charge): cv_safety_timeout: cv_elapsed=1801s > 1800s (V_avg=4.113V, I_avg_abs=0.6852A)",
+    "target_current_min_a": 0.01,
+    "target_current_max_a": 10.0,
+    "measured_current_end_abs_a": 1.3704756159467093
+  }
+]

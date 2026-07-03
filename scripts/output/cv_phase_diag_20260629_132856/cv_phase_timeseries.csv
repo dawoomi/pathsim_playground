@@ -1,0 +1,1 @@
+time_s,v_a,v_b,v_avg,v_max,i_a,i_b,i_pack,i_avg_abs,mode,voltage_error_vs_target,voltage_error,ratio,i_cv_commanded,i_cv_adjusted,previous_cv_current,current_command,termination_reason

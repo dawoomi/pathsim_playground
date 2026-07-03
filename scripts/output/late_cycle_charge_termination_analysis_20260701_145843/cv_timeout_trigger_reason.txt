@@ -1,0 +1,14 @@
+Late-cycle charge termination analysis
+cycles_completed=36
+stop_reason=36/36 cycles completed. Last: Max cycle time reached
+early_charge_cycle=2
+late_charge_cycle=36
+cv_entry_threshold_v=4.2
+late_max_vmax_v=4.199999999999999
+late_cv_entry_margin_v=-8.881784197001252e-16
+taper_threshold_a=0.300000
+late_min_i_avg_abs_a=1.000000
+
+Interpretation:
+Late-cycle stall occurs when charge cycle does not satisfy CV-entry condition (v_max >= 4.20) due to floating-point-near-threshold behavior,
+so cv termination logic is not entered and cycle can run until max_cycle_time.

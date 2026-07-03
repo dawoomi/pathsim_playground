@@ -1,0 +1,169 @@
+{
+  "sweep_config": {
+    "soc_range": [
+      1,
+      99
+    ],
+    "soc_step_pct": 1,
+    "cell_a_capacity_ah": 3.0,
+    "cell_b_capacity_ah": 2.7,
+    "parameter_set": "Chen2020",
+    "test_currents": {
+      "discharge_0.5C": 2.85,
+      "charge_0.5C": -2.85
+    }
+  },
+  "delta_analysis": {
+    "discharge_0.5C": {
+      "cell_a": {
+        "delta_per_1pct_soc": {
+          "max_delta_ohm": 0.00271308,
+          "avg_delta_ohm": 0.00015888,
+          "max_delta_mohm": 2.71308,
+          "avg_delta_mohm": 0.15888
+        },
+        "delta_per_2pct_soc": {
+          "max_delta_ohm": 0.00466778,
+          "avg_delta_ohm": 0.0002906,
+          "max_delta_mohm": 4.66778,
+          "avg_delta_mohm": 0.2906
+        },
+        "delta_per_5pct_soc": {
+          "max_delta_ohm": 0.00778815,
+          "avg_delta_ohm": 0.00058228,
+          "max_delta_mohm": 7.78815,
+          "avg_delta_mohm": 0.58228
+        },
+        "delta_per_10pct_soc": {
+          "max_delta_ohm": 0.00895808,
+          "avg_delta_ohm": 0.0009227,
+          "max_delta_mohm": 8.95808,
+          "avg_delta_mohm": 0.9227
+        }
+      },
+      "cell_b": {
+        "delta_per_1pct_soc": {
+          "max_delta_ohm": 0.00271308,
+          "avg_delta_ohm": 0.00015888,
+          "max_delta_mohm": 2.71308,
+          "avg_delta_mohm": 0.15888
+        },
+        "delta_per_2pct_soc": {
+          "max_delta_ohm": 0.00466778,
+          "avg_delta_ohm": 0.0002906,
+          "max_delta_mohm": 4.66778,
+          "avg_delta_mohm": 0.2906
+        },
+        "delta_per_5pct_soc": {
+          "max_delta_ohm": 0.00778815,
+          "avg_delta_ohm": 0.00058228,
+          "max_delta_mohm": 7.78815,
+          "avg_delta_mohm": 0.58228
+        },
+        "delta_per_10pct_soc": {
+          "max_delta_ohm": 0.00895808,
+          "avg_delta_ohm": 0.0009227,
+          "max_delta_mohm": 8.95808,
+          "avg_delta_mohm": 0.9227
+        }
+      }
+    },
+    "charge_0.5C": {
+      "cell_a": {
+        "delta_per_1pct_soc": {
+          "max_delta_ohm": 0.00630329,
+          "avg_delta_ohm": 0.00021468,
+          "max_delta_mohm": 6.30329,
+          "avg_delta_mohm": 0.21468
+        },
+        "delta_per_2pct_soc": {
+          "max_delta_ohm": 0.0065162,
+          "avg_delta_ohm": 0.0003946,
+          "max_delta_mohm": 6.5162,
+          "avg_delta_mohm": 0.3946
+        },
+        "delta_per_5pct_soc": {
+          "max_delta_ohm": 0.00694857,
+          "avg_delta_ohm": 0.00084654,
+          "max_delta_mohm": 6.94857,
+          "avg_delta_mohm": 0.84654
+        },
+        "delta_per_10pct_soc": {
+          "max_delta_ohm": 0.0078579,
+          "avg_delta_ohm": 0.00126011,
+          "max_delta_mohm": 7.8579,
+          "avg_delta_mohm": 1.26011
+        }
+      },
+      "cell_b": {
+        "delta_per_1pct_soc": {
+          "max_delta_ohm": 0.00630329,
+          "avg_delta_ohm": 0.00021468,
+          "max_delta_mohm": 6.30329,
+          "avg_delta_mohm": 0.21468
+        },
+        "delta_per_2pct_soc": {
+          "max_delta_ohm": 0.0065162,
+          "avg_delta_ohm": 0.0003946,
+          "max_delta_mohm": 6.5162,
+          "avg_delta_mohm": 0.3946
+        },
+        "delta_per_5pct_soc": {
+          "max_delta_ohm": 0.00694857,
+          "avg_delta_ohm": 0.00084654,
+          "max_delta_mohm": 6.94857,
+          "avg_delta_mohm": 0.84654
+        },
+        "delta_per_10pct_soc": {
+          "max_delta_ohm": 0.0078579,
+          "avg_delta_ohm": 0.00126011,
+          "max_delta_mohm": 7.8579,
+          "avg_delta_mohm": 1.26011
+        }
+      }
+    }
+  },
+  "strategy_comparison": [
+    {
+      "strategy": "every_timestep",
+      "max_delta_mohm_cell_a": "N/A (exact)",
+      "max_delta_mohm_cell_b": "N/A (exact)",
+      "qualitative_impact_cell_a": "exact \u2014 baseline",
+      "qualitative_impact_cell_b": "exact \u2014 baseline",
+      "relative_solve_calls_estimate": "1x (every step)"
+    },
+    {
+      "strategy": "every_1pct_soc",
+      "max_delta_mohm_cell_a": 2.71308,
+      "max_delta_mohm_cell_b": 2.71308,
+      "qualitative_impact_cell_a": "moderate \u2014 noticeable current-sharing shift possible",
+      "qualitative_impact_cell_b": "moderate \u2014 noticeable current-sharing shift possible",
+      "relative_solve_calls_estimate": "~1/1 x per cycle"
+    },
+    {
+      "strategy": "every_2pct_soc",
+      "max_delta_mohm_cell_a": 4.66778,
+      "max_delta_mohm_cell_b": 4.66778,
+      "qualitative_impact_cell_a": "moderate \u2014 noticeable current-sharing shift possible",
+      "qualitative_impact_cell_b": "moderate \u2014 noticeable current-sharing shift possible",
+      "relative_solve_calls_estimate": "~1/2 x per cycle"
+    },
+    {
+      "strategy": "every_5pct_soc",
+      "max_delta_mohm_cell_a": 7.78815,
+      "max_delta_mohm_cell_b": 7.78815,
+      "qualitative_impact_cell_a": "large \u2014 per-timestep estimation may be warranted",
+      "qualitative_impact_cell_b": "large \u2014 per-timestep estimation may be warranted",
+      "relative_solve_calls_estimate": "~1/5 x per cycle"
+    },
+    {
+      "strategy": "every_10pct_soc",
+      "max_delta_mohm_cell_a": 8.95808,
+      "max_delta_mohm_cell_b": 8.95808,
+      "qualitative_impact_cell_a": "large \u2014 per-timestep estimation may be warranted",
+      "qualitative_impact_cell_b": "large \u2014 per-timestep estimation may be warranted",
+      "relative_solve_calls_estimate": "~1/10 x per cycle"
+    }
+  ],
+  "conclusion": "See strategy_comparison for per-SOC-band accuracy impact. If max_delta_mohm across the sweep is < 1 m\u03a9 for all relevant bands, SOC-band-based caching is a viable optimization."
+}

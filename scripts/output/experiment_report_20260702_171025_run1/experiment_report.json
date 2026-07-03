@@ -1,0 +1,57 @@
+{
+  "experiment": {
+    "name": "run_1",
+    "generated_at": "2026-07-02T17:10:25.986220",
+    "cell_model_backend": "PyBaMM DFN (Chen2020)"
+  },
+  "configuration": {
+    "charge_voltage_target_v": 4.19,
+    "discharge_voltage_cutoff_v": 2.5,
+    "cv_safety_timeout_s": 43200.0,
+    "cv_taper_current_threshold_a_fraction": 0.05,
+    "pack_current_a": 12.0,
+    "cell_a_capacity_ah": 5.0,
+    "cell_b_capacity_ah": 5.0
+  },
+  "runtime": {
+    "wall_time_s": 307.6,
+    "cycles_requested": 2,
+    "cycles_completed": 2,
+    "events_requested": 4,
+    "events_executed": 4
+  },
+  "capacity_retention": {
+    "pack_fcc_initial_ah": 10.0,
+    "pack_fcc_final_ah": 10.0,
+    "capacity_retention_pct": 100.0,
+    "cell_a_retention_pct": 99.99999999999999,
+    "cell_b_retention_pct": 99.99999999999999
+  },
+  "resistance_growth": {
+    "cell_a_r_initial_mohm": null,
+    "cell_a_r_final_mohm": null,
+    "cell_a_r_growth_pct": null,
+    "cell_b_r_initial_mohm": null,
+    "cell_b_r_final_mohm": null,
+    "cell_b_r_growth_pct": null
+  },
+  "termination_analysis": {
+    "primary_reason": "cv_taper_current: V_avg=4.200V >= 4.19V AND I_avg_abs=0.0040A <= 0.2500A",
+    "cycles_complete": true,
+    "termination_cv_timeout_count": 0,
+    "termination_cv_taper_count": 2,
+    "termination_voltage_count": 2,
+    "termination_max_cycle_time_count": 0,
+    "total_cycle_reasons_logged": 4
+  },
+  "status": {
+    "overall_status": "PASS",
+    "warnings": [],
+    "failures": []
+  },
+  "artifacts": {
+    "output_dir": "scripts/output/aging_cycle_summary_20260702_171025",
+    "cycle_summary_csv": "scripts/output/aging_cycle_summary_20260702_171025/cycle_summary.csv",
+    "aging_summary_json": "scripts/output/aging_cycle_summary_20260702_171025/aging_summary.json"
+  }
+}

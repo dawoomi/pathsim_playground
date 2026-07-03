@@ -1,0 +1,14 @@
+{
+  "export_csv": "scripts/output/quadratic_regeneration_review_20260630_102226/quadratic_final_600s_export.csv",
+  "events_csv": "scripts/output/quadratic_regeneration_review_20260630_102226/quadratic_regeneration_events.csv",
+  "event_count": 221,
+  "cause_counts": {
+    "C": 221
+  },
+  "notes": {
+    "A": "normal voltage relaxation after current reduction",
+    "B": "plant lag / dynamic response dominant",
+    "C": "policy sensitivity to small voltage movement dominant",
+    "A+C": "voltage relaxation triggers regeneration and policy gain amplifies it"
+  }
+}

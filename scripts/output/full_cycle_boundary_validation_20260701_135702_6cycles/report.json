@@ -1,0 +1,32 @@
+{
+  "runtime_wall_s": 34.218172976999995,
+  "cycles_requested": 6,
+  "cycles_completed": 6,
+  "stop_reason": "6/6 cycles completed. Last: cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2654A)",
+  "cycle_reasons": [
+    "Cycle 1 (Discharge): Discharge end: at least one cell reached voltage cutoff (2.50 V)",
+    "Cycle 2 (Charge): cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.190V, I_avg_abs=0.2077A)",
+    "Cycle 3 (Discharge): Discharge end: at least one cell reached voltage cutoff (2.50 V)",
+    "Cycle 4 (Charge): cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.185V, I_avg_abs=0.3081A)",
+    "Cycle 5 (Discharge): Discharge end: at least one cell reached voltage cutoff (2.50 V)",
+    "Cycle 6 (Charge): cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2654A)"
+  ],
+  "charge_voltage_target_v": 4.2,
+  "charge_cv_entry_v": 4.2,
+  "discharge_voltage_cutoff_v": 2.5,
+  "max_end_of_charge_cell_voltage_v": 4.200000000000027,
+  "charge_ah_mean_validation": 5.327641187908497,
+  "charge_ah_mean_baseline_90pct": 4.270244672648787,
+  "charge_ah_delta_vs_90pct": 1.0573965152597093,
+  "reaches_4p20_region": true,
+  "cycles_complete_normally": true,
+  "artifacts": {
+    "cycle_summary_csv": "scripts/output/full_cycle_boundary_validation_20260701_135702_6cycles/cycle_summary.csv",
+    "trace_csv": "scripts/output/full_cycle_boundary_validation_20260701_135702_6cycles/trace_with_degradation.csv",
+    "charge_ah_vs_cycle_png": "scripts/output/full_cycle_boundary_validation_20260701_135702_6cycles/charge_ah_vs_cycle.png",
+    "discharge_ah_vs_cycle_png": "scripts/output/full_cycle_boundary_validation_20260701_135702_6cycles/discharge_ah_vs_cycle.png",
+    "end_of_charge_voltage_vs_cycle_png": "scripts/output/full_cycle_boundary_validation_20260701_135702_6cycles/end_of_charge_voltage_vs_cycle.png",
+    "end_of_charge_soc_vs_cycle_png": "scripts/output/full_cycle_boundary_validation_20260701_135702_6cycles/end_of_charge_soc_vs_cycle.png",
+    "voltage_overlay_cycles_1_3_6_png": "scripts/output/full_cycle_boundary_validation_20260701_135702_6cycles/voltage_overlay_cycles_1_3_6.png"
+  }
+}

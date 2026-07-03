@@ -3,6 +3,7 @@
 from datetime import datetime
 import pickle
 import os
+from pathlib import Path
 
 import streamlit as st
 import matplotlib.pyplot as plt
@@ -14,7 +15,8 @@ from cell_model import LookupCellModel
 from pybamm_cell_model import PyBaMMCellModel
 from current_block import CurrentSource
 from parallel_pack_block import ParallelPackBlock
-from simulation_engine import run_simulation
+from simulation_engine import SimulationConfig, run_simulation
+from experiment_report import ExperimentReport
 
 
 st.set_page_config(page_title="Parallel Pack S1", layout="wide")
@@ -63,8 +65,13 @@ if simulation_mode == "Fixed Time Mode":
     max_cycle_time = None
     cycle_count = 1
     alternate_charge_discharge = False
+    full_cycle_count_requested = 1
+    event_count_requested = 1
     soc_lower_bound = 0.0
     soc_upper_bound = 100.0
+    charge_voltage_target_v = 4.15
+    discharge_voltage_cutoff_v = 2.50
+    cv_safety_timeout_s = 43200.0
 else:
     sim_duration = None
     max_cycle_time = st.sidebar.slider("Max Cycle Time [s]", 100.0, 200000.0, 20000.0, 100.0)
@@ -78,18 +85,55 @@ else:
     if cycle_pattern == "Charge/Discharge Continuous":
         cycle_count = st.sidebar.slider("Cycle Count", 2, 2000, 6, 1)
         alternate_charge_discharge = True
-        st.sidebar.caption("Cycle order alternates each cycle. Start direction follows Pack Current Direction.")
+        full_cycle_count_requested = int(cycle_count)
+        event_count_requested = int(full_cycle_count_requested * 2)
+        st.sidebar.caption(
+            f"Cycle Count is interpreted as full cycles. "
+            f"Execution will run {event_count_requested} events (charge/discharge legs). "
+            "Start direction follows Pack Current Direction."
+        )
     else:
         cycle_count = 1
         alternate_charge_discharge = False
+        full_cycle_count_requested = 1
+        event_count_requested = 1
+    charge_voltage_target_v = st.sidebar.number_input(
+        "Charge Voltage Target [V]",
+        min_value=3.50,
+        max_value=4.30,
+        value=4.15,
+        step=0.01,
+        format="%.2f",
+    )
+    discharge_voltage_cutoff_v = st.sidebar.number_input(
+        "Discharge Voltage Cutoff [V]",
+        min_value=2.00,
+        max_value=3.50,
+        value=2.50,
+        step=0.01,
+        format="%.2f",
+    )
+    cv_safety_timeout_s = st.sidebar.number_input(
+        "CV Safety Timeout [s]",
+        min_value=1800.0,
+        max_value=172800.0,
+        value=43200.0,
+        step=600.0,
+        format="%.0f",
+    )
     st.sidebar.caption(f"Cycle termination bounds: {soc_lower_bound:.0f}% ~ {soc_upper_bound:.0f}%")
+    if cv_safety_timeout_s > max_cycle_time:
+        st.sidebar.caption(
+            f"Note: Max Cycle Time ({max_cycle_time:.0f}s) is lower than CV Safety Timeout ({cv_safety_timeout_s:.0f}s), "
+            "so cycle may terminate by max-cycle-time first."
+        )
 
 # Display controls should not trigger simulation rerun; they only filter stored results.
 prev_result = st.session_state.get("simulation_result")
 if prev_result and getattr(prev_result, "cycle_index_trace", None):
     viewer_max_cycles = int(max(prev_result.cycle_index_trace))
 else:
-    viewer_max_cycles = max(1, cycle_count)
+    viewer_max_cycles = max(1, event_count_requested)
 
 st.sidebar.markdown("**Long Cycle Viewer**")
 display_mode = st.sidebar.radio(
@@ -133,14 +177,16 @@ else:
 if cell_model_backend == "PyBaMM DFN (Chen2020)":
     st.sidebar.markdown("**DFN Validation**")
     run_dfn_sensitivity_test = st.sidebar.checkbox("Run DFN Sensitivity Test", value=False)
-    dfn_cell_b_ambient_temp_k = st.sidebar.slider("Cell B DFN Ambient Temperature [K]", 273.15, 353.15, 333.15, 0.5)
+    dfn_cell_b_ambient_temp_c = st.sidebar.slider("Cell B DFN Ambient Temperature [°C]", 0.0, 80.0, 25.0, 0.5)
+    dfn_cell_b_ambient_temp_k = dfn_cell_b_ambient_temp_c + 273.15  # Convert to Kelvin
     current_sharing_source = st.sidebar.radio(
         "Current Sharing Source",
         ["Placeholder Resistance", "DFN Effective Resistance"],
     )
 else:
     run_dfn_sensitivity_test = False
-    dfn_cell_b_ambient_temp_k = 298.15
+    dfn_cell_b_ambient_temp_c = 25.0
+    dfn_cell_b_ambient_temp_k = dfn_cell_b_ambient_temp_c + 273.15  # Convert to Kelvin
     current_sharing_source = "Placeholder Resistance"
 
 st.sidebar.markdown("**Simulation Execution**")
@@ -330,12 +376,17 @@ simulation_signature = {
     "max_cycle_time": max_cycle_time,
     "soc_lower_bound": soc_lower_bound,
     "soc_upper_bound": soc_upper_bound,
+    "charge_voltage_target_v": charge_voltage_target_v,
+    "discharge_voltage_cutoff_v": discharge_voltage_cutoff_v,
+    "cv_safety_timeout_s": cv_safety_timeout_s,
     "cycle_pattern": cycle_pattern,
     "cell_model_backend": cell_model_backend,
     "current_mode": current_mode,
     "pack_c_rate_magnitude": pack_c_rate_magnitude,
     "pack_current": pack_current,
     "cycle_count": cycle_count,
+    "full_cycle_count_requested": full_cycle_count_requested,
+    "event_count_requested": event_count_requested,
     "alternate_charge_discharge": alternate_charge_discharge,
     "run_dfn_sensitivity_test": run_dfn_sensitivity_test,
     "dfn_cell_b_ambient_temp_k": dfn_cell_b_ambient_temp_k,
@@ -376,10 +427,20 @@ config_is_stale = sim_result is not None and cached_signature is not None and ca
 
 if run_simulation_clicked:
     with st.spinner("Running simulation..."):
+        import time
+        _sim_start_time = time.perf_counter()
         print("=== SIMULATION START ===")
         print(f"Timestamp: {datetime.now().isoformat(timespec='seconds')}")
-        print(f"Cycle Count: {cycle_count}")
+        print(f"Full Cycle Count Requested: {full_cycle_count_requested}")
+        print(f"Event Count To Execute: {event_count_requested}")
         print(f"Display Mode: {display_mode}")
+        runtime_sim_config = SimulationConfig(
+            charge_voltage_target_v=float(charge_voltage_target_v),
+            cv_entry_v_per_cell=float(charge_voltage_target_v),
+            safety_max_cell_v=max(4.2, float(charge_voltage_target_v) + 0.05),
+            discharge_voltage_cutoff_v=float(discharge_voltage_cutoff_v),
+            cv_safety_timeout_s=float(cv_safety_timeout_s),
+        )
         sharing_compare_results = None
         if cell_model_backend == "PyBaMM DFN (Chen2020)":
             try:
@@ -401,6 +462,7 @@ if run_simulation_clicked:
                         alternate_charge_discharge=alternate_charge_discharge,
                         soc_lower_bound=soc_lower_bound,
                         soc_upper_bound=soc_upper_bound,
+                        sim_config=runtime_sim_config,
                     )
                     sharing_compare_packs[sharing_mode] = pack_mode
                 sim_result = sharing_compare_results[current_sharing_source]
@@ -424,6 +486,7 @@ if run_simulation_clicked:
                     alternate_charge_discharge=alternate_charge_discharge,
                     soc_lower_bound=soc_lower_bound,
                     soc_upper_bound=soc_upper_bound,
+                    sim_config=runtime_sim_config,
                 )
             except ValueError as exc:
                 st.error(str(exc))
@@ -436,6 +499,30 @@ if run_simulation_clicked:
         st.session_state["runtime_parallel_pack"] = parallel_pack
         st.session_state["sharing_compare_results"] = sharing_compare_results
         config_is_stale = False
+
+        # Generate standardized experiment report
+        try:
+            import time
+            _sim_elapsed_s = time.perf_counter() - _sim_start_time
+            
+            _report = ExperimentReport(
+                sim_result=sim_result,
+                sim_config=runtime_sim_config,
+                pack_current=pack_current,
+                capacity_a_ah=cellA_capacity_ah,
+                capacity_b_ah=cellB_capacity_ah,
+                cell_model_backend=cell_model_backend,
+                runtime_wall_s=_sim_elapsed_s,
+                experiment_name=f"run_{st.session_state['simulation_run_counter']}",
+            )
+            _report_ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+            _report_dir = Path("scripts/output") / f"experiment_report_{_report_ts}_run{st.session_state['simulation_run_counter']}"
+            _report_paths = _report.save(str(_report_dir))
+            st.session_state["experiment_report_paths"] = _report_paths
+            st.session_state["experiment_report_markdown"] = _report.to_markdown()
+            st.success(f"✅ Experiment report generated: {_report_dir.name}/")
+        except Exception as _report_err:
+            st.warning(f"Could not generate experiment report: {_report_err}")
 
         # [DIAGNOSTIC] Cache simulation for offline analysis
         try:
@@ -487,6 +574,7 @@ if run_simulation_clicked:
                 alternate_charge_discharge=alternate_charge_discharge,
                 soc_lower_bound=soc_lower_bound,
                 soc_upper_bound=soc_upper_bound,
+                sim_config=runtime_sim_config,
             )
             st.session_state["dfn_sensitivity_result"] = sensitivity_result
         else:
@@ -549,23 +637,105 @@ disp_cycle_trace = [cycle_index_trace[i] for i in filtered_idx]
 stored_signature = st.session_state.get("simulation_input_signature", {})
 simulation_run_counter = int(st.session_state.get("simulation_run_counter", 0))
 simulation_timestamp = st.session_state.get("simulation_timestamp", "-")
-cycles_simulated = int(stored_signature.get("cycle_count", 1))
+full_cycles_requested = int(stored_signature.get("full_cycle_count_requested", stored_signature.get("cycle_count", 1)))
+events_requested = int(stored_signature.get("event_count_requested", full_cycles_requested))
+events_executed = int(getattr(sim_result, "event_count_executed", sim_result.completed_cycles))
+full_cycles_completed = int(
+    getattr(
+        sim_result,
+        "full_cycles_completed",
+        (events_executed // 2) if bool(stored_signature.get("alternate_charge_discharge", False)) else events_executed,
+    )
+)
 
 if config_is_stale:
     st.warning("Simulation configuration has changed.\nPress Run Simulation to update results.")
 
 st.markdown("---")
 st.subheader("Simulation Metadata")
-mcol1, mcol2, mcol3 = st.columns(3)
+mcol1, mcol2, mcol3, mcol4 = st.columns(4)
 mcol1.metric("Simulation Run #", f"{simulation_run_counter}")
 mcol2.metric("Generated", simulation_timestamp)
-mcol3.metric("Cycles Simulated", f"{cycles_simulated}")
+mcol3.metric("Full Cycles", f"{full_cycles_completed}/{full_cycles_requested}")
+mcol4.metric("Events", f"{events_executed}/{events_requested}")
 st.caption(
     f"Simulation Mode: {stored_signature.get('simulation_mode', simulation_mode)} | "
     f"Backend: {stored_signature.get('cell_model_backend', cell_model_backend)} | "
     f"Cell A Profile: {stored_signature.get('cellA_profile_name', cellA_profile_name)} | "
     f"Cell B Profile: {stored_signature.get('cellB_profile_name', cellB_profile_name)}"
 )
+
+# Display experiment report if available
+if "experiment_report_markdown" in st.session_state:
+    st.markdown("---")
+    st.subheader("📋 Experiment Report")
+    with st.expander("View Full Report", expanded=False):
+        st.markdown(st.session_state["experiment_report_markdown"])
+    
+    report_paths = st.session_state.get("experiment_report_paths", {})
+    if report_paths:
+        rcol1, rcol2 = st.columns(2)
+        with rcol1:
+            if report_paths.get("markdown"):
+                st.caption(f"📄 Markdown: `{Path(report_paths['markdown']).name}`")
+        with rcol2:
+            if report_paths.get("json"):
+                st.caption(f"📊 JSON: `{Path(report_paths['json']).name}`")
+    
+    # Display SOH aging curve if we have cycle data
+    try:
+        report_obj = st.session_state.get("_last_report_obj")
+        if report_obj is None and "simulation_result" in st.session_state:
+            # Create report object to access SOH data
+            report_obj = ExperimentReport(
+                sim_result=st.session_state["simulation_result"],
+                sim_config=SimulationConfig(
+                    charge_voltage_target_v=float(stored_signature.get("charge_voltage_target_v", 4.15)),
+                    discharge_voltage_cutoff_v=float(stored_signature.get("discharge_voltage_cutoff_v", 2.5)),
+                    cv_safety_timeout_s=float(stored_signature.get("cv_safety_timeout_s", 43200.0)),
+                ),
+                pack_current=float(stored_signature.get("pack_current", pack_current)),
+                capacity_a_ah=float(stored_signature.get("cellA_capacity_ah", cellA_capacity_ah) if "cellA_capacity_ah" in stored_signature else cellA_capacity_ah),
+                capacity_b_ah=float(stored_signature.get("cellB_capacity_ah", cellB_capacity_ah) if "cellB_capacity_ah" in stored_signature else cellB_capacity_ah),
+                cell_model_backend=str(stored_signature.get("cell_model_backend", cell_model_backend)),
+                runtime_wall_s=0.0,
+                experiment_name="",
+            )
+            st.session_state["_last_report_obj"] = report_obj
+        else:
+            report_obj = st.session_state.get("_last_report_obj")
+        
+        if report_obj:
+            soh_data = report_obj.get_full_cycle_soh_data()
+            if soh_data and len(soh_data) > 0:
+                st.markdown("---")
+                st.subheader("📊 SOH Aging Curve")
+                
+                # Extract SOH data
+                cycles = [d["full_cycle_num"] for d in soh_data]
+                soh_pack = [d["soh_pack_pct"] for d in soh_data]
+                soh_a = [d["soh_a_pct"] for d in soh_data]
+                soh_b = [d["soh_b_pct"] for d in soh_data]
+                
+                # Create plot
+                fig, ax = plt.subplots(figsize=(10, 5))
+                
+                ax.plot(cycles, soh_pack, marker='o', linewidth=2, label="Pack SOH", color="#1f77b4")
+                if any(v is not None for v in soh_a):
+                    ax.plot(cycles, soh_a, marker='s', linewidth=1.5, label="Cell A SOH", color="#ff7f0e", alpha=0.7)
+                if any(v is not None for v in soh_b):
+                    ax.plot(cycles, soh_b, marker='^', linewidth=1.5, label="Cell B SOH", color="#2ca02c", alpha=0.7)
+                
+                ax.set_xlabel("Full Cycle", fontsize=12, fontweight='bold')
+                ax.set_ylabel("SOH (%)", fontsize=12, fontweight='bold')
+                ax.set_title("Battery SOH vs Full Cycle", fontsize=14, fontweight='bold')
+                ax.grid(True, alpha=0.3)
+                ax.legend(loc='best', fontsize=10)
+                ax.set_ylim([min(95, min([v for v in soh_pack if v is not None] or [100])) - 5, 105])
+                
+                st.pyplot(fig)
+    except Exception as e:
+        st.caption(f"⚠️ Could not plot SOH curve: {e}")
 
 ia_final = float(ia_trace[-1])
 ib_final = float(ib_trace[-1])
@@ -718,7 +888,7 @@ if cell_model_backend == "PyBaMM DFN (Chen2020)":
         else:
             mean_abs_v_delta = float("nan")
         st.markdown("**DFN Sensitivity Test (Cell B DFN parameter modified)**")
-        st.write(f"Cell B DFN ambient temperature override: {dfn_cell_b_ambient_temp_k:.2f} K")
+        st.write(f"Cell B DFN ambient temperature override: {dfn_cell_b_ambient_temp_c:.2f} °C ({dfn_cell_b_ambient_temp_k:.2f} K)")
         st.write(f"Cell B final voltage (base): {base_vb_final:.5f} V")
         st.write(f"Cell B final voltage (modified): {sens_vb_final:.5f} V")
         st.write(f"Mean |Voltage Delta| over trace: {mean_abs_v_delta:.6f} V")
@@ -888,15 +1058,25 @@ for cyc in sorted(set(int(c) for c in cycle_index_trace)):
 
 # [DIAGNOSTIC] Cycle Data Collection Verification — placed here so cycle_metrics is already computed
 with st.expander("🔍 Cycle Data Diagnostic (Debug)", expanded=False):
-    st.markdown("**Verify cycle collection: Is data missing or just not displayed?**")
+    st.markdown("**Verify event-level collection and full-cycle progress mapping.**")
 
-    _diag_requested = int(stored_signature.get("cycle_count", 1))
+    _diag_full_requested = int(stored_signature.get("full_cycle_count_requested", stored_signature.get("cycle_count", 1)))
+    _diag_event_requested = int(stored_signature.get("event_count_requested", _diag_full_requested))
+    _diag_event_executed = int(getattr(sim_result, "event_count_executed", sim_result.completed_cycles))
+    _diag_full_completed = int(
+        getattr(
+            sim_result,
+            "full_cycles_completed",
+            (_diag_event_executed // 2) if bool(stored_signature.get("alternate_charge_discharge", False)) else _diag_event_executed,
+        )
+    )
     _diag_unique = set(int(c) for c in cycle_index_trace) if cycle_index_trace else set()
 
-    diag_col1, diag_col2, diag_col3 = st.columns(3)
-    diag_col1.metric("Requested Cycles", _diag_requested)
-    diag_col2.metric("Unique Cycles in Trace", len(_diag_unique))
-    diag_col3.metric("Cycle Records Collected", len(cycle_metrics))
+    diag_col1, diag_col2, diag_col3, diag_col4 = st.columns(4)
+    diag_col1.metric("Requested Full Cycles", _diag_full_requested)
+    diag_col2.metric("Requested Events", _diag_event_requested)
+    diag_col3.metric("Executed Events", _diag_event_executed)
+    diag_col4.metric("Completed Full Cycles", _diag_full_completed)
 
     if cycle_metrics:
         st.subheader("All Collected Cycle Records")
@@ -920,10 +1100,10 @@ with st.expander("🔍 Cycle Data Diagnostic (Debug)", expanded=False):
             f"Total cycle records: {len(cycle_metrics)} | "
             f"First: Cycle {cycle_metrics[0]['cycle']} | Last: Cycle {cycle_metrics[-1]['cycle']}"
         )
-        if _diag_requested > len(cycle_metrics):
+        if _diag_event_requested > len(cycle_metrics):
             st.warning(
-                f"⚠️ MISMATCH: Requested {_diag_requested} cycles but only {len(cycle_metrics)} records collected. "
-                f"Missing {_diag_requested - len(cycle_metrics)} cycles. "
+                f"⚠️ MISMATCH: Requested {_diag_event_requested} events but only {len(cycle_metrics)} records collected. "
+                f"Missing {_diag_event_requested - len(cycle_metrics)} event records. "
                 f"Likely cause: Max Cycle Time hit before all cycles completed."
             )
     else:
@@ -938,7 +1118,7 @@ if cycle_metrics:
 
     st.markdown("---")
     st.subheader("Cycle Evolution Dashboard")
-    st.caption("One summary record per completed cycle (cycle-to-cycle observability).")
+    st.caption("One summary record per completed event (half-cycle, event-level observability).")
 
     cyc_x = [m["cycle"] for m in cycle_metrics]
     a_eff_r = [m["reff_a"] for m in cycle_metrics]
@@ -993,7 +1173,7 @@ if cycle_metrics:
     plt.tight_layout()
     st.pyplot(fig_cycle)
 
-    st.markdown("**Cycle Evolution Summary (Per Completed Cycle)**")
+    st.markdown("**Cycle Evolution Summary (Per Completed Event)**")
     cycle_summary_rows = []
     for m in cycle_metrics:
         cycle_summary_rows.append(
@@ -1041,7 +1221,7 @@ col4.metric("Max SOC Difference [%]", f"{max_soc_difference:.2f}")
 st.caption(f"Stop Condition: {stop_reason}")
 st.caption(f"Simulation execution count: {simulation_run_counter}")
 if sim_result.cycle_reasons:
-    with st.expander("Cycle Loop Summary"):
+    with st.expander("Event Loop Summary"):
         for reason in sim_result.cycle_reasons:
             st.write(reason)
 
