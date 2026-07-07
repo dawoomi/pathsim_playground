@@ -1,0 +1,90 @@
+{
+  "timestamp": "2026-07-06T17:46:27.271981",
+  "stop_reason": "10/10 full cycles completed (20/20 events). Last: cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2834A)",
+  "completed_full_cycles": 10,
+  "checks": {
+    "completed_full_cycles_is_10": true,
+    "trace_rows_is_10": true,
+    "has_lli_metric": true,
+    "has_lam_ne_metric": true,
+    "has_lam_pe_metric": true,
+    "has_sei_metric": true,
+    "has_resistance_metric": true,
+    "warning_count": 0
+  },
+  "trend_summary": {
+    "lli_pct": {
+      "initial_value": 0.015633576223066825,
+      "final_value": 0.15208290367735344,
+      "absolute_delta": 0.13644932745428662,
+      "percent_delta": 872.7966365940003,
+      "monotonic": true,
+      "monotonic_direction": "nondecreasing",
+      "max_cycle_to_cycle_delta": 0.015241304953917734,
+      "min_cycle_to_cycle_delta": 0.015119960177827352,
+      "unavailable_count": 0,
+      "unavailable_reasons": []
+    },
+    "lam_ne_pct": {
+      "initial_value": 0.0006623016671412074,
+      "final_value": 0.00644436070559351,
+      "absolute_delta": 0.005782059038452303,
+      "percent_delta": 873.0249862438482,
+      "monotonic": true,
+      "monotonic_direction": "nondecreasing",
+      "max_cycle_to_cycle_delta": 0.0006458241039766222,
+      "min_cycle_to_cycle_delta": 0.0006407262236365341,
+      "unavailable_count": 0,
+      "unavailable_reasons": []
+    },
+    "lam_pe_pct": {
+      "initial_value": -2.842170943040401e-14,
+      "final_value": -2.842170943040401e-14,
+      "absolute_delta": 0.0,
+      "percent_delta": null,
+      "monotonic": true,
+      "monotonic_direction": "constant",
+      "max_cycle_to_cycle_delta": 0.0,
+      "min_cycle_to_cycle_delta": 0.0,
+      "unavailable_count": 0,
+      "unavailable_reasons": []
+    },
+    "sei_capacity_loss_ah": {
+      "initial_value": 0.001164892757966004,
+      "final_value": 0.011334697600152573,
+      "absolute_delta": 0.010169804842186568,
+      "percent_delta": 873.024986432559,
+      "monotonic": true,
+      "monotonic_direction": "nondecreasing",
+      "max_cycle_to_cycle_delta": 0.0011359111098714608,
+      "min_cycle_to_cycle_delta": 0.0011269446764167095,
+      "unavailable_count": 0,
+      "unavailable_reasons": []
+    },
+    "resistance_ohm": {
+      "initial_value": 12.08387019116224,
+      "final_value": 9.401101846214708,
+      "absolute_delta": -2.682768344947533,
+      "percent_delta": -22.201234393510987,
+      "monotonic": false,
+      "monotonic_direction": "nonmonotonic",
+      "max_cycle_to_cycle_delta": 1.8532151329623332,
+      "min_cycle_to_cycle_delta": -3.5312336230318238,
+      "unavailable_count": 0,
+      "unavailable_reasons": []
+    },
+    "throughput_capacity_ah": {
+      "initial_value": 9.954121755459948,
+      "final_value": 97.34547802461763,
+      "absolute_delta": 87.39135626915768,
+      "percent_delta": 877.9414037328058,
+      "monotonic": true,
+      "monotonic_direction": "nondecreasing",
+      "max_cycle_to_cycle_delta": 9.776569023184479,
+      "min_cycle_to_cycle_delta": 9.660331232083195,
+      "unavailable_count": 0,
+      "unavailable_reasons": []
+    }
+  },
+  "warnings": []
+}

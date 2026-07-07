@@ -1,0 +1,589 @@
+{
+  "capture": {
+    "cell_a": {
+      "S0": {
+        "label": "S0_pre_cycle1",
+        "model_class": "DFN",
+        "model_id": 273374132236240,
+        "simulation_id": 273374132164816,
+        "solution_id": 273374055188304,
+        "parameter_set": "Chen2020",
+        "options_subset": {
+          "SEI": "('reaction limited', 'none')",
+          "loss of active material": "reaction-driven",
+          "lithium plating": "none",
+          "particle mechanics": "none",
+          "SEI on cracks": "false",
+          "SEI film resistance": "distributed"
+        },
+        "submodels_degradation_related": {
+          "negative primary active material": "LossActiveMaterial",
+          "negative primary lithium plating": "NoPlating",
+          "negative primary sei": "SEIGrowth",
+          "negative primary sei on cracks": "NoSEI",
+          "negative primary sei on cracks thickness": "SEIThickness",
+          "negative primary sei thickness": "SEIThickness",
+          "positive primary active material": "LossActiveMaterial",
+          "positive primary lithium plating": "NoPlating",
+          "positive primary sei": "NoSEI",
+          "positive primary sei on cracks": "NoSEI",
+          "positive primary sei on cracks thickness": "SEIThickness",
+          "positive primary sei thickness": "SEIThickness"
+        },
+        "variables": {
+          "LLI [%]": {
+            "source_variable_name": "Loss of lithium inventory [%]",
+            "available": true,
+            "value": -8.526512829121202e-14,
+            "type": "float",
+            "reason": null
+          },
+          "LAM_ne [%]": {
+            "source_variable_name": "LAM_ne [%]",
+            "available": true,
+            "value": 4.263256414560601e-14,
+            "type": "float",
+            "reason": null
+          },
+          "LAM_pe [%]": {
+            "source_variable_name": "LAM_pe [%]",
+            "available": true,
+            "value": -2.842170943040401e-14,
+            "type": "float",
+            "reason": null
+          },
+          "Loss of capacity to negative SEI [Ah]": {
+            "source_variable_name": "Loss of capacity to negative SEI [A.h]",
+            "available": true,
+            "value": 5.0306980803327406e-17,
+            "type": "float",
+            "reason": null
+          },
+          "Resistance [Ohm]": {
+            "source_variable_name": "Resistance [Ohm]",
+            "available": true,
+            "value": 0.0,
+            "type": "float",
+            "reason": null
+          }
+        }
+      },
+      "S1": {
+        "label": "reinit_call_3_pre",
+        "model_class": "DFN",
+        "model_id": 273374047641104,
+        "simulation_id": 273374048908496,
+        "solution_id": 273374054647440,
+        "parameter_set": "Chen2020",
+        "options_subset": {
+          "SEI": "('reaction limited', 'none')",
+          "loss of active material": "reaction-driven",
+          "lithium plating": "none",
+          "particle mechanics": "none",
+          "SEI on cracks": "false",
+          "SEI film resistance": "distributed"
+        },
+        "submodels_degradation_related": {
+          "negative primary active material": "LossActiveMaterial",
+          "negative primary lithium plating": "NoPlating",
+          "negative primary sei": "SEIGrowth",
+          "negative primary sei on cracks": "NoSEI",
+          "negative primary sei on cracks thickness": "SEIThickness",
+          "negative primary sei thickness": "SEIThickness",
+          "positive primary active material": "LossActiveMaterial",
+          "positive primary lithium plating": "NoPlating",
+          "positive primary sei": "NoSEI",
+          "positive primary sei on cracks": "NoSEI",
+          "positive primary sei on cracks thickness": "SEIThickness",
+          "positive primary sei thickness": "SEIThickness"
+        },
+        "variables": {
+          "LLI [%]": {
+            "source_variable_name": "Loss of lithium inventory [%]",
+            "available": true,
+            "value": 0.014732117574268955,
+            "type": "float",
+            "reason": null
+          },
+          "LAM_ne [%]": {
+            "source_variable_name": "LAM_ne [%]",
+            "available": true,
+            "value": 0.0006243772747325238,
+            "type": "float",
+            "reason": null
+          },
+          "LAM_pe [%]": {
+            "source_variable_name": "LAM_pe [%]",
+            "available": true,
+            "value": -2.842170943040401e-14,
+            "type": "float",
+            "reason": null
+          },
+          "Loss of capacity to negative SEI [Ah]": {
+            "source_variable_name": "Loss of capacity to negative SEI [A.h]",
+            "available": true,
+            "value": 0.0010981892417975432,
+            "type": "float",
+            "reason": null
+          },
+          "Resistance [Ohm]": {
+            "source_variable_name": "Resistance [Ohm]",
+            "available": true,
+            "value": 4.193161767696006,
+            "type": "float",
+            "reason": null
+          }
+        }
+      },
+      "S2": {
+        "label": "reinit_call_3_post",
+        "model_class": "DFN",
+        "model_id": 273374055479632,
+        "simulation_id": 273374055851664,
+        "solution_id": 273374052451984,
+        "parameter_set": "Chen2020",
+        "options_subset": {
+          "SEI": "('reaction limited', 'none')",
+          "loss of active material": "reaction-driven",
+          "lithium plating": "none",
+          "particle mechanics": "none",
+          "SEI on cracks": "false",
+          "SEI film resistance": "distributed"
+        },
+        "submodels_degradation_related": {
+          "negative primary active material": "LossActiveMaterial",
+          "negative primary lithium plating": "NoPlating",
+          "negative primary sei": "SEIGrowth",
+          "negative primary sei on cracks": "NoSEI",
+          "negative primary sei on cracks thickness": "SEIThickness",
+          "negative primary sei thickness": "SEIThickness",
+          "positive primary active material": "LossActiveMaterial",
+          "positive primary lithium plating": "NoPlating",
+          "positive primary sei": "NoSEI",
+          "positive primary sei on cracks": "NoSEI",
+          "positive primary sei on cracks thickness": "SEIThickness",
+          "positive primary sei thickness": "SEIThickness"
+        },
+        "variables": {
+          "LLI [%]": {
+            "source_variable_name": "Loss of lithium inventory [%]",
+            "available": true,
+            "value": 0.014732117574283166,
+            "type": "float",
+            "reason": null
+          },
+          "LAM_ne [%]": {
+            "source_variable_name": "LAM_ne [%]",
+            "available": true,
+            "value": 0.0006243772747325238,
+            "type": "float",
+            "reason": null
+          },
+          "LAM_pe [%]": {
+            "source_variable_name": "LAM_pe [%]",
+            "available": true,
+            "value": -2.842170943040401e-14,
+            "type": "float",
+            "reason": null
+          },
+          "Loss of capacity to negative SEI [Ah]": {
+            "source_variable_name": "Loss of capacity to negative SEI [A.h]",
+            "available": true,
+            "value": 0.001098189241797597,
+            "type": "float",
+            "reason": null
+          },
+          "Resistance [Ohm]": {
+            "source_variable_name": "Resistance [Ohm]",
+            "available": true,
+            "value": 0.0,
+            "type": "float",
+            "reason": null
+          }
+        }
+      },
+      "S3": {
+        "label": "S3_end_cycle2",
+        "model_class": "DFN",
+        "model_id": 273374134061520,
+        "simulation_id": 273374042967504,
+        "solution_id": 273374038468560,
+        "parameter_set": "Chen2020",
+        "options_subset": {
+          "SEI": "('reaction limited', 'none')",
+          "loss of active material": "reaction-driven",
+          "lithium plating": "none",
+          "particle mechanics": "none",
+          "SEI on cracks": "false",
+          "SEI film resistance": "distributed"
+        },
+        "submodels_degradation_related": {
+          "negative primary active material": "LossActiveMaterial",
+          "negative primary lithium plating": "NoPlating",
+          "negative primary sei": "SEIGrowth",
+          "negative primary sei on cracks": "NoSEI",
+          "negative primary sei on cracks thickness": "SEIThickness",
+          "negative primary sei thickness": "SEIThickness",
+          "positive primary active material": "LossActiveMaterial",
+          "positive primary lithium plating": "NoPlating",
+          "positive primary sei": "NoSEI",
+          "positive primary sei on cracks": "NoSEI",
+          "positive primary sei on cracks thickness": "SEIThickness",
+          "positive primary sei thickness": "SEIThickness"
+        },
+        "variables": {
+          "LLI [%]": {
+            "source_variable_name": "Loss of lithium inventory [%]",
+            "available": true,
+            "value": 0.030299596369161463,
+            "type": "float",
+            "reason": null
+          },
+          "LAM_ne [%]": {
+            "source_variable_name": "LAM_ne [%]",
+            "available": true,
+            "value": 0.0012839246750644406,
+            "type": "float",
+            "reason": null
+          },
+          "LAM_pe [%]": {
+            "source_variable_name": "LAM_pe [%]",
+            "available": true,
+            "value": -2.842170943040401e-14,
+            "type": "float",
+            "reason": null
+          },
+          "Loss of capacity to negative SEI [Ah]": {
+            "source_variable_name": "Loss of capacity to negative SEI [A.h]",
+            "available": true,
+            "value": 0.0022582376435048377,
+            "type": "float",
+            "reason": null
+          },
+          "Resistance [Ohm]": {
+            "source_variable_name": "Resistance [Ohm]",
+            "available": true,
+            "value": 12.93124372531092,
+            "type": "float",
+            "reason": null
+          }
+        }
+      }
+    },
+    "cell_b": {
+      "S0": {
+        "label": "S0_pre_cycle1",
+        "model_class": "DFN",
+        "model_id": 273374052455248,
+        "simulation_id": 273374055183376,
+        "solution_id": 273374055280016,
+        "parameter_set": "Chen2020",
+        "options_subset": {
+          "SEI": "('reaction limited', 'none')",
+          "loss of active material": "reaction-driven",
+          "lithium plating": "none",
+          "particle mechanics": "none",
+          "SEI on cracks": "false",
+          "SEI film resistance": "distributed"
+        },
+        "submodels_degradation_related": {
+          "negative primary active material": "LossActiveMaterial",
+          "negative primary lithium plating": "NoPlating",
+          "negative primary sei": "SEIGrowth",
+          "negative primary sei on cracks": "NoSEI",
+          "negative primary sei on cracks thickness": "SEIThickness",
+          "negative primary sei thickness": "SEIThickness",
+          "positive primary active material": "LossActiveMaterial",
+          "positive primary lithium plating": "NoPlating",
+          "positive primary sei": "NoSEI",
+          "positive primary sei on cracks": "NoSEI",
+          "positive primary sei on cracks thickness": "SEIThickness",
+          "positive primary sei thickness": "SEIThickness"
+        },
+        "variables": {
+          "LLI [%]": {
+            "source_variable_name": "Loss of lithium inventory [%]",
+            "available": true,
+            "value": -8.526512829121202e-14,
+            "type": "float",
+            "reason": null
+          },
+          "LAM_ne [%]": {
+            "source_variable_name": "LAM_ne [%]",
+            "available": true,
+            "value": 4.263256414560601e-14,
+            "type": "float",
+            "reason": null
+          },
+          "LAM_pe [%]": {
+            "source_variable_name": "LAM_pe [%]",
+            "available": true,
+            "value": -2.842170943040401e-14,
+            "type": "float",
+            "reason": null
+          },
+          "Loss of capacity to negative SEI [Ah]": {
+            "source_variable_name": "Loss of capacity to negative SEI [A.h]",
+            "available": true,
+            "value": 5.0306980803327406e-17,
+            "type": "float",
+            "reason": null
+          },
+          "Resistance [Ohm]": {
+            "source_variable_name": "Resistance [Ohm]",
+            "available": true,
+            "value": 0.0,
+            "type": "float",
+            "reason": null
+          }
+        }
+      },
+      "S1": {
+        "label": "reinit_call_4_pre",
+        "model_class": "DFN",
+        "model_id": 273374048607952,
+        "simulation_id": 273374046007952,
+        "solution_id": 273374049585360,
+        "parameter_set": "Chen2020",
+        "options_subset": {
+          "SEI": "('reaction limited', 'none')",
+          "loss of active material": "reaction-driven",
+          "lithium plating": "none",
+          "particle mechanics": "none",
+          "SEI on cracks": "false",
+          "SEI film resistance": "distributed"
+        },
+        "submodels_degradation_related": {
+          "negative primary active material": "LossActiveMaterial",
+          "negative primary lithium plating": "NoPlating",
+          "negative primary sei": "SEIGrowth",
+          "negative primary sei on cracks": "NoSEI",
+          "negative primary sei on cracks thickness": "SEIThickness",
+          "negative primary sei thickness": "SEIThickness",
+          "positive primary active material": "LossActiveMaterial",
+          "positive primary lithium plating": "NoPlating",
+          "positive primary sei": "NoSEI",
+          "positive primary sei on cracks": "NoSEI",
+          "positive primary sei on cracks thickness": "SEIThickness",
+          "positive primary sei thickness": "SEIThickness"
+        },
+        "variables": {
+          "LLI [%]": {
+            "source_variable_name": "Loss of lithium inventory [%]",
+            "available": true,
+            "value": 0.016535034871864696,
+            "type": "float",
+            "reason": null
+          },
+          "LAM_ne [%]": {
+            "source_variable_name": "LAM_ne [%]",
+            "available": true,
+            "value": 0.000700226059549891,
+            "type": "float",
+            "reason": null
+          },
+          "LAM_pe [%]": {
+            "source_variable_name": "LAM_pe [%]",
+            "available": true,
+            "value": -2.842170943040401e-14,
+            "type": "float",
+            "reason": null
+          },
+          "Loss of capacity to negative SEI [Ah]": {
+            "source_variable_name": "Loss of capacity to negative SEI [A.h]",
+            "available": true,
+            "value": 0.0012315962741344649,
+            "type": "float",
+            "reason": null
+          },
+          "Resistance [Ohm]": {
+            "source_variable_name": "Resistance [Ohm]",
+            "available": true,
+            "value": 19.974578614628474,
+            "type": "float",
+            "reason": null
+          }
+        }
+      },
+      "S2": {
+        "label": "reinit_call_4_post",
+        "model_class": "DFN",
+        "model_id": 273374133549776,
+        "simulation_id": 273374133405136,
+        "solution_id": 273374132442512,
+        "parameter_set": "Chen2020",
+        "options_subset": {
+          "SEI": "('reaction limited', 'none')",
+          "loss of active material": "reaction-driven",
+          "lithium plating": "none",
+          "particle mechanics": "none",
+          "SEI on cracks": "false",
+          "SEI film resistance": "distributed"
+        },
+        "submodels_degradation_related": {
+          "negative primary active material": "LossActiveMaterial",
+          "negative primary lithium plating": "NoPlating",
+          "negative primary sei": "SEIGrowth",
+          "negative primary sei on cracks": "NoSEI",
+          "negative primary sei on cracks thickness": "SEIThickness",
+          "negative primary sei thickness": "SEIThickness",
+          "positive primary active material": "LossActiveMaterial",
+          "positive primary lithium plating": "NoPlating",
+          "positive primary sei": "NoSEI",
+          "positive primary sei on cracks": "NoSEI",
+          "positive primary sei on cracks thickness": "SEIThickness",
+          "positive primary sei thickness": "SEIThickness"
+        },
+        "variables": {
+          "LLI [%]": {
+            "source_variable_name": "Loss of lithium inventory [%]",
+            "available": true,
+            "value": 0.016535034871878906,
+            "type": "float",
+            "reason": null
+          },
+          "LAM_ne [%]": {
+            "source_variable_name": "LAM_ne [%]",
+            "available": true,
+            "value": 0.000700226059549891,
+            "type": "float",
+            "reason": null
+          },
+          "LAM_pe [%]": {
+            "source_variable_name": "LAM_pe [%]",
+            "available": true,
+            "value": -2.842170943040401e-14,
+            "type": "float",
+            "reason": null
+          },
+          "Loss of capacity to negative SEI [Ah]": {
+            "source_variable_name": "Loss of capacity to negative SEI [A.h]",
+            "available": true,
+            "value": 0.0012315962741345186,
+            "type": "float",
+            "reason": null
+          },
+          "Resistance [Ohm]": {
+            "source_variable_name": "Resistance [Ohm]",
+            "available": true,
+            "value": 0.0,
+            "type": "float",
+            "reason": null
+          }
+        }
+      },
+      "S3": {
+        "label": "S3_end_cycle2",
+        "model_class": "DFN",
+        "model_id": 273374039373136,
+        "simulation_id": 273374042135312,
+        "solution_id": 273374038894416,
+        "parameter_set": "Chen2020",
+        "options_subset": {
+          "SEI": "('reaction limited', 'none')",
+          "loss of active material": "reaction-driven",
+          "lithium plating": "none",
+          "particle mechanics": "none",
+          "SEI on cracks": "false",
+          "SEI film resistance": "distributed"
+        },
+        "submodels_degradation_related": {
+          "negative primary active material": "LossActiveMaterial",
+          "negative primary lithium plating": "NoPlating",
+          "negative primary sei": "SEIGrowth",
+          "negative primary sei on cracks": "NoSEI",
+          "negative primary sei on cracks thickness": "SEIThickness",
+          "negative primary sei thickness": "SEIThickness",
+          "positive primary active material": "LossActiveMaterial",
+          "positive primary lithium plating": "NoPlating",
+          "positive primary sei": "NoSEI",
+          "positive primary sei on cracks": "NoSEI",
+          "positive primary sei on cracks thickness": "SEIThickness",
+          "positive primary sei thickness": "SEIThickness"
+        },
+        "variables": {
+          "LLI [%]": {
+            "source_variable_name": "Loss of lithium inventory [%]",
+            "available": true,
+            "value": 0.03120747643262689,
+            "type": "float",
+            "reason": null
+          },
+          "LAM_ne [%]": {
+            "source_variable_name": "LAM_ne [%]",
+            "available": true,
+            "value": 0.0013221311064910424,
+            "type": "float",
+            "reason": null
+          },
+          "LAM_pe [%]": {
+            "source_variable_name": "LAM_pe [%]",
+            "available": true,
+            "value": -2.842170943040401e-14,
+            "type": "float",
+            "reason": null
+          },
+          "Loss of capacity to negative SEI [Ah]": {
+            "source_variable_name": "Loss of capacity to negative SEI [A.h]",
+            "available": true,
+            "value": 0.0023254372252605893,
+            "type": "float",
+            "reason": null
+          },
+          "Resistance [Ohm]": {
+            "source_variable_name": "Resistance [Ohm]",
+            "available": true,
+            "value": 4.174029410949914,
+            "type": "float",
+            "reason": null
+          }
+        }
+      }
+    },
+    "meta": {
+      "reinit_call_count": 6,
+      "call_sequence": [
+        {
+          "call_index": 1,
+          "cell_key": "cell_a"
+        },
+        {
+          "call_index": 2,
+          "cell_key": "cell_b"
+        },
+        {
+          "call_index": 3,
+          "cell_key": "cell_a"
+        },
+        {
+          "call_index": 4,
+          "cell_key": "cell_b"
+        },
+        {
+          "call_index": 5,
+          "cell_key": "cell_a"
+        },
+        {
+          "call_index": 6,
+          "cell_key": "cell_b"
+        }
+      ],
+      "completed_events": 4,
+      "completed_full_cycles": 2,
+      "stop_reason": "2/2 full cycles completed (4/4 events). Last: cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.184V, I_avg_abs=0.3206A)"
+    }
+  },
+  "checks": {
+    "cell_a_s0_s2_option_equal": true,
+    "cell_a_s0_s2_submodel_equal": true,
+    "cell_a_no_seigrowth_to_nosei": true,
+    "cell_a_no_lam_to_constant_neg": true,
+    "cell_a_no_lam_to_constant_pos": true,
+    "cell_b_s0_s2_option_equal": true,
+    "cell_b_s0_s2_submodel_equal": true,
+    "cell_b_no_seigrowth_to_nosei": true,
+    "cell_b_no_lam_to_constant_neg": true,
+    "cell_b_no_lam_to_constant_pos": true
+  },
+  "phase1_gate_pass": true
+}

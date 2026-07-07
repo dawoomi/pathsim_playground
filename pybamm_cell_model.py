@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
+import math
+
 import pybamm
 
 from cell_model import CellModel
@@ -24,6 +27,8 @@ class PyBaMMCellModel(CellModel):
         resistance_offset_ohm: float = 0.0,
         parameter_set: str = "Chen2020",
         parameter_overrides: dict | None = None,
+        model_options: dict | None = None,
+        model_config: dict | None = None,
     ):
         self.capacity_ah = max(float(capacity_ah), 1e-12)
         self.soc_pct = max(0.0, min(100.0, float(initial_soc_pct)))
@@ -34,6 +39,7 @@ class PyBaMMCellModel(CellModel):
         self.resistance_offset_ohm = max(float(resistance_offset_ohm), 0.0)
         self.parameter_set = parameter_set
         self.parameter_overrides = dict(parameter_overrides) if parameter_overrides else {}
+        self.model_options = dict(model_options) if model_options else {}
 
         self._current_input_name = "Cell current [A]"
         self._voltage_v = 3.7
@@ -60,32 +66,81 @@ class PyBaMMCellModel(CellModel):
         self._reff_cache_soc: float | None = None   # SOC at which cache was last filled
         self._reff_cache_current: float | None = None  # current direction at last fill
 
+        # Canonical model configuration (single owner): identical config must be used
+        # for initial DFN build and lifecycle reinitialized DFN build.
+        self._canonical_model_config = self._build_canonical_model_config(model_config)
+        self.parameter_set = self._canonical_model_config["parameter_set"]
+        self.parameter_overrides = dict(self._canonical_model_config["parameter_overrides"])
+        self.model_options = dict(self._canonical_model_config["model_options"])
+        self._current_input_name = self._canonical_model_config["current_input_name"]
+
         self._initialize_dfn()
+
+    def _build_canonical_model_config(self, model_config: dict | None) -> dict:
+        """Create immutable-equivalent canonical config for all DFN (re)builds."""
+        default_config = {
+            "model_family": "lithium_ion.DFN",
+            "model_options": dict(self.model_options),
+            "parameter_set": str(self.parameter_set),
+            "parameter_overrides": dict(self.parameter_overrides),
+            "current_input_name": str(self._current_input_name),
+            "config_version": "v1",
+        }
+        if not model_config:
+            return default_config
+
+        cfg = deepcopy(model_config)
+        for key, value in default_config.items():
+            cfg.setdefault(key, value)
+
+        cfg["model_options"] = dict(cfg.get("model_options") or {})
+        cfg["parameter_overrides"] = dict(cfg.get("parameter_overrides") or {})
+        cfg["parameter_set"] = str(cfg.get("parameter_set"))
+        cfg["current_input_name"] = str(cfg.get("current_input_name"))
+        cfg["model_family"] = str(cfg.get("model_family"))
+        return cfg
+
+    def _build_simulation(self, initial_soc: float | None, final_solution=None) -> None:
+        """Build a DFN simulation from canonical config for init and reinit paths."""
+        config = self._canonical_model_config
+        options = dict(config.get("model_options") or {})
+
+        if options:
+            model = pybamm.lithium_ion.DFN(options=options)
+        else:
+            model = pybamm.lithium_ion.DFN()
+
+        if final_solution is not None:
+            model = model.set_initial_conditions_from(final_solution, inplace=False)
+
+        params = pybamm.ParameterValues(config["parameter_set"])
+        params.update(
+            {"Current function [A]": pybamm.InputParameter(config["current_input_name"])},
+            check_already_exists=False,
+        )
+        if config["parameter_overrides"]:
+            params.update(config["parameter_overrides"], check_already_exists=False)
+
+        self._sim = pybamm.Simulation(model, parameter_values=params)
+
+        solve_kwargs = {
+            "inputs": {config["current_input_name"]: 0.0},
+        }
+        if initial_soc is not None:
+            solve_kwargs["initial_soc"] = initial_soc
+
+        self._solution = self._sim.solve([0.0, 1e-9], **solve_kwargs)
+        self._voltage_v = self._extract_voltage(self._solution)
+        self.soc_pct = self._extract_soc_from_solution(self._solution)
+        self._debug_solution_ids.append(id(self._solution))
+        self._debug_voltage_trace.append(float(self._voltage_v))
+        self._debug_soc_trace.append(float(self.soc_pct))
+        self._debug_extract_values.append(float(self._voltage_v))
 
     def _initialize_dfn(self) -> None:
         """Build PyBaMM DFN simulation with current as runtime input."""
         try:
-            model = pybamm.lithium_ion.DFN()
-            params = pybamm.ParameterValues(self.parameter_set)
-            params.update(
-                {"Current function [A]": pybamm.InputParameter(self._current_input_name)},
-                check_already_exists=False,
-            )
-            if self.parameter_overrides:
-                params.update(self.parameter_overrides, check_already_exists=False)
-
-            self._sim = pybamm.Simulation(model, parameter_values=params)
-            self._solution = self._sim.solve(
-                [0.0, 1e-9],
-                inputs={self._current_input_name: 0.0},
-                initial_soc=self._initial_soc_fraction,
-            )
-            self._voltage_v = self._extract_voltage(self._solution)
-            self.soc_pct = self._extract_soc_from_solution(self._solution)
-            self._debug_solution_ids.append(id(self._solution))
-            self._debug_voltage_trace.append(float(self._voltage_v))
-            self._debug_soc_trace.append(float(self.soc_pct))
-            self._debug_extract_values.append(float(self._voltage_v))
+            self._build_simulation(initial_soc=self._initial_soc_fraction, final_solution=None)
         except Exception as exc:  # Fallback keeps architecture test running.
             print(f"[PyBaMMCellModel] Initialization fallback active: {exc}")
             self._pybamm_enabled = False
@@ -250,6 +305,92 @@ class PyBaMMCellModel(CellModel):
             "pybamm_enabled": bool(self._pybamm_enabled),
         }
 
+    def extract_solution_variable_diagnostics(self, variable_names: list[str]) -> dict[str, dict]:
+        """Safely extract scalar initial/final/delta diagnostics from the solved DFN state."""
+        diagnostics: dict[str, dict] = {}
+
+        if not self._pybamm_enabled or self._solution is None or self._sim is None:
+            reason = "PyBaMM solution unavailable for this cell instance"
+            for name in variable_names:
+                diagnostics[name] = {
+                    "initial": None,
+                    "final": None,
+                    "delta": None,
+                    "available": False,
+                    "unavailable_reason": reason,
+                }
+            return diagnostics
+
+        model = getattr(self._sim, "model", None)
+        model_variables = getattr(model, "variables", None)
+        if not isinstance(model_variables, dict):
+            reason = "Model variables namespace unavailable"
+            for name in variable_names:
+                diagnostics[name] = {
+                    "initial": None,
+                    "final": None,
+                    "delta": None,
+                    "available": False,
+                    "unavailable_reason": reason,
+                }
+            return diagnostics
+
+        for name in variable_names:
+            if name not in model_variables:
+                diagnostics[name] = {
+                    "initial": None,
+                    "final": None,
+                    "delta": None,
+                    "available": False,
+                    "unavailable_reason": "Variable not exposed by model.variables",
+                }
+                continue
+
+            try:
+                entries = self._solution[name].entries
+            except Exception as exc:
+                diagnostics[name] = {
+                    "initial": None,
+                    "final": None,
+                    "delta": None,
+                    "available": False,
+                    "unavailable_reason": f"Read failed: {exc}",
+                }
+                continue
+
+            try:
+                initial = float(entries[0])
+                final = float(entries[-1])
+            except Exception:
+                diagnostics[name] = {
+                    "initial": None,
+                    "final": None,
+                    "delta": None,
+                    "available": False,
+                    "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float",
+                }
+                continue
+
+            if not math.isfinite(initial) or not math.isfinite(final):
+                diagnostics[name] = {
+                    "initial": None,
+                    "final": None,
+                    "delta": None,
+                    "available": False,
+                    "unavailable_reason": "Variable produced non-finite values",
+                }
+                continue
+
+            diagnostics[name] = {
+                "initial": initial,
+                "final": final,
+                "delta": final - initial,
+                "available": True,
+                "unavailable_reason": None,
+            }
+
+        return diagnostics
+
     def reinitialize_from_final_solution(self) -> None:
         """Rebuild DFN simulation from current final solution (B2 lifecycle pattern).
 
@@ -261,30 +402,7 @@ class PyBaMMCellModel(CellModel):
 
         final_solution = self._solution
         try:
-            model = pybamm.lithium_ion.DFN()
-            model = model.set_initial_conditions_from(final_solution, inplace=False)
-
-            params = pybamm.ParameterValues(self.parameter_set)
-            params.update(
-                {"Current function [A]": pybamm.InputParameter(self._current_input_name)},
-                check_already_exists=False,
-            )
-            if self.parameter_overrides:
-                params.update(self.parameter_overrides, check_already_exists=False)
-
-            self._sim = pybamm.Simulation(model, parameter_values=params)
-            self._solution = self._sim.solve(
-                [0.0, 1e-9],
-                inputs={self._current_input_name: 0.0},
-            )
-
-            self._voltage_v = self._extract_voltage(self._solution)
-            self.soc_pct = self._extract_soc_from_solution(self._solution)
-
-            self._debug_solution_ids.append(id(self._solution))
-            self._debug_voltage_trace.append(float(self._voltage_v))
-            self._debug_soc_trace.append(float(self.soc_pct))
-            self._debug_extract_values.append(float(self._voltage_v))
+            self._build_simulation(initial_soc=None, final_solution=final_solution)
         except Exception as exc:
             print(f"[PyBaMMCellModel] lifecycle reinitialize fallback (keeping state): {exc}")
 

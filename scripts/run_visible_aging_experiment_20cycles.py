@@ -7,7 +7,6 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
-import pybamm
 
 from current_block import CurrentSource
 from parallel_pack_block import ParallelPackBlock
@@ -50,24 +49,6 @@ class InstrumentedPyBaMMCellModel(PyBaMMCellModel):
         self._record_degradation()
 
 
-def _reconfigure_with_degradation(cell: InstrumentedPyBaMMCellModel, options: dict) -> None:
-    model = pybamm.lithium_ion.DFN(options=options)
-    params = pybamm.ParameterValues(cell.parameter_set)
-    params.update({"Current function [A]": pybamm.InputParameter(cell._current_input_name)}, check_already_exists=False)
-    if cell.parameter_overrides:
-        params.update(cell.parameter_overrides, check_already_exists=False)
-
-    cell._sim = pybamm.Simulation(model, parameter_values=params)
-    cell._solution = cell._sim.solve(
-        [0.0, 1e-9],
-        inputs={cell._current_input_name: 0.0},
-        initial_soc=cell._initial_soc_fraction,
-    )
-    cell._voltage_v = cell._extract_voltage(cell._solution)
-    cell.soc_pct = cell._extract_soc_from_solution(cell._solution)
-    cell._pybamm_enabled = True
-
-
 def _end_of_cycle_values(trace: list[float], cycle_index_trace: list[int]) -> list[float]:
     if not trace or not cycle_index_trace:
         return []
@@ -99,11 +80,20 @@ def main() -> None:
         "Positive electrode reaction-driven LAM factor [m3.mol-1]": 1e-6,
     }
 
-    cell_a = InstrumentedPyBaMMCellModel(capacity_ah=3.0, initial_soc_pct=99.0, parameter_set="Chen2020", parameter_overrides=parameter_overrides)
-    cell_b = InstrumentedPyBaMMCellModel(capacity_ah=2.7, initial_soc_pct=99.0, parameter_set="Chen2020", parameter_overrides=parameter_overrides)
-
-    _reconfigure_with_degradation(cell_a, degradation_options)
-    _reconfigure_with_degradation(cell_b, degradation_options)
+    cell_a = InstrumentedPyBaMMCellModel(
+        capacity_ah=3.0,
+        initial_soc_pct=99.0,
+        parameter_set="Chen2020",
+        parameter_overrides=parameter_overrides,
+        model_options=degradation_options,
+    )
+    cell_b = InstrumentedPyBaMMCellModel(
+        capacity_ah=2.7,
+        initial_soc_pct=99.0,
+        parameter_set="Chen2020",
+        parameter_overrides=parameter_overrides,
+        model_options=degradation_options,
+    )
 
     src = CurrentSource(current=2.0)
     pack = ParallelPackBlock(cell_a=cell_a, cell_b=cell_b, current_sharing_source="Placeholder Resistance")

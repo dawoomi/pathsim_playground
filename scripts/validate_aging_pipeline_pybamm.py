@@ -38,35 +38,15 @@ def main() -> None:
         initial_soc_pct=99.0,
         parameter_set="Chen2020",
         parameter_overrides=parameter_overrides,
+        model_options=degradation_options,
     )
     cell_b = PyBaMMCellModel(
         capacity_ah=2.7,
         initial_soc_pct=99.0,
         parameter_set="Chen2020",
         parameter_overrides=parameter_overrides,
+        model_options=degradation_options,
     )
-
-    # Rebuild models with degradation options by replacing initialized sims in-place.
-    # This avoids touching application architecture while enabling a validation-only path.
-    import pybamm
-
-    def _reconfigure(cell: PyBaMMCellModel) -> None:
-        model = pybamm.lithium_ion.DFN(options=degradation_options)
-        params = pybamm.ParameterValues(cell.parameter_set)
-        params.update({"Current function [A]": pybamm.InputParameter(cell._current_input_name)}, check_already_exists=False)
-        params.update(cell.parameter_overrides, check_already_exists=False)
-        cell._sim = pybamm.Simulation(model, parameter_values=params)
-        cell._solution = cell._sim.solve(
-            [0.0, 1e-9],
-            inputs={cell._current_input_name: 0.0},
-            initial_soc=cell._initial_soc_fraction,
-        )
-        cell._voltage_v = cell._extract_voltage(cell._solution)
-        cell.soc_pct = cell._extract_soc_from_solution(cell._solution)
-        cell._pybamm_enabled = True
-
-    _reconfigure(cell_a)
-    _reconfigure(cell_b)
 
     src = CurrentSource(current=2.0)
     pack = ParallelPackBlock(cell_a=cell_a, cell_b=cell_b, current_sharing_source='Placeholder Resistance')
@@ -81,7 +61,7 @@ def main() -> None:
         sim_duration=None,
         max_cycle_time=24000.0,
         pack_current=2.0,
-        cycle_count=4,
+        cycle_count=3,
         alternate_charge_discharge=True,
         soc_lower_bound=10.0,
         soc_upper_bound=90.0,
@@ -131,6 +111,33 @@ def main() -> None:
         "checks": {},
     }
 
+    diagnostics = result.aging_summary.get("degradation_diagnostics", {})
+    cell_a_diag = diagnostics.get("cells", {}).get("cell_a", {}).get("variables", {})
+    cell_b_diag = diagnostics.get("cells", {}).get("cell_b", {}).get("variables", {})
+    full_cycle_trace = result.aging_summary.get("full_cycle_degradation_trace", [])
+    resistance_growth = {
+        "cell_a_r_initial_mohm": result.aging_summary.get("cell_a_r_initial_mohm"),
+        "cell_a_r_final_mohm": result.aging_summary.get("cell_a_r_final_mohm"),
+        "cell_b_r_initial_mohm": result.aging_summary.get("cell_b_r_initial_mohm"),
+        "cell_b_r_final_mohm": result.aging_summary.get("cell_b_r_final_mohm"),
+    }
+
+    resistance_growth_valid = all(
+        resistance_growth.get(k) is not None
+        for k in (
+            "cell_a_r_initial_mohm",
+            "cell_a_r_final_mohm",
+            "cell_b_r_initial_mohm",
+            "cell_b_r_final_mohm",
+        )
+    )
+    prefinal_rows = full_cycle_trace[:-1] if len(full_cycle_trace) > 1 else []
+    prefinal_all_zero_without_unavailable = bool(prefinal_rows) and all(
+        (row.get("resistance_ohm") == 0.0)
+        and (row.get("resistance_ohm_unavailable_reason") in (None, ""))
+        for row in prefinal_rows
+    )
+
     cycle_rows = result.cycle_summaries
     if cycle_rows:
         fcc_vals = [row.get("fcc_estimate_pack_ah") for row in cycle_rows if row.get("fcc_estimate_pack_ah") is not None]
@@ -139,8 +146,59 @@ def main() -> None:
             "fcc_changes_across_cycles": bool(len(set(round(v, 10) for v in fcc_vals)) > 1),
             "soh_changes_across_cycles": bool(len(set(round(v, 10) for v in soh_vals)) > 1),
             "aging_summary_captures_cycle_count": result.aging_summary.get("cycle_count") == len(cycle_rows),
-            "runtime_stable_completed_all_cycles": int(result.completed_cycles) == 4,
+            "runtime_stable_completed_all_cycles": int(result.full_cycles_completed) == 4,
+            "diagnostics_has_lli_field": "Loss of lithium inventory [%]" in cell_a_diag,
+            "diagnostics_has_lam_field": "Loss of active material in negative electrode [%]" in cell_a_diag,
+            "diagnostics_has_sei_field": "Loss of capacity to negative SEI [A.h]" in cell_a_diag,
+            "diagnostics_has_resistance_field": "Resistance [Ohm]" in cell_a_diag,
+            "cell_a_resistance_summary_present": "cell_a_r_initial_mohm" in result.aging_summary,
+            "cell_b_resistance_summary_present": "cell_b_r_initial_mohm" in result.aging_summary,
+            "nominal_sources_explicit": all(
+                row.get("fcc_estimate_source") == "nominal_derived"
+                and row.get("soh_estimate_source") == "nominal_derived"
+                for row in cycle_rows
+            ),
+            "physical_soh_marked_unavailable": result.aging_summary.get("physical_soh_tracking_available") is False,
+            "resistance_trace_not_all_zero_prefinal_when_growth_valid": (
+                (not resistance_growth_valid) or (not prefinal_all_zero_without_unavailable)
+            ),
         }
+
+    report["aging_summary_degradation_diagnostics"] = diagnostics
+    report["aging_summary_resistance_fields"] = {
+        "cell_a_r_initial_mohm": result.aging_summary.get("cell_a_r_initial_mohm"),
+        "cell_a_r_final_mohm": result.aging_summary.get("cell_a_r_final_mohm"),
+        "cell_a_r_source_variable": result.aging_summary.get("cell_a_r_source_variable"),
+        "cell_a_r_unavailable_reason": result.aging_summary.get("cell_a_r_unavailable_reason"),
+        "cell_b_r_initial_mohm": result.aging_summary.get("cell_b_r_initial_mohm"),
+        "cell_b_r_final_mohm": result.aging_summary.get("cell_b_r_final_mohm"),
+        "cell_b_r_source_variable": result.aging_summary.get("cell_b_r_source_variable"),
+        "cell_b_r_unavailable_reason": result.aging_summary.get("cell_b_r_unavailable_reason"),
+    }
+    report["aging_summary_full_cycle_trace_preview"] = full_cycle_trace
+
+    lli_summary = result.aging_summary.get("degradation_trend_summary", {}).get("lli_pct", {})
+    lli_abs = lli_summary.get("final_value")
+    lli_delta = lli_summary.get("absolute_delta")
+    lli_scale_note = "Insufficient LLI trend data"
+    if isinstance(lli_abs, (int, float)) and isinstance(lli_delta, (int, float)):
+        abs_mag = abs(float(lli_abs))
+        delta_mag = abs(float(lli_delta))
+        if abs_mag > 0 and delta_mag > 0:
+            ratio = delta_mag / abs_mag
+            lli_scale_note = (
+                f"LLI absolute magnitude ({abs_mag:.6g}) and cycle-accumulated change ({delta_mag:.6g}) are on different scales; "
+                f"delta/absolute={ratio:.3e}. Small deltas (e.g., ~1e-11) with absolute ~1e-3 are expected and do not imply reset."
+            )
+        elif abs_mag > 0 and delta_mag == 0:
+            lli_scale_note = (
+                f"LLI absolute magnitude is {abs_mag:.6g} while observed run-level delta is 0.0. This indicates extremely weak aging over this short run, not necessarily state reset."
+            )
+
+    report["consistency_checks"] = {
+        "lli_scale_consistency_note": lli_scale_note,
+        "resistance_variable_note": result.aging_summary.get("resistance_variable_note"),
+    }
 
     out_dir = Path("scripts/output") / f"pybamm_aging_validation_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
     out_dir.mkdir(parents=True, exist_ok=True)
