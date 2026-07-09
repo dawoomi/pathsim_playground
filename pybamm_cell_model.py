@@ -391,6 +391,77 @@ class PyBaMMCellModel(CellModel):
 
         return diagnostics
 
+    @staticmethod
+    def _extract_units_from_variable_name(variable_name: str) -> str | None:
+        """Extract trailing unit token from PyBaMM variable label, if present."""
+        if not isinstance(variable_name, str):
+            return None
+        if "[" not in variable_name or not variable_name.endswith("]"):
+            return None
+        unit_start = variable_name.rfind("[")
+        if unit_start < 0:
+            return None
+        units = variable_name[unit_start + 1 : -1].strip()
+        return units or None
+
+    def search_solution_variable_diagnostics(self, search_terms: list[str]) -> dict[str, object]:
+        """Search model.variables keys by keyword and return scalar diagnostics for matches."""
+        terms = [str(t).strip().lower() for t in (search_terms or []) if str(t).strip()]
+        if not terms:
+            return {
+                "search_terms": [],
+                "matched_variable_count": 0,
+                "matched_variables": {},
+                "unavailable_reason": "No search terms provided",
+            }
+
+        if not self._pybamm_enabled or self._solution is None or self._sim is None:
+            return {
+                "search_terms": terms,
+                "matched_variable_count": 0,
+                "matched_variables": {},
+                "unavailable_reason": "PyBaMM solution unavailable for this cell instance",
+            }
+
+        model = getattr(self._sim, "model", None)
+        model_variables = getattr(model, "variables", None)
+        if not isinstance(model_variables, dict):
+            return {
+                "search_terms": terms,
+                "matched_variable_count": 0,
+                "matched_variables": {},
+                "unavailable_reason": "Model variables namespace unavailable",
+            }
+
+        matched_names = sorted(
+            [
+                name
+                for name in model_variables.keys()
+                if isinstance(name, str) and any(term in name.lower() for term in terms)
+            ]
+        )
+        diagnostics = self.extract_solution_variable_diagnostics(matched_names)
+
+        matched_payload: dict[str, dict] = {}
+        for name in matched_names:
+            base = diagnostics.get(name, {})
+            matched_payload[name] = {
+                "variable_name": name,
+                "units": self._extract_units_from_variable_name(name),
+                "initial": base.get("initial"),
+                "final": base.get("final"),
+                "delta": base.get("delta"),
+                "available": bool(base.get("available")),
+                "unavailable_reason": base.get("unavailable_reason"),
+            }
+
+        return {
+            "search_terms": terms,
+            "matched_variable_count": len(matched_names),
+            "matched_variables": matched_payload,
+            "unavailable_reason": None,
+        }
+
     def reinitialize_from_final_solution(self) -> None:
         """Rebuild DFN simulation from current final solution (B2 lifecycle pattern).
 

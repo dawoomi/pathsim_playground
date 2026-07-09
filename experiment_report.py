@@ -23,6 +23,14 @@ from typing import Any
 from simulation_engine import SimulationResult, SimulationConfig
 
 
+CURRENT_SHARING_PROXY_LABEL = "SOC-based current-sharing resistance proxy [Ohm]"
+EFFECTIVE_RESISTANCE_LABEL = "get_effective_resistance() [Ohm]"
+CURRENT_SHARING_PROXY_DISCLAIMER = (
+    "This resistance proxy is derived from SOC and used for current-sharing calculations. "
+    "It is not a direct PyBaMM degradation-resistance metric."
+)
+
+
 def _safe_percent_change(initial: float | None, final: float | None) -> float | None:
     """Calculate percent change, handling zero/near-zero initial values and None."""
     if initial is None or final is None:
@@ -125,7 +133,7 @@ class ExperimentReport:
     def _load_cycles_from_artifacts(self) -> None:
         """Load cycle summaries from artifact JSON files if available."""
         # If already have cycle summaries, don't override
-        if self.sim_result.cycle_summaries:
+        if self.sim_result.cycle_summaries and self.sim_result.aging_summary:
             return
         
         # Try to find and load aging_summary.json from artifacts
@@ -140,6 +148,10 @@ class ExperimentReport:
             
             with open(aging_json_path, 'r') as f:
                 data = json.load(f)
+
+            aging_summary = data.get("aging_summary", {})
+            if aging_summary and not self.sim_result.aging_summary:
+                self.sim_result.aging_summary = aging_summary
             
             # Extract cycle_rows and populate sim_result.cycle_summaries
             cycle_rows = data.get("cycle_rows", [])
@@ -158,6 +170,9 @@ class ExperimentReport:
                 "capacity_retention_pct": None,
                 "cell_a_retention_pct": None,
                 "cell_b_retention_pct": None,
+                "fcc_estimate_source": self.sim_result.aging_summary.get("fcc_estimate_source"),
+                "soh_estimate_source": self.sim_result.aging_summary.get("soh_estimate_source"),
+                "interpretation_note": self.sim_result.aging_summary.get("physical_soh_note"),
             }
 
         summaries = self.sim_result.cycle_summaries
@@ -191,6 +206,57 @@ class ExperimentReport:
                 if cell_b_final and cell_b_initial and cell_b_initial > 0
                 else None
             ),
+            "fcc_estimate_source": last_cycle.get("fcc_estimate_source") or self.sim_result.aging_summary.get("fcc_estimate_source"),
+            "soh_estimate_source": last_cycle.get("soh_estimate_source") or self.sim_result.aging_summary.get("soh_estimate_source"),
+            "interpretation_note": self.sim_result.aging_summary.get("physical_soh_note"),
+        }
+
+    def _get_degradation_diagnostics(self) -> dict[str, Any]:
+        """Return degradation diagnostics extracted into aging_summary."""
+        if not self.sim_result.aging_summary:
+            return {"selected_variables": [], "cells": {}}
+        diagnostics = self.sim_result.aging_summary.get("degradation_diagnostics")
+        if isinstance(diagnostics, dict):
+            return diagnostics
+        return {"selected_variables": [], "cells": {}}
+
+    def _get_pybamm_variable_availability_report(self) -> dict[str, Any]:
+        """Return keyword-based PyBaMM variable availability report from aging summary."""
+        if not self.sim_result.aging_summary:
+            return {"search_terms": [], "cells": {}}
+        payload = self.sim_result.aging_summary.get("pybamm_variable_availability_report")
+        if isinstance(payload, dict):
+            return payload
+        return {"search_terms": [], "cells": {}}
+
+    def _get_metric_validity(self) -> dict[str, Any]:
+        """Return explicit validity contract for aging-related metrics.
+
+        This keeps nominal-derived placeholders and model-derived proxies clearly
+        separated from future physical FCC/SOH definitions.
+        """
+        aging = self.sim_result.aging_summary or {}
+        fcc_source = aging.get("fcc_estimate_source")
+        soh_source = aging.get("soh_estimate_source")
+        physical_soh_available = aging.get("physical_soh_tracking_available")
+        physical_soh_note = aging.get("physical_soh_note")
+        resistance_note = aging.get("resistance_variable_note")
+        return {
+            "nominal_capacity_definition": "Static configured nameplate/reference capacity used for placeholder FCC/SOH reporting.",
+            "throughput_capacity_definition": "PyBaMM cumulative throughput diagnostic used for observability and trend checks, not physical FCC.",
+            "degradation_diagnostics_definition": "PyBaMM model variables queried for LLI/LAM/SEI/resistance observability.",
+            "resistance_proxy_definition": (
+                f"{CURRENT_SHARING_PROXY_LABEL}. {CURRENT_SHARING_PROXY_DISCLAIMER}"
+            ),
+            "diagnostic_resistance_note": resistance_note,
+            "physical_fcc_candidate_definition": "Not yet implemented. Requires validated degradation-aware or measured full-capacity definition.",
+            "physical_soh_definition": "Unavailable until a validated physical FCC definition exists.",
+            "fcc_estimate_source": fcc_source,
+            "soh_estimate_source": soh_source,
+            "nominal_placeholder_only": True,
+            "physical_soh_available": physical_soh_available,
+            "physical_soh_note": physical_soh_note,
+            "reporting_rule": "Nominal-derived FCC/SOH placeholders must never be presented as physical degradation SOH.",
         }
 
     def _compute_resistance_growth(self) -> dict[str, Any]:
@@ -357,12 +423,215 @@ class ExperimentReport:
             "failures": failures,
         }
 
+    def _get_main_kpi_rows(self) -> list[dict[str, Any]]:
+        """Build full-cycle KPI rows with only Cycle/Capacity/SOH aging KPI fields."""
+        if not self.sim_result.cycle_summaries:
+            return []
+
+        cycles = self.sim_result.cycle_summaries
+        rows: list[dict[str, Any]] = []
+        full_cycle_num = 1
+        i = 0
+        while i < len(cycles):
+            curr = cycles[i]
+            nxt = cycles[i + 1] if i + 1 < len(cycles) else None
+            curr_dir = curr.get("direction", "")
+            nxt_dir = nxt.get("direction", "") if nxt else ""
+
+            if curr_dir in ["Discharge", "Charge"] and nxt_dir in ["Discharge", "Charge"] and curr_dir != nxt_dir:
+                charge = nxt if curr_dir == "Discharge" else curr
+                rows.append(
+                    {
+                        "cycle": full_cycle_num,
+                        "capacity_ah": charge.get("fcc_estimate_pack_ah"),
+                        "soh_pct": charge.get("soh_pack_pct"),
+                    }
+                )
+                full_cycle_num += 1
+                i += 2
+            else:
+                i += 1
+
+        return rows
+
+    def _get_current_sharing_proxy_rows(self) -> list[dict[str, Any]]:
+        """Build full-cycle rows for current-sharing resistance diagnostics."""
+        if not self.sim_result.cycle_summaries:
+            return []
+
+        cycles = self.sim_result.cycle_summaries
+        rows: list[dict[str, Any]] = []
+        full_cycle_num = 1
+        i = 0
+        while i < len(cycles):
+            curr = cycles[i]
+            nxt = cycles[i + 1] if i + 1 < len(cycles) else None
+            curr_dir = curr.get("direction", "")
+            nxt_dir = nxt.get("direction", "") if nxt else ""
+
+            if curr_dir in ["Discharge", "Charge"] and nxt_dir in ["Discharge", "Charge"] and curr_dir != nxt_dir:
+                charge = nxt if curr_dir == "Discharge" else curr
+                rows.append(
+                    {
+                        "cycle": full_cycle_num,
+                        "soc_based_current_sharing_resistance_proxy_ohm": charge.get("pack_get_resistance_ohm"),
+                        "effective_resistance_ohm": charge.get("pack_get_effective_resistance_ohm"),
+                    }
+                )
+                full_cycle_num += 1
+                i += 2
+            else:
+                i += 1
+
+        return rows
+
+    def _compute_get_resistance_audit(self) -> dict[str, Any]:
+        """Audit whether SOC-based current-sharing resistance proxy changes over cycles."""
+        raw_first_event_value = None
+        if self.sim_result.cycle_summaries:
+            first_event = self.sim_result.cycle_summaries[0]
+            raw_val = first_event.get("pack_get_resistance_ohm")
+            if isinstance(raw_val, (int, float)):
+                raw_first_event_value = float(raw_val)
+
+        rows = self._get_current_sharing_proxy_rows()
+        values = [
+            float(r["soc_based_current_sharing_resistance_proxy_ohm"])
+            for r in rows
+            if isinstance(r.get("soc_based_current_sharing_resistance_proxy_ohm"), (int, float))
+        ]
+        if not values:
+            return {
+                "available": False,
+                "baseline_used": "first_valid_full_cycle_kpi",
+                "raw_first_cycle_summary_ohm": raw_first_event_value,
+                "first_valid_full_cycle_kpi_ohm": None,
+                "final_full_cycle_kpi_ohm": None,
+                "initial_ohm": None,
+                "final_ohm": None,
+                "delta_ohm": None,
+                "delta_pct": None,
+                "nondecreasing": None,
+                "increasing": None,
+                "note": "No get_resistance() KPI values available.",
+            }
+
+        initial = values[0]
+        final = values[-1]
+        delta = final - initial
+        delta_pct = None if abs(initial) <= 1e-12 else (delta / initial) * 100.0
+        nondecreasing = all(values[i + 1] >= values[i] - 1e-12 for i in range(len(values) - 1))
+        increasing = final > initial + 1e-12
+
+        mismatch_warning = None
+        mismatch_detected = False
+        if raw_first_event_value is not None:
+            abs_diff = abs(raw_first_event_value - initial)
+            rel_tol = max(1e-12, abs(initial) * 1e-3)  # 0.1% relative tolerance
+            if abs_diff > rel_tol:
+                mismatch_detected = True
+                mismatch_warning = (
+                    "Initial nominal/default resistance differs from first solved full-cycle resistance; "
+                    "audit trend uses first valid full-cycle KPI baseline."
+                )
+
+        return {
+            "available": True,
+            "baseline_used": "first_valid_full_cycle_kpi",
+            "raw_first_cycle_summary_ohm": raw_first_event_value,
+            "first_valid_full_cycle_kpi_ohm": initial,
+            "final_full_cycle_kpi_ohm": final,
+            "initial_ohm": initial,
+            "final_ohm": final,
+            "delta_ohm": delta,
+            "delta_pct": delta_pct,
+            "nondecreasing": nondecreasing,
+            "increasing": increasing,
+            "cycle_count": len(values),
+            "baseline_mismatch_detected": mismatch_detected,
+            "baseline_mismatch_warning": mismatch_warning,
+        }
+
+    def _compute_get_effective_resistance_audit(self) -> dict[str, Any]:
+        """Audit whether runtime get_effective_resistance() changes over cycles."""
+        raw_first_event_value = None
+        if self.sim_result.cycle_summaries:
+            first_event = self.sim_result.cycle_summaries[0]
+            raw_val = first_event.get("pack_get_effective_resistance_ohm")
+            if isinstance(raw_val, (int, float)):
+                raw_first_event_value = float(raw_val)
+
+        rows = self._get_current_sharing_proxy_rows()
+        values = [
+            float(r["effective_resistance_ohm"])
+            for r in rows
+            if isinstance(r.get("effective_resistance_ohm"), (int, float))
+        ]
+        if not values:
+            return {
+                "available": False,
+                "baseline_used": "first_valid_full_cycle_kpi",
+                "raw_first_cycle_summary_ohm": raw_first_event_value,
+                "first_valid_full_cycle_kpi_ohm": None,
+                "final_full_cycle_kpi_ohm": None,
+                "initial_ohm": None,
+                "final_ohm": None,
+                "delta_ohm": None,
+                "delta_pct": None,
+                "nondecreasing": None,
+                "increasing": None,
+                "note": "No get_effective_resistance() values available.",
+            }
+
+        initial = values[0]
+        final = values[-1]
+        delta = final - initial
+        delta_pct = None if abs(initial) <= 1e-12 else (delta / initial) * 100.0
+        nondecreasing = all(values[i + 1] >= values[i] - 1e-12 for i in range(len(values) - 1))
+        increasing = final > initial + 1e-12
+
+        mismatch_warning = None
+        mismatch_detected = False
+        if raw_first_event_value is not None:
+            abs_diff = abs(raw_first_event_value - initial)
+            rel_tol = max(1e-12, abs(initial) * 1e-3)
+            if abs_diff > rel_tol:
+                mismatch_detected = True
+                mismatch_warning = (
+                    "Initial event-level effective resistance differs from first full-cycle value; "
+                    "audit trend uses first valid full-cycle KPI baseline."
+                )
+
+        return {
+            "available": True,
+            "baseline_used": "first_valid_full_cycle_kpi",
+            "raw_first_cycle_summary_ohm": raw_first_event_value,
+            "first_valid_full_cycle_kpi_ohm": initial,
+            "final_full_cycle_kpi_ohm": final,
+            "initial_ohm": initial,
+            "final_ohm": final,
+            "delta_ohm": delta,
+            "delta_pct": delta_pct,
+            "nondecreasing": nondecreasing,
+            "increasing": increasing,
+            "cycle_count": len(values),
+            "baseline_mismatch_detected": mismatch_detected,
+            "baseline_mismatch_warning": mismatch_warning,
+        }
+
     def to_dict(self) -> dict[str, Any]:
         """Convert report to structured dictionary."""
         cap_ret = self._compute_capacity_retention()
         res_growth = self._compute_resistance_growth()
         term = self._analyze_termination()
         status_info = self._determine_status()
+        degradation_diagnostics = self._get_degradation_diagnostics()
+        pybamm_variable_availability = self._get_pybamm_variable_availability_report()
+        metric_validity = self._get_metric_validity()
+        main_kpi_rows = self._get_main_kpi_rows()
+        current_sharing_proxy_rows = self._get_current_sharing_proxy_rows()
+        get_resistance_audit = self._compute_get_resistance_audit()
+        get_effective_resistance_audit = self._compute_get_effective_resistance_audit()
 
         return {
             "experiment": {
@@ -390,6 +659,20 @@ class ExperimentReport:
             },
             "capacity_retention": cap_ret,
             "resistance_growth": res_growth,
+            "main_kpi": main_kpi_rows,
+            "current_sharing_diagnostics": {
+                "label": CURRENT_SHARING_PROXY_LABEL,
+                "effective_label": EFFECTIVE_RESISTANCE_LABEL,
+                "disclaimer": CURRENT_SHARING_PROXY_DISCLAIMER,
+                "proxy_rows": current_sharing_proxy_rows,
+                "proxy_trend_audit": get_resistance_audit,
+                "effective_trend_audit": get_effective_resistance_audit,
+            },
+            "get_resistance_audit": get_resistance_audit,
+            "get_effective_resistance_audit": get_effective_resistance_audit,
+            "degradation_diagnostics": degradation_diagnostics,
+            "pybamm_variable_availability_report": pybamm_variable_availability,
+            "metric_validity": metric_validity,
             "termination_analysis": term,
             "status": status_info,
             "artifacts": dict(self.sim_result.aging_artifacts),
@@ -403,6 +686,14 @@ class ExperimentReport:
         runtime = data["runtime"]
         cap = data["capacity_retention"]
         res = data["resistance_growth"]
+        kpi_rows = data.get("main_kpi", [])
+        current_sharing_diag = data.get("current_sharing_diagnostics", {})
+        current_sharing_rows = current_sharing_diag.get("proxy_rows", [])
+        get_r_audit = current_sharing_diag.get("proxy_trend_audit", {})
+        get_reff_audit = current_sharing_diag.get("effective_trend_audit", {})
+        diag = data["degradation_diagnostics"]
+        pybamm_availability = data.get("pybamm_variable_availability_report", {})
+        validity = data["metric_validity"]
         term = data["termination_analysis"]
         status = data["status"]
 
@@ -464,6 +755,99 @@ class ExperimentReport:
         lines.append(f"**Full Cycles**: {runtime['cycles_completed']}/{runtime['cycles_requested']} completed")
         lines.append(f"**Events** (Charge/Discharge): {runtime['events_executed']}/{runtime['events_requested']} executed\n")
 
+        # Main KPI (required reduced set)
+        lines.append("## Main KPI\n")
+        lines.append("| Cycle | Capacity (Ah) | SOH (%) |")
+        lines.append("|-------|---------------|---------|")
+        if kpi_rows:
+            for row in kpi_rows:
+                lines.append(
+                    f"| {row.get('cycle')} | {_fmt_float(row.get('capacity_ah'), '.4f')} | {_fmt_float(row.get('soh_pct'), '.2f')} |"
+                )
+        else:
+            lines.append("| N/A | N/A | N/A |")
+        lines.append("")
+
+        # Current-sharing proxy diagnostics
+        lines.append("## Current-Sharing Diagnostics\n")
+        lines.append(f"**Metric**: {current_sharing_diag.get('label', CURRENT_SHARING_PROXY_LABEL)}")
+        lines.append(f"**Disclaimer**: {current_sharing_diag.get('disclaimer', CURRENT_SHARING_PROXY_DISCLAIMER)}")
+        lines.append("")
+        lines.append(f"| Cycle | {CURRENT_SHARING_PROXY_LABEL} | {EFFECTIVE_RESISTANCE_LABEL} |")
+        lines.append("|-------|--------------------------------------------|------------------------------|")
+        if current_sharing_rows:
+            for row in current_sharing_rows:
+                lines.append(
+                    f"| {row.get('cycle')} | {_fmt_float(row.get('soc_based_current_sharing_resistance_proxy_ohm'), '.6f')} | {_fmt_float(row.get('effective_resistance_ohm'), '.6f')} |"
+                )
+        else:
+            lines.append("| N/A | N/A | N/A |")
+        lines.append("")
+
+        lines.append("### SOC-Based Current-Sharing Proxy Trend Audit\n")
+        if get_r_audit.get("available"):
+            lines.append(f"- Baseline used: {get_r_audit.get('baseline_used')}")
+            lines.append(
+                f"- Raw first cycle_summary value: {_fmt_float(get_r_audit.get('raw_first_cycle_summary_ohm'), '.6f')} Ohm"
+            )
+            lines.append(
+                f"- First valid full-cycle KPI value: {_fmt_float(get_r_audit.get('first_valid_full_cycle_kpi_ohm'), '.6f')} Ohm"
+            )
+            lines.append(
+                f"- Final full-cycle KPI value: {_fmt_float(get_r_audit.get('final_full_cycle_kpi_ohm'), '.6f')} Ohm"
+            )
+            lines.append(f"- Initial: {_fmt_float(get_r_audit.get('initial_ohm'), '.6f')} Ohm")
+            lines.append(f"- Final: {_fmt_float(get_r_audit.get('final_ohm'), '.6f')} Ohm")
+            lines.append(f"- Delta: {_fmt_float(get_r_audit.get('delta_ohm'), '.6f')} Ohm")
+            lines.append(f"- Delta vs Initial: {_fmt_pct(get_r_audit.get('delta_pct'), '.2f')}")
+            lines.append(f"- Nondecreasing across cycles: {get_r_audit.get('nondecreasing')}")
+            lines.append(f"- Increasing (final > initial): {get_r_audit.get('increasing')}")
+            if get_r_audit.get("baseline_mismatch_detected"):
+                lines.append(f"- Warning: {get_r_audit.get('baseline_mismatch_warning')}")
+        else:
+            lines.append(f"- {get_r_audit.get('note', 'No audit data available.')}")
+        lines.append("")
+
+        lines.append("### get_effective_resistance() Trend Audit\n")
+        if get_reff_audit.get("available"):
+            lines.append(f"- Baseline used: {get_reff_audit.get('baseline_used')}")
+            lines.append(
+                f"- Raw first cycle_summary value: {_fmt_float(get_reff_audit.get('raw_first_cycle_summary_ohm'), '.6f')} Ohm"
+            )
+            lines.append(
+                f"- First valid full-cycle KPI value: {_fmt_float(get_reff_audit.get('first_valid_full_cycle_kpi_ohm'), '.6f')} Ohm"
+            )
+            lines.append(
+                f"- Final full-cycle KPI value: {_fmt_float(get_reff_audit.get('final_full_cycle_kpi_ohm'), '.6f')} Ohm"
+            )
+            lines.append(f"- Initial: {_fmt_float(get_reff_audit.get('initial_ohm'), '.6f')} Ohm")
+            lines.append(f"- Final: {_fmt_float(get_reff_audit.get('final_ohm'), '.6f')} Ohm")
+            lines.append(f"- Delta: {_fmt_float(get_reff_audit.get('delta_ohm'), '.6f')} Ohm")
+            lines.append(f"- Delta vs Initial: {_fmt_pct(get_reff_audit.get('delta_pct'), '.2f')}")
+            lines.append(f"- Nondecreasing across cycles: {get_reff_audit.get('nondecreasing')}")
+            lines.append(f"- Increasing (final > initial): {get_reff_audit.get('increasing')}")
+            if get_reff_audit.get("baseline_mismatch_detected"):
+                lines.append(f"- Warning: {get_reff_audit.get('baseline_mismatch_warning')}")
+        else:
+            lines.append(f"- {get_reff_audit.get('note', 'No audit data available.')}")
+        lines.append("")
+
+        # Metric Validity
+        lines.append("## Metric Validity\n")
+        lines.append(f"- FCC source: {validity.get('fcc_estimate_source')}")
+        lines.append(f"- SOH source: {validity.get('soh_estimate_source')}")
+        lines.append(f"- Nominal capacity: {validity.get('nominal_capacity_definition')}")
+        lines.append(f"- Throughput capacity: {validity.get('throughput_capacity_definition')}")
+        lines.append(f"- Degradation diagnostics: {validity.get('degradation_diagnostics_definition')}")
+        lines.append(f"- Resistance proxy: {validity.get('resistance_proxy_definition')}")
+        lines.append(f"- Diagnostic resistance note: {validity.get('diagnostic_resistance_note')}")
+        lines.append(f"- Physical FCC candidate: {validity.get('physical_fcc_candidate_definition')}")
+        lines.append(f"- Physical SOH: {validity.get('physical_soh_definition')}")
+        lines.append(f"- Reporting rule: {validity.get('reporting_rule')}")
+        if validity.get('physical_soh_note'):
+            lines.append(f"- Note: {validity.get('physical_soh_note')}")
+        lines.append("")
+
         # Cycle Summary (grouped by Full Cycle)
         lines.append("## Cycle Summary\n")
         if self.sim_result.cycle_summaries:
@@ -519,6 +903,8 @@ class ExperimentReport:
                             lines.append(f"- Pack: {_fmt_float(fcc_pack, '.3f')} Ah | Cell A: {_fmt_float(fcc_a, '.3f')} Ah | Cell B: {_fmt_float(fcc_b, '.3f')} Ah")
                             if soh is not None:
                                 lines.append(f"- SOH: {_fmt_pct(soh, '.1f')}")
+                            source_note = charge.get("fcc_estimate_source") or "unknown"
+                            lines.append(f"- Source: {source_note}")
                             lines.append("")
                     
                     full_cycle_num += 1
@@ -544,6 +930,13 @@ class ExperimentReport:
 
         # Capacity Retention
         lines.append("## Capacity Retention\n")
+        source_note = cap.get("fcc_estimate_source") or "unknown"
+        soh_source_note = cap.get("soh_estimate_source") or "unknown"
+        interpretation_note = cap.get("interpretation_note")
+        lines.append(f"**Metric Source**: FCC={source_note}, SOH={soh_source_note}")
+        if interpretation_note:
+            lines.append(f"**Interpretation**: {interpretation_note}")
+        lines.append("")
         if cap["capacity_retention_pct"] is not None:
             lines.append(
                 f"**Pack FCC Retention**: {_fmt_pct(cap['capacity_retention_pct'], '.1f')}"
@@ -560,36 +953,91 @@ class ExperimentReport:
             lines.append("*No capacity data available*")
         lines.append("")
 
-        # Resistance Growth
-        lines.append("## Resistance Growth\n")
+        # Degradation Diagnostics
+        lines.append("## Degradation Diagnostics\n")
+        lines.append("### Diagnostic Resistance (PyBaMM Variable)\n")
         if res["cell_a_r_initial_mohm"] is not None:
             lines.append("**Cell A**:")
-            lines.append(
-                f"- Initial: {_fmt_float(res['cell_a_r_initial_mohm'], '.2f')} mΩ"
-            )
-            lines.append(
-                f"- Final: {_fmt_float(res['cell_a_r_final_mohm'], '.2f')} mΩ"
-            )
+            lines.append(f"- Initial: {_fmt_float(res['cell_a_r_initial_mohm'], '.2f')} mΩ")
+            lines.append(f"- Final: {_fmt_float(res['cell_a_r_final_mohm'], '.2f')} mΩ")
             if res["cell_a_r_growth_pct"] is not None:
-                growth_val = res["cell_a_r_growth_pct"]
-                lines.append(f"- Growth: {growth_val:+.1f}%")
-            lines.append("")
-
+                lines.append(f"- Growth: {res['cell_a_r_growth_pct']:+.1f}%")
         if res["cell_b_r_initial_mohm"] is not None:
             lines.append("**Cell B**:")
-            lines.append(
-                f"- Initial: {_fmt_float(res['cell_b_r_initial_mohm'], '.2f')} mΩ"
-            )
-            lines.append(
-                f"- Final: {_fmt_float(res['cell_b_r_final_mohm'], '.2f')} mΩ"
-            )
+            lines.append(f"- Initial: {_fmt_float(res['cell_b_r_initial_mohm'], '.2f')} mΩ")
+            lines.append(f"- Final: {_fmt_float(res['cell_b_r_final_mohm'], '.2f')} mΩ")
             if res["cell_b_r_growth_pct"] is not None:
-                growth_val = res["cell_b_r_growth_pct"]
-                lines.append(f"- Growth: {growth_val:+.1f}%")
-            lines.append("")
+                lines.append(f"- Growth: {res['cell_b_r_growth_pct']:+.1f}%")
+        if res["cell_a_r_initial_mohm"] is None and res["cell_b_r_initial_mohm"] is None:
+            lines.append("*No diagnostic resistance data available*")
+        lines.append("")
 
-        if res["cell_a_r_initial_mohm"] is None:
-            lines.append("*No resistance data available*\n")
+        selected_variables = diag.get("selected_variables", [])
+        lines.append(f"**Selected Variables**: {len(selected_variables)}")
+        for cell_name, cell_diag in diag.get("cells", {}).items():
+            title = cell_name.replace("_", " ").title()
+            lines.append("")
+            lines.append(f"### {title}\n")
+            lines.append(
+                f"Available: {cell_diag.get('available_count', 0)} | Unavailable: {cell_diag.get('unavailable_count', 0)}"
+            )
+            lines.append("")
+            lines.append("| Variable | Initial | Final | Delta | Status |")
+            lines.append("|----------|---------|-------|-------|--------|")
+            for variable_name in selected_variables:
+                payload = cell_diag.get("variables", {}).get(variable_name, {})
+                if payload.get("available"):
+                    status_text = "available"
+                    initial_text = _fmt_float(payload.get("initial"), ".6g")
+                    final_text = _fmt_float(payload.get("final"), ".6g")
+                    delta_text = _fmt_float(payload.get("delta"), ".6g")
+                else:
+                    status_text = payload.get("unavailable_reason") or "unavailable"
+                    initial_text = "N/A"
+                    final_text = "N/A"
+                    delta_text = "N/A"
+                lines.append(
+                    f"| {variable_name} | {initial_text} | {final_text} | {delta_text} | {status_text} |"
+                )
+            unavailable = cell_diag.get("unavailable_variables", {})
+            if unavailable:
+                lines.append("")
+                lines.append("Unavailable reasons:")
+                for variable_name, reason in unavailable.items():
+                    lines.append(f"- {variable_name}: {reason}")
+                lines.append("")
+
+        # PyBaMM keyword variable availability diagnostics
+        search_terms = pybamm_availability.get("search_terms", [])
+        lines.append("### PyBaMM Keyword Variable Availability\n")
+        lines.append(f"Search terms: {', '.join(search_terms) if search_terms else 'N/A'}")
+        lines.append("")
+        for cell_name, cell_diag in pybamm_availability.get("cells", {}).items():
+            title = cell_name.replace("_", " ").title()
+            lines.append(f"#### {title}\n")
+            lines.append(
+                f"Matched variables: {cell_diag.get('matched_variable_count', 0)} | "
+                f"Available: {cell_diag.get('available_count', 0)} | "
+                f"Unavailable: {cell_diag.get('unavailable_count', 0)}"
+            )
+            if cell_diag.get("unavailable_reason"):
+                lines.append(f"Note: {cell_diag.get('unavailable_reason')}")
+            lines.append("")
+            lines.append("| Variable | Units | First | Last | Delta | Available |")
+            lines.append("|----------|-------|-------|------|-------|-----------|")
+            matched = cell_diag.get("matched_variables", {})
+            if matched:
+                for variable_name, payload in matched.items():
+                    lines.append(
+                        f"| {variable_name} | {payload.get('units') or 'N/A'} | "
+                        f"{_fmt_float(payload.get('initial'), '.6g')} | "
+                        f"{_fmt_float(payload.get('final'), '.6g')} | "
+                        f"{_fmt_float(payload.get('delta'), '.6g')} | "
+                        f"{bool(payload.get('available'))} |"
+                    )
+            else:
+                lines.append("| N/A | N/A | N/A | N/A | N/A | False |")
+            lines.append("")
 
         # Termination Analysis
         lines.append("## Termination Analysis\n")
@@ -623,6 +1071,62 @@ class ExperimentReport:
         """
         output_dir = Path(output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)
+
+        # Optional: generate current-sharing proxy/effective resistance trend plots.
+        try:
+            import matplotlib.pyplot as plt
+
+            proxy_rows = self._get_current_sharing_proxy_rows()
+            xs = [
+                int(r["cycle"])
+                for r in proxy_rows
+                if isinstance(r.get("cycle"), int)
+                and isinstance(r.get("soc_based_current_sharing_resistance_proxy_ohm"), (int, float))
+            ]
+            ys = [
+                float(r["soc_based_current_sharing_resistance_proxy_ohm"])
+                for r in proxy_rows
+                if isinstance(r.get("cycle"), int)
+                and isinstance(r.get("soc_based_current_sharing_resistance_proxy_ohm"), (int, float))
+            ]
+            ys_reff = [
+                float(r["effective_resistance_ohm"])
+                for r in proxy_rows
+                if isinstance(r.get("cycle"), int)
+                and isinstance(r.get("effective_resistance_ohm"), (int, float))
+            ]
+            if xs and ys:
+                fig, ax = plt.subplots(figsize=(8, 4))
+                ax.plot(xs, ys, marker="o")
+                ax.set_title("SOC-based current-sharing resistance proxy vs Full Cycle")
+                ax.set_xlabel("Full Cycle")
+                ax.set_ylabel(CURRENT_SHARING_PROXY_LABEL)
+                ax.grid(True, alpha=0.3)
+                fig.tight_layout()
+                png_path = output_dir / "soc_based_current_sharing_resistance_proxy_vs_cycle.png"
+                fig.savefig(png_path, dpi=150)
+                plt.close(fig)
+                self.sim_result.aging_artifacts[
+                    "soc_based_current_sharing_resistance_proxy_vs_cycle_png"
+                ] = str(png_path)
+
+            if xs and ys_reff and len(xs) == len(ys_reff):
+                fig, ax = plt.subplots(figsize=(8, 4))
+                ax.plot(xs, ys_reff, marker="o", color="tab:orange")
+                ax.set_title("get_effective_resistance() vs Full Cycle")
+                ax.set_xlabel("Full Cycle")
+                ax.set_ylabel(EFFECTIVE_RESISTANCE_LABEL)
+                ax.grid(True, alpha=0.3)
+                fig.tight_layout()
+                png_reff = output_dir / "get_effective_resistance_vs_cycle.png"
+                fig.savefig(png_reff, dpi=150)
+                plt.close(fig)
+                self.sim_result.aging_artifacts[
+                    "get_effective_resistance_vs_cycle_png"
+                ] = str(png_reff)
+        except Exception:
+            # Plot generation is best-effort and must not block report output.
+            pass
 
         # Save JSON
         json_path = output_dir / "experiment_report.json"
