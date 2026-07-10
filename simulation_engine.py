@@ -270,6 +270,7 @@ class SimulationResult:
     full_cycle_degradation_rows: List[dict[str, Any]] = field(default_factory=list)
     full_cycle_transition_checks: List[dict[str, Any]] = field(default_factory=list)
     cycle_get_resistance_rows: List[dict[str, Any]] = field(default_factory=list)
+    rest_intervals: List[dict[str, Any]] = field(default_factory=list)
 
 
 @dataclass
@@ -285,6 +286,9 @@ class SimulationConfig:
     charge_cv_min_current_a: float = 0.01
     charge_cv_margin_v: float | None = None
     cv_entry_abs_tol_v: float = 1e-9
+    rest_after_charge_s: float | None = None
+    rest_after_discharge_s: float | None = None
+    rest_between_events_s: float = 0.0
 
     def __post_init__(self) -> None:
         self.charge_voltage_target_v = float(self.charge_voltage_target_v)
@@ -294,6 +298,17 @@ class SimulationConfig:
         self.cv_safety_timeout_s = float(self.cv_safety_timeout_s)
         self.charge_cv_min_current_a = float(self.charge_cv_min_current_a)
         self.cv_entry_abs_tol_v = float(self.cv_entry_abs_tol_v)
+        self.rest_between_events_s = max(0.0, float(self.rest_between_events_s))
+
+        if self.rest_after_charge_s is None:
+            self.rest_after_charge_s = self.rest_between_events_s
+        else:
+            self.rest_after_charge_s = max(0.0, float(self.rest_after_charge_s))
+
+        if self.rest_after_discharge_s is None:
+            self.rest_after_discharge_s = self.rest_between_events_s
+        else:
+            self.rest_after_discharge_s = max(0.0, float(self.rest_after_discharge_s))
 
         if self.cv_entry_v_per_cell is None:
             self.cv_entry_v_per_cell = self.charge_voltage_target_v
@@ -304,6 +319,100 @@ class SimulationConfig:
             self.charge_cv_margin_v = max(1e-6, self.safety_max_cell_v - self.charge_voltage_target_v)
         else:
             self.charge_cv_margin_v = max(1e-6, float(self.charge_cv_margin_v))
+
+
+def _run_rest_interval(
+    sim: Simulation,
+    parallel_pack,
+    current_source,
+    dt: float,
+    elapsed: float,
+    result: SimulationResult,
+    event_cycle_index: int,
+    event_direction: str,
+    rest_duration_s: float,
+) -> tuple[float, dict[str, Any] | None]:
+    """Run a zero-current rest interval between events and append traces/diagnostics."""
+    if rest_duration_s <= 0.0:
+        return elapsed, None
+
+    original_current = float(current_source.current)
+    rest_begin_time_s = float(elapsed)
+    before_ia_a = float(parallel_pack.outputs[0])
+    before_ib_a = float(parallel_pack.outputs[1])
+    before_pack_a = before_ia_a + before_ib_a
+    before_soc_a_pct = float(parallel_pack.outputs[2])
+    before_soc_b_pct = float(parallel_pack.outputs[3])
+    before_va_v = float(parallel_pack.cell_a.get_voltage())
+    before_vb_v = float(parallel_pack.cell_b.get_voltage())
+    before_dv_v = before_va_v - before_vb_v
+
+    start_idx = len(result.time_trace)
+    rest_steps = max(1, int(round(rest_duration_s / float(dt))))
+    try:
+        current_source.current = 0.0
+        for _ in range(rest_steps):
+            elapsed = _record_step(sim, parallel_pack, dt, elapsed, result, cycle_index=event_cycle_index)
+    finally:
+        current_source.current = original_current
+
+    end_idx = len(result.time_trace) - 1
+    if end_idx < start_idx:
+        return elapsed, None
+
+    ia_slice = result.ia_trace[start_idx : end_idx + 1]
+    ib_slice = result.ib_trace[start_idx : end_idx + 1]
+    va_slice = result.va_trace[start_idx : end_idx + 1]
+    vb_slice = result.vb_trace[start_idx : end_idx + 1]
+
+    after_ia_a = float(result.ia_trace[end_idx])
+    after_ib_a = float(result.ib_trace[end_idx])
+    after_pack_a = after_ia_a + after_ib_a
+    after_soc_a_pct = float(result.soc_a_trace[end_idx])
+    after_soc_b_pct = float(result.soc_b_trace[end_idx])
+    after_va_v = float(result.va_trace[end_idx])
+    after_vb_v = float(result.vb_trace[end_idx])
+    after_dv_v = after_va_v - after_vb_v
+
+    max_abs_pack_current_a = max(abs(float(a) + float(b)) for a, b in zip(ia_slice, ib_slice))
+    max_abs_branch_current_a = max(max(abs(float(a)), abs(float(b))) for a, b in zip(ia_slice, ib_slice))
+    max_abs_branch_sum_mismatch_a = max(abs(float(a) + float(b)) for a, b in zip(ia_slice, ib_slice))
+    max_abs_voltage_delta_v = max(abs(float(a) - float(b)) for a, b in zip(va_slice, vb_slice))
+
+    rest_diag = {
+        "event_cycle_index": int(event_cycle_index),
+        "event_direction": str(event_direction),
+        "rest_begin_time_s": rest_begin_time_s,
+        "rest_end_time_s": float(elapsed),
+        "rest_duration_s_requested": float(rest_duration_s),
+        "rest_duration_s_actual": float(elapsed - rest_begin_time_s),
+        "rest_step_count": int(rest_steps),
+        "external_pack_current_command_a": 0.0,
+        "cell_a_current_before_rest_a": before_ia_a,
+        "cell_b_current_before_rest_a": before_ib_a,
+        "pack_current_before_rest_a": before_pack_a,
+        "cell_a_current_after_rest_a": after_ia_a,
+        "cell_b_current_after_rest_a": after_ib_a,
+        "pack_current_after_rest_a": after_pack_a,
+        "max_abs_branch_current_during_rest_a": max_abs_branch_current_a,
+        "max_abs_pack_current_during_rest_a": max_abs_pack_current_a,
+        "max_abs_branch_sum_mismatch_during_rest_a": max_abs_branch_sum_mismatch_a,
+        "cell_a_voltage_before_rest_v": before_va_v,
+        "cell_b_voltage_before_rest_v": before_vb_v,
+        "cell_a_voltage_after_rest_v": after_va_v,
+        "cell_b_voltage_after_rest_v": after_vb_v,
+        "cell_voltage_delta_before_rest_v": before_dv_v,
+        "cell_voltage_delta_after_rest_v": after_dv_v,
+        "max_abs_cell_voltage_delta_during_rest_v": max_abs_voltage_delta_v,
+        "cell_a_soc_before_rest_pct": before_soc_a_pct,
+        "cell_b_soc_before_rest_pct": before_soc_b_pct,
+        "cell_a_soc_after_rest_pct": after_soc_a_pct,
+        "cell_b_soc_after_rest_pct": after_soc_b_pct,
+        "soc_divergence_before_rest_pct": before_soc_a_pct - before_soc_b_pct,
+        "soc_divergence_after_rest_pct": after_soc_a_pct - after_soc_b_pct,
+    }
+
+    return elapsed, rest_diag
 
 
 def _capacity_from_soc_window(delta_soc_pct: float, throughput_ah: float) -> float | None:
@@ -1795,14 +1904,35 @@ def run_simulation(
             break
 
         # B2 lifecycle transition: rebuild DFN simulations from final per-cell solutions.
-        # This prevents reusing event-terminated solutions directly via step(...) in next cycle.
-        if cycle_idx < event_count_requested - 1:
+        # This prevents reusing event-terminated solutions directly via step(...) in next event.
+        has_next_event = cycle_idx < event_count_requested - 1
+        if has_next_event:
             for cell_model in (parallel_pack.cell_a, parallel_pack.cell_b):
                 if hasattr(cell_model, "reinitialize_from_final_solution"):
                     try:
                         cell_model.reinitialize_from_final_solution()
                     except Exception as exc:
                         print(f"[SimulationEngine] lifecycle transition warning: {exc}")
+
+            rest_duration_s = (
+                runtime_config.rest_after_discharge_s
+                if is_discharge
+                else runtime_config.rest_after_charge_s
+            )
+            if rest_duration_s > 0.0:
+                elapsed, rest_diag = _run_rest_interval(
+                    sim=sim,
+                    parallel_pack=parallel_pack,
+                    current_source=current_source,
+                    dt=dt,
+                    elapsed=elapsed,
+                    result=result,
+                    event_cycle_index=cycle_idx + 1,
+                    event_direction=direction,
+                    rest_duration_s=rest_duration_s,
+                )
+                if rest_diag is not None:
+                    result.rest_intervals.append(rest_diag)
 
         result.completed_cycles = cycle_idx + 1
         result.event_count_executed = result.completed_cycles

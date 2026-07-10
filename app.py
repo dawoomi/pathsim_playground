@@ -72,6 +72,8 @@ if simulation_mode == "Fixed Time Mode":
     charge_voltage_target_v = 4.15
     discharge_voltage_cutoff_v = 2.50
     cv_safety_timeout_s = 43200.0
+    rest_after_charge_min = 0
+    rest_after_discharge_min = 0
 else:
     sim_duration = None
     max_cycle_time = st.sidebar.slider("Max Cycle Time [s]", 100.0, 200000.0, 20000.0, 100.0)
@@ -120,6 +122,24 @@ else:
         value=43200.0,
         step=600.0,
         format="%.0f",
+    )
+    rest_after_charge_min = st.sidebar.slider(
+        "Rest After Charge [min]",
+        0,
+        60,
+        10,
+        1,
+    )
+    rest_after_discharge_min = st.sidebar.slider(
+        "Rest After Discharge [min]",
+        0,
+        60,
+        10,
+        1,
+    )
+    st.sidebar.caption(
+        "Rest is modeled as an explicit zero-current physical interval after each event "
+        "(time continues and cell states evolve)."
     )
     st.sidebar.caption(f"Cycle termination bounds: {soc_lower_bound:.0f}% ~ {soc_upper_bound:.0f}%")
     if cv_safety_timeout_s > max_cycle_time:
@@ -379,6 +399,9 @@ simulation_signature = {
     "charge_voltage_target_v": charge_voltage_target_v,
     "discharge_voltage_cutoff_v": discharge_voltage_cutoff_v,
     "cv_safety_timeout_s": cv_safety_timeout_s,
+    "rest_after_charge_min": rest_after_charge_min,
+    "rest_after_discharge_min": rest_after_discharge_min,
+    "rest_between_events_min": min(rest_after_charge_min, rest_after_discharge_min),
     "cycle_pattern": cycle_pattern,
     "cell_model_backend": cell_model_backend,
     "current_mode": current_mode,
@@ -440,6 +463,8 @@ if run_simulation_clicked:
             safety_max_cell_v=max(4.2, float(charge_voltage_target_v) + 0.05),
             discharge_voltage_cutoff_v=float(discharge_voltage_cutoff_v),
             cv_safety_timeout_s=float(cv_safety_timeout_s),
+            rest_after_charge_s=float(rest_after_charge_min) * 60.0,
+            rest_after_discharge_s=float(rest_after_discharge_min) * 60.0,
         )
         sharing_compare_results = None
         if cell_model_backend == "PyBaMM DFN (Chen2020)":
@@ -693,6 +718,20 @@ if "experiment_report_markdown" in st.session_state:
                     charge_voltage_target_v=float(stored_signature.get("charge_voltage_target_v", 4.15)),
                     discharge_voltage_cutoff_v=float(stored_signature.get("discharge_voltage_cutoff_v", 2.5)),
                     cv_safety_timeout_s=float(stored_signature.get("cv_safety_timeout_s", 43200.0)),
+                    rest_after_charge_s=float(
+                        stored_signature.get(
+                            "rest_after_charge_min",
+                            stored_signature.get("rest_between_events_min", 0.0),
+                        )
+                    )
+                    * 60.0,
+                    rest_after_discharge_s=float(
+                        stored_signature.get(
+                            "rest_after_discharge_min",
+                            stored_signature.get("rest_between_events_min", 0.0),
+                        )
+                    )
+                    * 60.0,
                 ),
                 pack_current=float(stored_signature.get("pack_current", pack_current)),
                 capacity_a_ah=float(stored_signature.get("cellA_capacity_ah", cellA_capacity_ah) if "cellA_capacity_ah" in stored_signature else cellA_capacity_ah),
