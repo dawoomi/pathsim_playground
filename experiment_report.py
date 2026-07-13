@@ -259,6 +259,75 @@ class ExperimentReport:
             "reporting_rule": "Nominal-derived FCC/SOH placeholders must never be presented as physical degradation SOH.",
         }
 
+    def _build_rest_diagnostics(self) -> dict[str, Any]:
+        """Summarize per-rest interval diagnostics captured by simulation engine."""
+        intervals = getattr(self.sim_result, "rest_intervals", None)
+        if not isinstance(intervals, list) or not intervals:
+            return {
+                "count": 0,
+                "total_rest_time_s": 0.0,
+                "max_abs_voltage_delta_before_rest_v": None,
+                "max_abs_voltage_delta_after_rest_v": None,
+                "max_abs_voltage_delta_during_rest_v": None,
+                "intervals": [],
+            }
+
+        normalized_intervals: list[dict[str, Any]] = []
+        total_rest_time_s = 0.0
+        max_abs_before = 0.0
+        max_abs_after = 0.0
+        max_abs_during = 0.0
+
+        for row in intervals:
+            if not isinstance(row, dict):
+                continue
+
+            rest_duration = row.get("rest_duration_s_actual")
+            if isinstance(rest_duration, (int, float)):
+                total_rest_time_s += float(rest_duration)
+
+            dv_before = row.get("cell_voltage_delta_before_rest_v")
+            dv_after = row.get("cell_voltage_delta_after_rest_v")
+            dv_during = row.get("max_abs_cell_voltage_delta_during_rest_v")
+            if isinstance(dv_before, (int, float)):
+                max_abs_before = max(max_abs_before, abs(float(dv_before)))
+            if isinstance(dv_after, (int, float)):
+                max_abs_after = max(max_abs_after, abs(float(dv_after)))
+            if isinstance(dv_during, (int, float)):
+                max_abs_during = max(max_abs_during, abs(float(dv_during)))
+
+            normalized_intervals.append(
+                {
+                    "event_cycle_index": row.get("event_cycle_index"),
+                    "event_direction": row.get("event_direction"),
+                    "rest_begin_time_s": row.get("rest_begin_time_s"),
+                    "rest_end_time_s": row.get("rest_end_time_s"),
+                    "rest_duration_s_actual": row.get("rest_duration_s_actual"),
+                    "cell_a_voltage_before_rest_v": row.get("cell_a_voltage_before_rest_v"),
+                    "cell_b_voltage_before_rest_v": row.get("cell_b_voltage_before_rest_v"),
+                    "cell_a_voltage_after_rest_v": row.get("cell_a_voltage_after_rest_v"),
+                    "cell_b_voltage_after_rest_v": row.get("cell_b_voltage_after_rest_v"),
+                    "cell_voltage_delta_before_rest_v": row.get("cell_voltage_delta_before_rest_v"),
+                    "cell_voltage_delta_after_rest_v": row.get("cell_voltage_delta_after_rest_v"),
+                    "max_abs_cell_voltage_delta_during_rest_v": row.get("max_abs_cell_voltage_delta_during_rest_v"),
+                    "cell_a_current_after_rest_a": row.get("cell_a_current_after_rest_a"),
+                    "cell_b_current_after_rest_a": row.get("cell_b_current_after_rest_a"),
+                    "pack_current_after_rest_a": row.get("pack_current_after_rest_a"),
+                    "max_abs_pack_current_during_rest_a": row.get("max_abs_pack_current_during_rest_a"),
+                    "soc_divergence_before_rest_pct": row.get("soc_divergence_before_rest_pct"),
+                    "soc_divergence_after_rest_pct": row.get("soc_divergence_after_rest_pct"),
+                }
+            )
+
+        return {
+            "count": len(normalized_intervals),
+            "total_rest_time_s": total_rest_time_s,
+            "max_abs_voltage_delta_before_rest_v": max_abs_before,
+            "max_abs_voltage_delta_after_rest_v": max_abs_after,
+            "max_abs_voltage_delta_during_rest_v": max_abs_during,
+            "intervals": normalized_intervals,
+        }
+
     def _compute_resistance_growth(self) -> dict[str, Any]:
         """Compute resistance growth metrics from cycle summaries."""
         if not self.sim_result.cycle_summaries or not self.sim_result.aging_summary:
@@ -628,6 +697,7 @@ class ExperimentReport:
         degradation_diagnostics = self._get_degradation_diagnostics()
         pybamm_variable_availability = self._get_pybamm_variable_availability_report()
         metric_validity = self._get_metric_validity()
+        rest_diagnostics = self._build_rest_diagnostics()
         main_kpi_rows = self._get_main_kpi_rows()
         current_sharing_proxy_rows = self._get_current_sharing_proxy_rows()
         get_resistance_audit = self._compute_get_resistance_audit()
@@ -643,6 +713,8 @@ class ExperimentReport:
                 "charge_voltage_target_v": float(self.sim_config.charge_voltage_target_v),
                 "discharge_voltage_cutoff_v": float(self.sim_config.discharge_voltage_cutoff_v),
                 "cv_safety_timeout_s": float(self.sim_config.cv_safety_timeout_s),
+                "rest_after_charge_s": float(self.sim_config.rest_after_charge_s),
+                "rest_after_discharge_s": float(self.sim_config.rest_after_discharge_s),
                 "cv_taper_current_threshold_a_fraction": float(
                     self.sim_config.cv_taper_current_threshold_a_fraction
                 ),
@@ -656,7 +728,10 @@ class ExperimentReport:
                 "cycles_completed": self.sim_result.full_cycles_completed,
                 "events_requested": self.sim_result.event_count_requested,
                 "events_executed": self.sim_result.event_count_executed,
+                "rest_interval_count": rest_diagnostics.get("count", 0),
+                "total_rest_time_s": round(float(rest_diagnostics.get("total_rest_time_s", 0.0)), 3),
             },
+            "rest_diagnostics": rest_diagnostics,
             "capacity_retention": cap_ret,
             "resistance_growth": res_growth,
             "main_kpi": main_kpi_rows,
@@ -693,6 +768,7 @@ class ExperimentReport:
         get_reff_audit = current_sharing_diag.get("effective_trend_audit", {})
         diag = data["degradation_diagnostics"]
         pybamm_availability = data.get("pybamm_variable_availability_report", {})
+        rest_diag = data.get("rest_diagnostics", {})
         validity = data["metric_validity"]
         term = data["termination_analysis"]
         status = data["status"]
@@ -737,6 +813,8 @@ class ExperimentReport:
         lines.append(f"| Charge Voltage Target | {_fmt_float(cfg['charge_voltage_target_v'], '.3f')} V |")
         lines.append(f"| Discharge Cutoff | {_fmt_float(cfg['discharge_voltage_cutoff_v'], '.3f')} V |")
         lines.append(f"| CV Safety Timeout | {_fmt_float(cfg['cv_safety_timeout_s'], '.0f')} s |")
+        lines.append(f"| Rest After Charge | {_fmt_float(cfg.get('rest_after_charge_s'), '.0f')} s |")
+        lines.append(f"| Rest After Discharge | {_fmt_float(cfg.get('rest_after_discharge_s'), '.0f')} s |")
         taper_pct = _fmt_pct(
             cfg['cv_taper_current_threshold_a_fraction'] * 100
             if cfg['cv_taper_current_threshold_a_fraction'] is not None
@@ -754,6 +832,57 @@ class ExperimentReport:
         lines.append(f"**Wall Time**: {_fmt_float(runtime['wall_time_s'], '.1f')} s")
         lines.append(f"**Full Cycles**: {runtime['cycles_completed']}/{runtime['cycles_requested']} completed")
         lines.append(f"**Events** (Charge/Discharge): {runtime['events_executed']}/{runtime['events_requested']} executed\n")
+        lines.append(f"**Rest Intervals**: {runtime.get('rest_interval_count', 0)}")
+        lines.append(f"**Total Rest Time**: {_fmt_float(runtime.get('total_rest_time_s'), '.1f')} s\n")
+
+        # Rest Diagnostics
+        lines.append("## Rest Diagnostics\n")
+        lines.append(f"**Intervals Captured**: {rest_diag.get('count', 0)}")
+        lines.append(f"**Total Rest Time**: {_fmt_float(rest_diag.get('total_rest_time_s'), '.1f')} s")
+        lines.append(
+            f"**Max |VA-VB| Before Rest**: {_fmt_float(rest_diag.get('max_abs_voltage_delta_before_rest_v'), '.6f')} V"
+        )
+        lines.append(
+            f"**Max |VA-VB| After Rest**: {_fmt_float(rest_diag.get('max_abs_voltage_delta_after_rest_v'), '.6f')} V"
+        )
+        lines.append(
+            f"**Max |VA-VB| During Rest**: {_fmt_float(rest_diag.get('max_abs_voltage_delta_during_rest_v'), '.6f')} V"
+        )
+        lines.append("")
+        lines.append(
+            "| Event | Direction | Rest Begin (s) | Rest End (s) | Duration (s) | "
+            "VA Before (V) | VB Before (V) | VA After (V) | VB After (V) | "
+            "dV Before (V) | dV After (V) | Ipack After (A) | Max abs Ipack Rest (A) | "
+            "SOC Div Before (%) | SOC Div After (%) |"
+        )
+        lines.append(
+            "|-------|-----------|----------------|--------------|--------------|"
+            "---------------|---------------|--------------|--------------|"
+            "--------------|-------------|----------------|--------------------|"
+            "-------------------|------------------|"
+        )
+        intervals = rest_diag.get("intervals", [])
+        if intervals:
+            for row in intervals:
+                lines.append(
+                    f"| {row.get('event_cycle_index')} | {row.get('event_direction')} | "
+                    f"{_fmt_float(row.get('rest_begin_time_s'), '.1f')} | "
+                    f"{_fmt_float(row.get('rest_end_time_s'), '.1f')} | "
+                    f"{_fmt_float(row.get('rest_duration_s_actual'), '.1f')} | "
+                    f"{_fmt_float(row.get('cell_a_voltage_before_rest_v'), '.6f')} | "
+                    f"{_fmt_float(row.get('cell_b_voltage_before_rest_v'), '.6f')} | "
+                    f"{_fmt_float(row.get('cell_a_voltage_after_rest_v'), '.6f')} | "
+                    f"{_fmt_float(row.get('cell_b_voltage_after_rest_v'), '.6f')} | "
+                    f"{_fmt_float(row.get('cell_voltage_delta_before_rest_v'), '.6f')} | "
+                    f"{_fmt_float(row.get('cell_voltage_delta_after_rest_v'), '.6f')} | "
+                    f"{_fmt_float(row.get('pack_current_after_rest_a'), '.6f')} | "
+                    f"{_fmt_float(row.get('max_abs_pack_current_during_rest_a'), '.6f')} | "
+                    f"{_fmt_float(row.get('soc_divergence_before_rest_pct'), '.6f')} | "
+                    f"{_fmt_float(row.get('soc_divergence_after_rest_pct'), '.6f')} |"
+                )
+        else:
+            lines.append("| N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |")
+        lines.append("")
 
         # Main KPI (required reduced set)
         lines.append("## Main KPI\n")
