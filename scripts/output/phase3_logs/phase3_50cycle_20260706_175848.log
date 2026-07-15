@@ -1,0 +1,118 @@
+17:58:52 - INFO - LOGGING (log: True)
+17:58:52 - INFO - BLOCKS (total: 2, dynamic: 0, static: 2, eventful: 0)
+17:58:52 - INFO - GRAPH (nodes: 2, edges: 1, alg. depth: 2, loop depth: 0, runtime: 0.025ms)
+17:58:52 - INFO - RESET (time: 0.0)
+
+[ParallelPackBlock.update] t=0.00s, SOC_A=99.0%, SOC_B=99.0%
+  Current-sharing source: Placeholder Resistance
+  r_a_total = 0.030100 Ohm (from cell_a.get_resistance())
+  r_b_total = 0.030100 Ohm (from cell_b.get_resistance())
+  Current sharing: i_a = i_pack * (0.030100 / 0.060200), i_b = i_pack * (0.030100 / 0.060200)
+[Stage3Policy] optional signals unavailable for 'linear_cccv': ['temperature_c', 'plating_risk_score', 'diffusion_estimator', 'anode_potential_v']
+[Stage3Policy] selected='linear_cccv' version=1.0.0
+[Cycle 1 Discharge] Cycle Start: SOC_A=99.000%, SOC_B=99.000%
+[Cycle 1 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 2 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 2] CV entry t=35580.0s V_avg=4.2000V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 2] Charge termination t=37380.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.190V, I_avg_abs=0.2077A) I_cell_avg_abs=0.2077A I_pack=-0.4154A
+[Cycle 2 Charge] Cycle End: SOC_A=91.742%, SOC_B=96.528%
+Cycle 1 End:
+    Loss of lithium inventory [%]: CellA=0.01473211757, CellB=0.01653503487
+    LAM_ne [%]: CellA=0.0006243772747, CellB=0.0007002260595
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.193161768, CellB=19.97457861
+    Loss of capacity to negative SEI [Ah]: CellA=0.001098189242, CellB=0.001231596274
+    Throughput capacity [Ah]: CellA=9.911775047, CellB=9.996468464
+    Cell A IDs: model id=279395775108176, simulation id=279395775066000, solution id=279395774067280
+    Cell B IDs: model id=279395773313744, simulation id=279395774188304, solution id=279395778515728
+Cycle 2 Start:
+    Loss of lithium inventory [%]: CellA=0.01473211757, CellB=0.01653503487
+    LAM_ne [%]: CellA=0.0006243772747, CellB=0.0007002260595
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.001098189242, CellB=0.001231596274
+    Throughput capacity [Ah]: CellA=9.911775047, CellB=9.996468464
+    Cell A IDs: model id=279395778098640, simulation id=279395780004304, solution id=279395794596816
+    Cell B IDs: model id=279395781486608, simulation id=279395794595792, solution id=279395770880784
+Carry-Over Check: Cycle 1 End -> Cycle 2 Start
+    Loss of lithium inventory [%]: CellA end/start=0.01473211757/0.01473211757 (delta=1.421085472e-14), CellB end/start=0.01653503487/0.01653503487 (delta=1.421085472e-14)
+    LAM_ne [%]: CellA end/start=0.0006243772747/0.0006243772747 (delta=0), CellB end/start=0.0007002260595/0.0007002260595 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.193161768/0 (delta=-4.193161768), CellB end/start=19.97457861/0 (delta=-19.97457861)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.001098189242/0.001098189242 (delta=5.377642776e-17), CellB end/start=0.001231596274/0.001231596274 (delta=5.377642776e-17)
+    Throughput capacity [Ah]: CellA end/start=9.911775047/9.911775047 (delta=0), CellB end/start=9.996468464/9.996468464 (delta=0)
+[Cycle 3 Discharge] Cycle Start: SOC_A=91.742%, SOC_B=96.528%
+[Cycle 3 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 4 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 4] CV entry t=71760.0s V_avg=4.1816V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 4] Charge termination t=73560.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.184V, I_avg_abs=0.3206A) I_cell_avg_abs=0.3206A I_pack=-0.6412A
+[Cycle 4 Charge] Cycle End: SOC_A=94.524%, SOC_B=90.892%
+Cycle 2 End:
+    Loss of lithium inventory [%]: CellA=0.03029959637, CellB=0.03120747643
+    LAM_ne [%]: CellA=0.001283924675, CellB=0.001322131106
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=12.93124373, CellB=4.174029411
+    Loss of capacity to negative SEI [Ah]: CellA=0.002258237644, CellB=0.002325437225
+    Throughput capacity [Ah]: CellA=19.68711954, CellB=19.54325929
+    Cell A IDs: model id=279395771380944, simulation id=279395768845392, solution id=279395766338832
+    Cell B IDs: model id=279395767805840, simulation id=279395767040080, solution id=279395766104656
+Cycle 3 Start:
+    Loss of lithium inventory [%]: CellA=0.03029959637, CellB=0.03120747643
+    LAM_ne [%]: CellA=0.001283924675, CellB=0.001322131106
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.002258237644, CellB=0.002325437225
+    Throughput capacity [Ah]: CellA=19.68711954, CellB=19.54325929
+    Cell A IDs: model id=279395764000464, simulation id=279395764757520, solution id=279395763147536
+    Cell B IDs: model id=279395763157072, simulation id=279395769151888, solution id=279395763044496
+Carry-Over Check: Cycle 2 End -> Cycle 3 Start
+    Loss of lithium inventory [%]: CellA end/start=0.03029959637/0.03029959637 (delta=2.842170943e-14), CellB end/start=0.03120747643/0.03120747643 (delta=-5.684341886e-14)
+    LAM_ne [%]: CellA end/start=0.001283924675/0.001283924675 (delta=0), CellB end/start=0.001322131106/0.001322131106 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=12.93124373/0 (delta=-12.93124373), CellB end/start=4.174029411/0 (delta=-4.174029411)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.002258237644/0.002258237644 (delta=5.724587471e-17), CellB end/start=0.002325437225/0.002325437225 (delta=5.898059818e-17)
+    Throughput capacity [Ah]: CellA end/start=19.68711954/19.68711954 (delta=0), CellB end/start=19.54325929/19.54325929 (delta=0)
+[Cycle 5 Discharge] Cycle Start: SOC_A=94.524%, SOC_B=90.892%
+Traceback (most recent call last):
+  File "/home/dahong/work/pathsim_playground/scripts/run_full_cycle_aging_experiment_50cycles.py", line 323, in <module>
+    main()
+  File "/home/dahong/work/pathsim_playground/scripts/run_full_cycle_aging_experiment_50cycles.py", line 175, in main
+    result = run_simulation(
+             ^^^^^^^^^^^^^^^
+  File "/home/dahong/work/pathsim_playground/simulation_engine.py", line 1439, in run_simulation
+    elapsed = _record_step(sim, parallel_pack, dt, elapsed, result, cycle_index=cycle_idx + 1)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dahong/work/pathsim_playground/simulation_engine.py", line 785, in _record_step
+    sim.timestep(dt=dt, adaptive=False)
+  File "/home/dahong/miniforge3/envs/pybamm/lib/python3.11/site-packages/pathsim/simulation.py", line 1513, in timestep
+    self._update(time_dt)
+  File "/home/dahong/miniforge3/envs/pybamm/lib/python3.11/site-packages/pathsim/simulation.py", line 1001, in _update
+    self._dag(t)
+  File "/home/dahong/miniforge3/envs/pybamm/lib/python3.11/site-packages/pathsim/simulation.py", line 1022, in _dag
+    if block: block.update(t)
+              ^^^^^^^^^^^^^^^
+  File "/home/dahong/work/pathsim_playground/parallel_pack_block.py", line 101, in update
+    self.cell_b.update(i_b, dt)
+  File "/home/dahong/work/pathsim_playground/scripts/run_full_cycle_aging_experiment_50cycles.py", line 48, in update
+    self._record_degradation()
+  File "/home/dahong/work/pathsim_playground/scripts/run_full_cycle_aging_experiment_50cycles.py", line 42, in _record_degradation
+    self.degradation_trace.lam_neg_pct.append(self._safe_var("Loss of active material in negative electrode [%]"))
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dahong/work/pathsim_playground/scripts/run_full_cycle_aging_experiment_50cycles.py", line 34, in _safe_var
+    return float(self._solution[key].entries[-1])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dahong/miniforge3/envs/pybamm/lib/python3.11/site-packages/pybamm/solvers/processed_variable.py", line 381, in entries
+    self.initialise()
+  File "/home/dahong/miniforge3/envs/pybamm/lib/python3.11/site-packages/pybamm/solvers/processed_variable.py", line 94, in initialise
+    entries = self.observe_raw()
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/dahong/miniforge3/envs/pybamm/lib/python3.11/site-packages/pybamm/solvers/processed_variable.py", line 125, in observe_raw
+    return self._observe_postfix(self._observe_raw(), t)
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "/home/dahong/miniforge3/envs/pybamm/lib/python3.11/site-packages/pybamm/solvers/processed_variable.py", line 187, in _observe_raw
+    return idaklu.observe(ts, ys, inputs, funcs, is_f_contiguous, shapes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+CondaError: KeyboardInterrupt
+

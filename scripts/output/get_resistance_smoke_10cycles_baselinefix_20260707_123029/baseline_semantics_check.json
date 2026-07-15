@@ -1,0 +1,16 @@
+{
+  "report_output_folder": "scripts/output/get_resistance_smoke_10cycles_baselinefix_20260707_123029",
+  "report_json": "scripts/output/get_resistance_smoke_10cycles_baselinefix_20260707_123029/experiment_report.json",
+  "report_md": "scripts/output/get_resistance_smoke_10cycles_baselinefix_20260707_123029/experiment_report.md",
+  "cycle_summary_csv": "scripts/output/aging_cycle_summary_20260707_123029/cycle_summary.csv",
+  "raw_first_cycle_summary_get_resistance_ohm": 0.04,
+  "first_valid_full_cycle_kpi_get_resistance_ohm": 0.03058651085240143,
+  "final_full_cycle_kpi_get_resistance_ohm": 0.03069147388673969,
+  "audit_baseline_used": "first_valid_full_cycle_kpi",
+  "audit_nondecreasing": false,
+  "audit_increasing": true,
+  "audit_baseline_mismatch_detected": true,
+  "audit_baseline_mismatch_warning": "Initial nominal/default resistance differs from first solved full-cycle resistance; audit trend uses first valid full-cycle KPI baseline.",
+  "completed_full_cycles": 10,
+  "stop_reason": "10/10 full cycles completed (20/20 events). Last: cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2834A)"
+}

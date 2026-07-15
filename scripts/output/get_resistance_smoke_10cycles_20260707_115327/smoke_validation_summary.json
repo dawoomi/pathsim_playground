@@ -1,0 +1,73 @@
+{
+  "command": "PYTHONPATH=. conda run --no-capture-output -n pybamm python <inline_script>",
+  "config": {
+    "cycles_full": 10,
+    "dt_s": 60.0,
+    "pack_current_a": 2.0,
+    "sim_config": {
+      "charge_voltage_target_v": 4.2,
+      "cv_entry_v_per_cell": 4.2,
+      "safety_max_cell_v": 4.25,
+      "discharge_voltage_cutoff_v": 2.5,
+      "cv_safety_timeout_s": 1800.0
+    },
+    "degradation_options": {
+      "SEI": [
+        "reaction limited",
+        "none"
+      ],
+      "loss of active material": "reaction-driven"
+    },
+    "parameter_overrides": {
+      "SEI kinetic rate constant [m.s-1]": 1e-10,
+      "Negative electrode reaction-driven LAM factor [m3.mol-1]": 1e-06,
+      "Positive electrode reaction-driven LAM factor [m3.mol-1]": 1e-06
+    }
+  },
+  "report_output_folder": "scripts/output/get_resistance_smoke_10cycles_20260707_115327",
+  "report_paths": {
+    "markdown": "scripts/output/get_resistance_smoke_10cycles_20260707_115327/experiment_report.md",
+    "json": "scripts/output/get_resistance_smoke_10cycles_20260707_115327/experiment_report.json"
+  },
+  "cycle_summary_csv": "scripts/output/aging_cycle_summary_20260707_115327/cycle_summary.csv",
+  "completed": {
+    "events": 20,
+    "full_cycles": 10,
+    "stop_reason": "10/10 full cycles completed (20/20 events). Last: cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2834A)"
+  },
+  "first_last": {
+    "capacity_ah": {
+      "first": 5.7,
+      "last": 5.7
+    },
+    "soh_pct": {
+      "first": 100.0,
+      "last": 100.0
+    },
+    "cell_a_get_resistance_ohm": {
+      "first": 0.04,
+      "last": 0.03047232619461942
+    },
+    "cell_b_get_resistance_ohm": {
+      "first": 0.04,
+      "last": 0.03091062157885996
+    },
+    "pack_get_resistance_ohm": {
+      "first": 0.04,
+      "last": 0.03069147388673969
+    }
+  },
+  "checklist": {
+    "runtime_10_full_cycles": true,
+    "cycle_summary_fields_present": true,
+    "cycle_summary_fields_populated": true,
+    "main_kpi_columns_only_4": true,
+    "audit_section_keys_present": true,
+    "plot_registered": true,
+    "plot_exists": true,
+    "diagnostic_section_moved": true
+  },
+  "trend_note": "get_resistance increased (noisy)",
+  "overall_pass": true,
+  "failure_category": null
+}

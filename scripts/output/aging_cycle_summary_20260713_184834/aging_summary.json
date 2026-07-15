@@ -1,0 +1,3769 @@
+{
+  "aging_summary": {
+    "cycle_count": 2,
+    "fcc_tracking_available": true,
+    "soh_tracking_available": true,
+    "fcc_estimate_source": "nominal_derived",
+    "soh_estimate_source": "nominal_derived",
+    "physical_soh_tracking_available": false,
+    "physical_soh_note": "FCC/SOH fields remain nominal-derived placeholders and are not physical degradation SOH.",
+    "resistance_variable_note": "Resistance [Ohm] is a PyBaMM model-derived diagnostic proxy and is not a validated experimental DCIR measurement.",
+    "fcc_pack_stats": {
+      "count": 2,
+      "min": 10.0,
+      "max": 10.0,
+      "span": 0.0,
+      "mean": 10.0
+    },
+    "soh_pack_stats": {
+      "count": 2,
+      "min": 100.0,
+      "max": 100.0,
+      "span": 0.0,
+      "mean": 100.0
+    },
+    "degradation_diagnostics": {
+      "selected_variables": [
+        "Discharge capacity [A.h]",
+        "Throughput capacity [A.h]",
+        "Negative electrode capacity [A.h]",
+        "Positive electrode capacity [A.h]",
+        "Total lithium capacity [A.h]",
+        "LLI [%]",
+        "Loss of lithium inventory [%]",
+        "Loss of lithium inventory, including electrolyte [%]",
+        "LAM_ne [%]",
+        "LAM_pe [%]",
+        "Loss of active material in negative electrode [%]",
+        "Loss of active material in positive electrode [%]",
+        "Loss of capacity to negative SEI [A.h]",
+        "Negative SEI thickness [m]",
+        "Positive SEI thickness [m]",
+        "Negative electrode SEI interfacial current density [A.m-2]",
+        "Resistance [Ohm]",
+        "Local ECM resistance [Ohm]",
+        "X-averaged negative electrode resistance [Ohm.m2]",
+        "X-averaged positive electrode resistance [Ohm.m2]"
+      ],
+      "cells": {
+        "cell_a": {
+          "variables": {
+            "Discharge capacity [A.h]": {
+              "initial": 0.7583333333332941,
+              "final": 0.7499999999999615,
+              "delta": -0.008333333333332638,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Throughput capacity [A.h]": {
+              "initial": 6.758333333333098,
+              "final": 6.76666666666643,
+              "delta": 0.008333333333331971,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Negative electrode capacity [A.h]": {
+              "initial": 5.827615068709299,
+              "final": 5.827615068709299,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Positive electrode capacity [A.h]": {
+              "initial": 8.73231852061247,
+              "final": 8.73231852061247,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Total lithium capacity [A.h]": {
+              "initial": 7.754574789916391,
+              "final": 7.754574789916394,
+              "delta": 3.552713678800501e-15,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "LLI [%]": {
+              "initial": -1.6285639503621496e-11,
+              "final": -1.6299850358336698e-11,
+              "delta": -1.4210854715202004e-14,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium inventory [%]": {
+              "initial": -1.6285639503621496e-11,
+              "final": -1.6299850358336698e-11,
+              "delta": -1.4210854715202004e-14,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium inventory, including electrolyte [%]": {
+              "initial": -1.5859313862165436e-11,
+              "final": -1.5930368135741446e-11,
+              "delta": -7.105427357601002e-14,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "LAM_ne [%]": {
+              "initial": 2.842170943040401e-14,
+              "final": 2.842170943040401e-14,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "LAM_pe [%]": {
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of active material in negative electrode [%]": {
+              "initial": 2.842170943040401e-14,
+              "final": 2.842170943040401e-14,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of active material in positive electrode [%]": {
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of capacity to negative SEI [A.h]": {
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Negative SEI thickness [m]": {
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive SEI thickness [m]": {
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode SEI interfacial current density [A.m-2]": {
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Resistance [Ohm]": {
+              "initial": 4.105511271312566,
+              "final": 4.10680463515825,
+              "delta": 0.0012933638456837926,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Local ECM resistance [Ohm]": {
+              "initial": -0.060784561301264084,
+              "final": -0.06058501516787107,
+              "delta": 0.00019954613339301375,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode resistance [Ohm.m2]": {
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode resistance [Ohm.m2]": {
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            }
+          },
+          "available_count": 17,
+          "unavailable_count": 3,
+          "available_variables": [
+            "Discharge capacity [A.h]",
+            "Throughput capacity [A.h]",
+            "Negative electrode capacity [A.h]",
+            "Positive electrode capacity [A.h]",
+            "Total lithium capacity [A.h]",
+            "LLI [%]",
+            "Loss of lithium inventory [%]",
+            "Loss of lithium inventory, including electrolyte [%]",
+            "LAM_ne [%]",
+            "LAM_pe [%]",
+            "Loss of active material in negative electrode [%]",
+            "Loss of active material in positive electrode [%]",
+            "Loss of capacity to negative SEI [A.h]",
+            "Resistance [Ohm]",
+            "Local ECM resistance [Ohm]",
+            "X-averaged negative electrode resistance [Ohm.m2]",
+            "X-averaged positive electrode resistance [Ohm.m2]"
+          ],
+          "unavailable_variables": {
+            "Negative SEI thickness [m]": "Variable is not scalar-valued or cannot be converted to float",
+            "Positive SEI thickness [m]": "Variable is not scalar-valued or cannot be converted to float",
+            "Negative electrode SEI interfacial current density [A.m-2]": "Variable is not scalar-valued or cannot be converted to float"
+          }
+        },
+        "cell_b": {
+          "variables": {
+            "Discharge capacity [A.h]": {
+              "initial": 0.7583333333332941,
+              "final": 0.7499999999999615,
+              "delta": -0.008333333333332638,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Throughput capacity [A.h]": {
+              "initial": 6.758333333333098,
+              "final": 6.76666666666643,
+              "delta": 0.008333333333331971,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Negative electrode capacity [A.h]": {
+              "initial": 5.827615068709299,
+              "final": 5.827615068709299,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Positive electrode capacity [A.h]": {
+              "initial": 8.73231852061247,
+              "final": 8.73231852061247,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Total lithium capacity [A.h]": {
+              "initial": 7.754574789916391,
+              "final": 7.754574789916394,
+              "delta": 3.552713678800501e-15,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "LLI [%]": {
+              "initial": -1.6285639503621496e-11,
+              "final": -1.6299850358336698e-11,
+              "delta": -1.4210854715202004e-14,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium inventory [%]": {
+              "initial": -1.6285639503621496e-11,
+              "final": -1.6299850358336698e-11,
+              "delta": -1.4210854715202004e-14,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium inventory, including electrolyte [%]": {
+              "initial": -1.5859313862165436e-11,
+              "final": -1.5930368135741446e-11,
+              "delta": -7.105427357601002e-14,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "LAM_ne [%]": {
+              "initial": 2.842170943040401e-14,
+              "final": 2.842170943040401e-14,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "LAM_pe [%]": {
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of active material in negative electrode [%]": {
+              "initial": 2.842170943040401e-14,
+              "final": 2.842170943040401e-14,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of active material in positive electrode [%]": {
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of capacity to negative SEI [A.h]": {
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Negative SEI thickness [m]": {
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive SEI thickness [m]": {
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode SEI interfacial current density [A.m-2]": {
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Resistance [Ohm]": {
+              "initial": 4.105511271312566,
+              "final": 4.10680463515825,
+              "delta": 0.0012933638456837926,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Local ECM resistance [Ohm]": {
+              "initial": -0.060784561301264084,
+              "final": -0.06058501516787107,
+              "delta": 0.00019954613339301375,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode resistance [Ohm.m2]": {
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode resistance [Ohm.m2]": {
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            }
+          },
+          "available_count": 17,
+          "unavailable_count": 3,
+          "available_variables": [
+            "Discharge capacity [A.h]",
+            "Throughput capacity [A.h]",
+            "Negative electrode capacity [A.h]",
+            "Positive electrode capacity [A.h]",
+            "Total lithium capacity [A.h]",
+            "LLI [%]",
+            "Loss of lithium inventory [%]",
+            "Loss of lithium inventory, including electrolyte [%]",
+            "LAM_ne [%]",
+            "LAM_pe [%]",
+            "Loss of active material in negative electrode [%]",
+            "Loss of active material in positive electrode [%]",
+            "Loss of capacity to negative SEI [A.h]",
+            "Resistance [Ohm]",
+            "Local ECM resistance [Ohm]",
+            "X-averaged negative electrode resistance [Ohm.m2]",
+            "X-averaged positive electrode resistance [Ohm.m2]"
+          ],
+          "unavailable_variables": {
+            "Negative SEI thickness [m]": "Variable is not scalar-valued or cannot be converted to float",
+            "Positive SEI thickness [m]": "Variable is not scalar-valued or cannot be converted to float",
+            "Negative electrode SEI interfacial current density [A.m-2]": "Variable is not scalar-valued or cannot be converted to float"
+          }
+        }
+      }
+    },
+    "pybamm_variable_availability_report": {
+      "search_terms": [
+        "resistance",
+        "overpotential",
+        "sei",
+        "loss of lithium",
+        "loss of active material",
+        "plating",
+        "electrolyte",
+        "ohmic"
+      ],
+      "cells": {
+        "cell_a": {
+          "search_terms": [
+            "resistance",
+            "overpotential",
+            "sei",
+            "loss of lithium",
+            "loss of active material",
+            "plating",
+            "electrolyte",
+            "ohmic"
+          ],
+          "matched_variable_count": 174,
+          "matched_variables": {
+            "Battery negative particle concentration overpotential [V]": {
+              "variable_name": "Battery negative particle concentration overpotential [V]",
+              "units": "V",
+              "initial": 8.160797219047833e-06,
+              "final": 7.633193089370827e-06,
+              "delta": -5.276041296770062e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Battery particle concentration overpotential [V]": {
+              "variable_name": "Battery particle concentration overpotential [V]",
+              "units": "V",
+              "initial": 0.02101972977771044,
+              "final": 0.020773238552079368,
+              "delta": -0.00024649122563107084,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Battery positive particle concentration overpotential [V]": {
+              "variable_name": "Battery positive particle concentration overpotential [V]",
+              "units": "V",
+              "initial": 0.021027890574929486,
+              "final": 0.02078087174516874,
+              "delta": -0.00024701882976074785,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Contact overpotential [V]": {
+              "variable_name": "Contact overpotential [V]",
+              "units": "V",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Electrolyte concentration [Molar]": {
+              "variable_name": "Electrolyte concentration [Molar]",
+              "units": "Molar",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Electrolyte concentration [mol.m-3]": {
+              "variable_name": "Electrolyte concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Electrolyte concentration concatenation [mol.m-3]": {
+              "variable_name": "Electrolyte concentration concatenation [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Electrolyte convection flux [mol.m-2.s-1]": {
+              "variable_name": "Electrolyte convection flux [mol.m-2.s-1]",
+              "units": "mol.m-2.s-1",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Electrolyte current density [A.m-2]": {
+              "variable_name": "Electrolyte current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Electrolyte diffusion flux [mol.m-2.s-1]": {
+              "variable_name": "Electrolyte diffusion flux [mol.m-2.s-1]",
+              "units": "mol.m-2.s-1",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Electrolyte flux [mol.m-2.s-1]": {
+              "variable_name": "Electrolyte flux [mol.m-2.s-1]",
+              "units": "mol.m-2.s-1",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Electrolyte migration flux [mol.m-2.s-1]": {
+              "variable_name": "Electrolyte migration flux [mol.m-2.s-1]",
+              "units": "mol.m-2.s-1",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Electrolyte potential [V]": {
+              "variable_name": "Electrolyte potential [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Electrolyte transport efficiency": {
+              "variable_name": "Electrolyte transport efficiency",
+              "units": null,
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Gradient of electrolyte potential [V.m-1]": {
+              "variable_name": "Gradient of electrolyte potential [V.m-1]",
+              "units": "V.m-1",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Gradient of negative electrolyte potential [V.m-1]": {
+              "variable_name": "Gradient of negative electrolyte potential [V.m-1]",
+              "units": "V.m-1",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Gradient of positive electrolyte potential [V.m-1]": {
+              "variable_name": "Gradient of positive electrolyte potential [V.m-1]",
+              "units": "V.m-1",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Gradient of separator electrolyte potential [V.m-1]": {
+              "variable_name": "Gradient of separator electrolyte potential [V.m-1]",
+              "units": "V.m-1",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Local ECM resistance [Ohm]": {
+              "variable_name": "Local ECM resistance [Ohm]",
+              "units": "Ohm",
+              "initial": -0.060784561301264084,
+              "final": -0.06058501516787107,
+              "delta": 0.00019954613339301375,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of active material in negative electrode [%]": {
+              "variable_name": "Loss of active material in negative electrode [%]",
+              "units": "%",
+              "initial": 2.842170943040401e-14,
+              "final": 2.842170943040401e-14,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of active material in positive electrode [%]": {
+              "variable_name": "Loss of active material in positive electrode [%]",
+              "units": "%",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of capacity to negative SEI [A.h]": {
+              "variable_name": "Loss of capacity to negative SEI [A.h]",
+              "units": "A.h",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of capacity to negative SEI on cracks [A.h]": {
+              "variable_name": "Loss of capacity to negative SEI on cracks [A.h]",
+              "units": "A.h",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of capacity to negative lithium plating [A.h]": {
+              "variable_name": "Loss of capacity to negative lithium plating [A.h]",
+              "units": "A.h",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of capacity to positive SEI [A.h]": {
+              "variable_name": "Loss of capacity to positive SEI [A.h]",
+              "units": "A.h",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of capacity to positive SEI on cracks [A.h]": {
+              "variable_name": "Loss of capacity to positive SEI on cracks [A.h]",
+              "units": "A.h",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of capacity to positive lithium plating [A.h]": {
+              "variable_name": "Loss of capacity to positive lithium plating [A.h]",
+              "units": "A.h",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium due to loss of active material in negative electrode [mol]": {
+              "variable_name": "Loss of lithium due to loss of active material in negative electrode [mol]",
+              "units": "mol",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium due to loss of active material in positive electrode [mol]": {
+              "variable_name": "Loss of lithium due to loss of active material in positive electrode [mol]",
+              "units": "mol",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium inventory [%]": {
+              "variable_name": "Loss of lithium inventory [%]",
+              "units": "%",
+              "initial": -1.6285639503621496e-11,
+              "final": -1.6299850358336698e-11,
+              "delta": -1.4210854715202004e-14,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium inventory, including electrolyte [%]": {
+              "variable_name": "Loss of lithium inventory, including electrolyte [%]",
+              "units": "%",
+              "initial": -1.5859313862165436e-11,
+              "final": -1.5930368135741446e-11,
+              "delta": -7.105427357601002e-14,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium to negative SEI [mol]": {
+              "variable_name": "Loss of lithium to negative SEI [mol]",
+              "units": "mol",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium to negative SEI on cracks [mol]": {
+              "variable_name": "Loss of lithium to negative SEI on cracks [mol]",
+              "units": "mol",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium to negative lithium plating [mol]": {
+              "variable_name": "Loss of lithium to negative lithium plating [mol]",
+              "units": "mol",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium to positive SEI [mol]": {
+              "variable_name": "Loss of lithium to positive SEI [mol]",
+              "units": "mol",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium to positive SEI on cracks [mol]": {
+              "variable_name": "Loss of lithium to positive SEI on cracks [mol]",
+              "units": "mol",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium to positive lithium plating [mol]": {
+              "variable_name": "Loss of lithium to positive lithium plating [mol]",
+              "units": "mol",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Negative SEI concentration [mol.m-3]": {
+              "variable_name": "Negative SEI concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative SEI on cracks concentration [mol.m-3]": {
+              "variable_name": "Negative SEI on cracks concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative SEI on cracks thickness [m]": {
+              "variable_name": "Negative SEI on cracks thickness [m]",
+              "units": "m",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative SEI thickness [m]": {
+              "variable_name": "Negative SEI thickness [m]",
+              "units": "m",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative current collector Ohmic heating [W.m-3]": {
+              "variable_name": "Negative current collector Ohmic heating [W.m-3]",
+              "units": "W.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Negative electrode SEI film overpotential [V]": {
+              "variable_name": "Negative electrode SEI film overpotential [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode SEI interfacial current density [A.m-2]": {
+              "variable_name": "Negative electrode SEI interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode SEI on cracks interfacial current density [A.m-2]": {
+              "variable_name": "Negative electrode SEI on cracks interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode SEI on cracks volumetric interfacial current density [A.m-3]": {
+              "variable_name": "Negative electrode SEI on cracks volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode SEI volumetric interfacial current density [A.m-3]": {
+              "variable_name": "Negative electrode SEI volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode lithium plating interfacial current density [A.m-2]": {
+              "variable_name": "Negative electrode lithium plating interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode lithium plating reaction overpotential [V]": {
+              "variable_name": "Negative electrode lithium plating reaction overpotential [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode lithium plating volumetric interfacial current density [A.m-3]": {
+              "variable_name": "Negative electrode lithium plating volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode ohmic losses [V]": {
+              "variable_name": "Negative electrode ohmic losses [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode reaction overpotential [V]": {
+              "variable_name": "Negative electrode reaction overpotential [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrolyte concentration [Molar]": {
+              "variable_name": "Negative electrolyte concentration [Molar]",
+              "units": "Molar",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrolyte concentration [mol.m-3]": {
+              "variable_name": "Negative electrolyte concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrolyte potential [V]": {
+              "variable_name": "Negative electrolyte potential [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrolyte transport efficiency": {
+              "variable_name": "Negative electrolyte transport efficiency",
+              "units": null,
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative lithium plating concentration [mol.m-3]": {
+              "variable_name": "Negative lithium plating concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative lithium plating thickness [m]": {
+              "variable_name": "Negative lithium plating thickness [m]",
+              "units": "m",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative particle concentration overpotential [V]": {
+              "variable_name": "Negative particle concentration overpotential [V]",
+              "units": "V",
+              "initial": 8.160797219047833e-06,
+              "final": 7.633193089370827e-06,
+              "delta": -5.276041296770062e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Ohmic heating [W.m-3]": {
+              "variable_name": "Ohmic heating [W.m-3]",
+              "units": "W.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Ohmic heating [W]": {
+              "variable_name": "Ohmic heating [W]",
+              "units": "W",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Ohmic heating per unit electrode-pair area [W.m-2]": {
+              "variable_name": "Ohmic heating per unit electrode-pair area [W.m-2]",
+              "units": "W.m-2",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Particle concentration overpotential [V]": {
+              "variable_name": "Particle concentration overpotential [V]",
+              "units": "V",
+              "initial": 0.02101972977771044,
+              "final": 0.020773238552079368,
+              "delta": -0.00024649122563107084,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Positive SEI concentration [mol.m-3]": {
+              "variable_name": "Positive SEI concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive SEI on cracks concentration [mol.m-3]": {
+              "variable_name": "Positive SEI on cracks concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive SEI on cracks thickness [m]": {
+              "variable_name": "Positive SEI on cracks thickness [m]",
+              "units": "m",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive SEI thickness [m]": {
+              "variable_name": "Positive SEI thickness [m]",
+              "units": "m",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive current collector Ohmic heating [W.m-3]": {
+              "variable_name": "Positive current collector Ohmic heating [W.m-3]",
+              "units": "W.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Positive electrode SEI film overpotential [V]": {
+              "variable_name": "Positive electrode SEI film overpotential [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrode SEI interfacial current density [A.m-2]": {
+              "variable_name": "Positive electrode SEI interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrode SEI on cracks interfacial current density [A.m-2]": {
+              "variable_name": "Positive electrode SEI on cracks interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrode SEI on cracks volumetric interfacial current density [A.m-3]": {
+              "variable_name": "Positive electrode SEI on cracks volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrode SEI volumetric interfacial current density [A.m-3]": {
+              "variable_name": "Positive electrode SEI volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrode lithium plating interfacial current density [A.m-2]": {
+              "variable_name": "Positive electrode lithium plating interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrode lithium plating reaction overpotential [V]": {
+              "variable_name": "Positive electrode lithium plating reaction overpotential [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrode lithium plating volumetric interfacial current density [A.m-3]": {
+              "variable_name": "Positive electrode lithium plating volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrode ohmic losses [V]": {
+              "variable_name": "Positive electrode ohmic losses [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrode reaction overpotential [V]": {
+              "variable_name": "Positive electrode reaction overpotential [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrolyte concentration [Molar]": {
+              "variable_name": "Positive electrolyte concentration [Molar]",
+              "units": "Molar",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrolyte concentration [mol.m-3]": {
+              "variable_name": "Positive electrolyte concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrolyte potential [V]": {
+              "variable_name": "Positive electrolyte potential [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrolyte transport efficiency": {
+              "variable_name": "Positive electrolyte transport efficiency",
+              "units": null,
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive lithium plating concentration [mol.m-3]": {
+              "variable_name": "Positive lithium plating concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive lithium plating thickness [m]": {
+              "variable_name": "Positive lithium plating thickness [m]",
+              "units": "m",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive particle concentration overpotential [V]": {
+              "variable_name": "Positive particle concentration overpotential [V]",
+              "units": "V",
+              "initial": 0.021027890574929486,
+              "final": 0.02078087174516874,
+              "delta": -0.00024701882976074785,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Resistance [Ohm]": {
+              "variable_name": "Resistance [Ohm]",
+              "units": "Ohm",
+              "initial": 4.105511271312566,
+              "final": 4.10680463515825,
+              "delta": 0.0012933638456837926,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Separator electrolyte concentration [Molar]": {
+              "variable_name": "Separator electrolyte concentration [Molar]",
+              "units": "Molar",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Separator electrolyte concentration [mol.m-3]": {
+              "variable_name": "Separator electrolyte concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Separator electrolyte potential [V]": {
+              "variable_name": "Separator electrolyte potential [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Separator electrolyte transport efficiency": {
+              "variable_name": "Separator electrolyte transport efficiency",
+              "units": null,
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Sum of electrolyte reaction source terms [A.m-3]": {
+              "variable_name": "Sum of electrolyte reaction source terms [A.m-3]",
+              "units": "A.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Sum of negative electrode electrolyte reaction source terms [A.m-3]": {
+              "variable_name": "Sum of negative electrode electrolyte reaction source terms [A.m-3]",
+              "units": "A.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Sum of positive electrode electrolyte reaction source terms [A.m-3]": {
+              "variable_name": "Sum of positive electrode electrolyte reaction source terms [A.m-3]",
+              "units": "A.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Sum of x-averaged negative electrode electrolyte reaction source terms [A.m-3]": {
+              "variable_name": "Sum of x-averaged negative electrode electrolyte reaction source terms [A.m-3]",
+              "units": "A.m-3",
+              "initial": -114285.19183846153,
+              "final": -114285.19183857374,
+              "delta": -1.122098183259368e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Sum of x-averaged positive electrode electrolyte reaction source terms [A.m-3]": {
+              "variable_name": "Sum of x-averaged positive electrode electrolyte reaction source terms [A.m-3]",
+              "units": "A.m-3",
+              "initial": 128797.59715129374,
+              "final": 128797.5972010286,
+              "delta": 4.973486647941172e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Total lithium in electrolyte [mol]": {
+              "variable_name": "Total lithium in electrolyte [mol]",
+              "units": "mol",
+              "initial": 0.005367718199999699,
+              "final": 0.00536771819999972,
+              "delta": 2.168404344971009e-17,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Total lithium lost from electrolyte [mol]": {
+              "variable_name": "Total lithium lost from electrolyte [mol]",
+              "units": "mol",
+              "initial": 3.0270924655795284e-16,
+              "final": 2.8102520310824275e-16,
+              "delta": -2.168404344971009e-17,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged Ohmic heating [W.m-3]": {
+              "variable_name": "Volume-averaged Ohmic heating [W.m-3]",
+              "units": "W.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged negative SEI concentration [mol.m-3]": {
+              "variable_name": "Volume-averaged negative SEI concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged negative SEI on cracks concentration [mol.m-3]": {
+              "variable_name": "Volume-averaged negative SEI on cracks concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged negative SEI on cracks thickness [m]": {
+              "variable_name": "Volume-averaged negative SEI on cracks thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged negative SEI thickness [m]": {
+              "variable_name": "Volume-averaged negative SEI thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged negative lithium plating concentration [mol.m-3]": {
+              "variable_name": "Volume-averaged negative lithium plating concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged negative lithium plating thickness [m]": {
+              "variable_name": "Volume-averaged negative lithium plating thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged positive SEI concentration [mol.m-3]": {
+              "variable_name": "Volume-averaged positive SEI concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged positive SEI on cracks concentration [mol.m-3]": {
+              "variable_name": "Volume-averaged positive SEI on cracks concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged positive SEI on cracks thickness [m]": {
+              "variable_name": "Volume-averaged positive SEI on cracks thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged positive SEI thickness [m]": {
+              "variable_name": "Volume-averaged positive SEI thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged positive lithium plating concentration [mol.m-3]": {
+              "variable_name": "Volume-averaged positive lithium plating concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged positive lithium plating thickness [m]": {
+              "variable_name": "Volume-averaged positive lithium plating thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged Ohmic heating [W.m-3]": {
+              "variable_name": "X-averaged Ohmic heating [W.m-3]",
+              "units": "W.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged SEI film overpotential [V]": {
+              "variable_name": "X-averaged SEI film overpotential [V]",
+              "units": "V",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged battery concentration overpotential [V]": {
+              "variable_name": "X-averaged battery concentration overpotential [V]",
+              "units": "V",
+              "initial": 0.006154876705654332,
+              "final": 0.006155228503762236,
+              "delta": 3.5179810790441496e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged battery electrolyte ohmic losses [V]": {
+              "variable_name": "X-averaged battery electrolyte ohmic losses [V]",
+              "units": "V",
+              "initial": 0.0038827458342573073,
+              "final": 0.003882958616966632,
+              "delta": 2.1278270932473947e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged battery negative reaction overpotential [V]": {
+              "variable_name": "X-averaged battery negative reaction overpotential [V]",
+              "units": "V",
+              "initial": -0.02582000856892233,
+              "final": -0.02586472349002976,
+              "delta": -4.4714921107427696e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged battery negative solid phase ohmic losses [V]": {
+              "variable_name": "X-averaged battery negative solid phase ohmic losses [V]",
+              "units": "V",
+              "initial": -1.3318163799477226e-06,
+              "final": -1.3315785066390174e-06,
+              "delta": 2.378733087052549e-10,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged battery positive reaction overpotential [V]": {
+              "variable_name": "X-averaged battery positive reaction overpotential [V]",
+              "units": "V",
+              "initial": 0.002543313446625284,
+              "final": 0.0025447388753647715,
+              "delta": 1.4254287394876997e-06,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged battery positive solid phase ohmic losses [V]": {
+              "variable_name": "X-averaged battery positive solid phase ohmic losses [V]",
+              "units": "V",
+              "initial": 0.0013625508429901956,
+              "final": 0.0013627912402434106,
+              "delta": 2.403972532150078e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged battery reaction overpotential [V]": {
+              "variable_name": "X-averaged battery reaction overpotential [V]",
+              "units": "V",
+              "initial": 0.028363322015547615,
+              "final": 0.02840946236539453,
+              "delta": 4.6140349846915396e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged battery solid phase ohmic losses [V]": {
+              "variable_name": "X-averaged battery solid phase ohmic losses [V]",
+              "units": "V",
+              "initial": 0.0013638826593701432,
+              "final": 0.0013641228187500497,
+              "delta": 2.4015937990650056e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged concentration overpotential [V]": {
+              "variable_name": "X-averaged concentration overpotential [V]",
+              "units": "V",
+              "initial": 0.006154876705654332,
+              "final": 0.006155228503762236,
+              "delta": 3.5179810790441496e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged electrolyte concentration [Molar]": {
+              "variable_name": "X-averaged electrolyte concentration [Molar]",
+              "units": "Molar",
+              "initial": 1.0362298623729662,
+              "final": 1.0362298623729698,
+              "delta": 3.552713678800501e-15,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged electrolyte concentration [mol.m-3]": {
+              "variable_name": "X-averaged electrolyte concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 1036.2298623729662,
+              "final": 1036.2298623729698,
+              "delta": 3.637978807091713e-12,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged electrolyte ohmic losses [V]": {
+              "variable_name": "X-averaged electrolyte ohmic losses [V]",
+              "units": "V",
+              "initial": 0.0038827458342573073,
+              "final": 0.003882958616966632,
+              "delta": 2.1278270932473947e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged electrolyte overpotential [V]": {
+              "variable_name": "X-averaged electrolyte overpotential [V]",
+              "units": "V",
+              "initial": 0.01003762253991164,
+              "final": 0.010038187120728868,
+              "delta": 5.645808172291544e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged electrolyte potential [V]": {
+              "variable_name": "X-averaged electrolyte potential [V]",
+              "units": "V",
+              "initial": -0.06140990305280783,
+              "final": -0.061362719981739554,
+              "delta": 4.718307106827552e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative SEI concentration [mol.m-3]": {
+              "variable_name": "X-averaged negative SEI concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative SEI on cracks concentration [mol.m-3]": {
+              "variable_name": "X-averaged negative SEI on cracks concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative SEI on cracks thickness [m]": {
+              "variable_name": "X-averaged negative SEI on cracks thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative SEI thickness [m]": {
+              "variable_name": "X-averaged negative SEI thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode SEI film overpotential [V]": {
+              "variable_name": "X-averaged negative electrode SEI film overpotential [V]",
+              "units": "V",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode SEI interfacial current density [A.m-2]": {
+              "variable_name": "X-averaged negative electrode SEI interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode SEI on cracks interfacial current density [A.m-2]": {
+              "variable_name": "X-averaged negative electrode SEI on cracks interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode SEI on cracks volumetric interfacial current density [A.m-3]": {
+              "variable_name": "X-averaged negative electrode SEI on cracks volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode SEI volumetric interfacial current density [A.m-3]": {
+              "variable_name": "X-averaged negative electrode SEI volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode lithium plating interfacial current density [A.m-2]": {
+              "variable_name": "X-averaged negative electrode lithium plating interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode lithium plating reaction overpotential [V]": {
+              "variable_name": "X-averaged negative electrode lithium plating reaction overpotential [V]",
+              "units": "V",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode lithium plating volumetric interfacial current density [A.m-3]": {
+              "variable_name": "X-averaged negative electrode lithium plating volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode ohmic losses [V]": {
+              "variable_name": "X-averaged negative electrode ohmic losses [V]",
+              "units": "V",
+              "initial": -1.3318163799477226e-06,
+              "final": -1.3315785066390174e-06,
+              "delta": 2.378733087052549e-10,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode reaction overpotential [V]": {
+              "variable_name": "X-averaged negative electrode reaction overpotential [V]",
+              "units": "V",
+              "initial": -0.02582000856892233,
+              "final": -0.02586472349002976,
+              "delta": -4.4714921107427696e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode resistance [Ohm.m2]": {
+              "variable_name": "X-averaged negative electrode resistance [Ohm.m2]",
+              "units": "Ohm.m2",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrolyte concentration [Molar]": {
+              "variable_name": "X-averaged negative electrolyte concentration [Molar]",
+              "units": "Molar",
+              "initial": 0.9121881090344516,
+              "final": 0.9121820140674235,
+              "delta": -6.094967028080767e-06,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrolyte concentration [mol.m-3]": {
+              "variable_name": "X-averaged negative electrolyte concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 912.1881090344517,
+              "final": 912.1820140674233,
+              "delta": -0.0060949670283889645,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrolyte potential [V]": {
+              "variable_name": "X-averaged negative electrolyte potential [V]",
+              "units": "V",
+              "initial": -0.06622602753785084,
+              "final": -0.06617918812293151,
+              "delta": 4.683941491932797e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrolyte transport efficiency": {
+              "variable_name": "X-averaged negative electrolyte transport efficiency",
+              "units": null,
+              "initial": 0.125,
+              "final": 0.125,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative lithium plating concentration [mol.m-3]": {
+              "variable_name": "X-averaged negative lithium plating concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative lithium plating thickness [m]": {
+              "variable_name": "X-averaged negative lithium plating thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive SEI concentration [mol.m-3]": {
+              "variable_name": "X-averaged positive SEI concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive SEI on cracks concentration [mol.m-3]": {
+              "variable_name": "X-averaged positive SEI on cracks concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive SEI on cracks thickness [m]": {
+              "variable_name": "X-averaged positive SEI on cracks thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive SEI thickness [m]": {
+              "variable_name": "X-averaged positive SEI thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode SEI film overpotential [V]": {
+              "variable_name": "X-averaged positive electrode SEI film overpotential [V]",
+              "units": "V",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode SEI interfacial current density [A.m-2]": {
+              "variable_name": "X-averaged positive electrode SEI interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode SEI on cracks interfacial current density [A.m-2]": {
+              "variable_name": "X-averaged positive electrode SEI on cracks interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode SEI on cracks volumetric interfacial current density [A.m-3]": {
+              "variable_name": "X-averaged positive electrode SEI on cracks volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode SEI volumetric interfacial current density [A.m-3]": {
+              "variable_name": "X-averaged positive electrode SEI volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode lithium plating interfacial current density [A.m-2]": {
+              "variable_name": "X-averaged positive electrode lithium plating interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode lithium plating reaction overpotential [V]": {
+              "variable_name": "X-averaged positive electrode lithium plating reaction overpotential [V]",
+              "units": "V",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode lithium plating volumetric interfacial current density [A.m-3]": {
+              "variable_name": "X-averaged positive electrode lithium plating volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode ohmic losses [V]": {
+              "variable_name": "X-averaged positive electrode ohmic losses [V]",
+              "units": "V",
+              "initial": 0.0013625508429901956,
+              "final": 0.0013627912402434106,
+              "delta": 2.403972532150078e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode reaction overpotential [V]": {
+              "variable_name": "X-averaged positive electrode reaction overpotential [V]",
+              "units": "V",
+              "initial": 0.002543313446625284,
+              "final": 0.0025447388753647715,
+              "delta": 1.4254287394876997e-06,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode resistance [Ohm.m2]": {
+              "variable_name": "X-averaged positive electrode resistance [Ohm.m2]",
+              "units": "Ohm.m2",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrolyte concentration [Molar]": {
+              "variable_name": "X-averaged positive electrolyte concentration [Molar]",
+              "units": "Molar",
+              "initial": 1.072475547600496,
+              "final": 1.0724773086725736,
+              "delta": 1.7610720777216926e-06,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrolyte concentration [mol.m-3]": {
+              "variable_name": "X-averaged positive electrolyte concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 1072.475547600496,
+              "final": 1072.4773086725736,
+              "delta": 0.0017610720776701783,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrolyte potential [V]": {
+              "variable_name": "X-averaged positive electrolyte potential [V]",
+              "units": "V",
+              "initial": -0.0561884049979392,
+              "final": -0.056141001002202644,
+              "delta": 4.7403995736557125e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrolyte transport efficiency": {
+              "variable_name": "X-averaged positive electrolyte transport efficiency",
+              "units": null,
+              "initial": 0.1938952681217363,
+              "final": 0.1938952681217363,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive lithium plating concentration [mol.m-3]": {
+              "variable_name": "X-averaged positive lithium plating concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive lithium plating thickness [m]": {
+              "variable_name": "X-averaged positive lithium plating thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged reaction overpotential [V]": {
+              "variable_name": "X-averaged reaction overpotential [V]",
+              "units": "V",
+              "initial": 0.028363322015547615,
+              "final": 0.02840946236539453,
+              "delta": 4.6140349846915396e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged separator electrolyte concentration [Molar]": {
+              "variable_name": "X-averaged separator electrolyte concentration [Molar]",
+              "units": "Molar",
+              "initial": 1.0061839643675663,
+              "final": 1.0061990746311202,
+              "delta": 1.5110263553941294e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged separator electrolyte concentration [mol.m-3]": {
+              "variable_name": "X-averaged separator electrolyte concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 1006.1839643675663,
+              "final": 1006.1990746311202,
+              "delta": 0.015110263553879122,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged separator electrolyte potential [V]": {
+              "variable_name": "X-averaged separator electrolyte potential [V]",
+              "units": "V",
+              "initial": -0.06011085695467487,
+              "final": -0.06006262575035908,
+              "delta": 4.8231204315789256e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged separator electrolyte transport efficiency": {
+              "variable_name": "X-averaged separator electrolyte transport efficiency",
+              "units": null,
+              "initial": 0.32221576621884906,
+              "final": 0.32221576621884906,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged solid phase ohmic losses [V]": {
+              "variable_name": "X-averaged solid phase ohmic losses [V]",
+              "units": "V",
+              "initial": 0.0013638826593701432,
+              "final": 0.0013641228187500497,
+              "delta": 2.4015937990650056e-07,
+              "available": true,
+              "unavailable_reason": null
+            }
+          },
+          "unavailable_reason": null,
+          "available_count": 113,
+          "unavailable_count": 61
+        },
+        "cell_b": {
+          "search_terms": [
+            "resistance",
+            "overpotential",
+            "sei",
+            "loss of lithium",
+            "loss of active material",
+            "plating",
+            "electrolyte",
+            "ohmic"
+          ],
+          "matched_variable_count": 174,
+          "matched_variables": {
+            "Battery negative particle concentration overpotential [V]": {
+              "variable_name": "Battery negative particle concentration overpotential [V]",
+              "units": "V",
+              "initial": 8.160797219047833e-06,
+              "final": 7.633193089370827e-06,
+              "delta": -5.276041296770062e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Battery particle concentration overpotential [V]": {
+              "variable_name": "Battery particle concentration overpotential [V]",
+              "units": "V",
+              "initial": 0.02101972977771044,
+              "final": 0.020773238552079368,
+              "delta": -0.00024649122563107084,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Battery positive particle concentration overpotential [V]": {
+              "variable_name": "Battery positive particle concentration overpotential [V]",
+              "units": "V",
+              "initial": 0.021027890574929486,
+              "final": 0.02078087174516874,
+              "delta": -0.00024701882976074785,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Contact overpotential [V]": {
+              "variable_name": "Contact overpotential [V]",
+              "units": "V",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Electrolyte concentration [Molar]": {
+              "variable_name": "Electrolyte concentration [Molar]",
+              "units": "Molar",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Electrolyte concentration [mol.m-3]": {
+              "variable_name": "Electrolyte concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Electrolyte concentration concatenation [mol.m-3]": {
+              "variable_name": "Electrolyte concentration concatenation [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Electrolyte convection flux [mol.m-2.s-1]": {
+              "variable_name": "Electrolyte convection flux [mol.m-2.s-1]",
+              "units": "mol.m-2.s-1",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Electrolyte current density [A.m-2]": {
+              "variable_name": "Electrolyte current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Electrolyte diffusion flux [mol.m-2.s-1]": {
+              "variable_name": "Electrolyte diffusion flux [mol.m-2.s-1]",
+              "units": "mol.m-2.s-1",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Electrolyte flux [mol.m-2.s-1]": {
+              "variable_name": "Electrolyte flux [mol.m-2.s-1]",
+              "units": "mol.m-2.s-1",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Electrolyte migration flux [mol.m-2.s-1]": {
+              "variable_name": "Electrolyte migration flux [mol.m-2.s-1]",
+              "units": "mol.m-2.s-1",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Electrolyte potential [V]": {
+              "variable_name": "Electrolyte potential [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Electrolyte transport efficiency": {
+              "variable_name": "Electrolyte transport efficiency",
+              "units": null,
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Gradient of electrolyte potential [V.m-1]": {
+              "variable_name": "Gradient of electrolyte potential [V.m-1]",
+              "units": "V.m-1",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Gradient of negative electrolyte potential [V.m-1]": {
+              "variable_name": "Gradient of negative electrolyte potential [V.m-1]",
+              "units": "V.m-1",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Gradient of positive electrolyte potential [V.m-1]": {
+              "variable_name": "Gradient of positive electrolyte potential [V.m-1]",
+              "units": "V.m-1",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Gradient of separator electrolyte potential [V.m-1]": {
+              "variable_name": "Gradient of separator electrolyte potential [V.m-1]",
+              "units": "V.m-1",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Local ECM resistance [Ohm]": {
+              "variable_name": "Local ECM resistance [Ohm]",
+              "units": "Ohm",
+              "initial": -0.060784561301264084,
+              "final": -0.06058501516787107,
+              "delta": 0.00019954613339301375,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of active material in negative electrode [%]": {
+              "variable_name": "Loss of active material in negative electrode [%]",
+              "units": "%",
+              "initial": 2.842170943040401e-14,
+              "final": 2.842170943040401e-14,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of active material in positive electrode [%]": {
+              "variable_name": "Loss of active material in positive electrode [%]",
+              "units": "%",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of capacity to negative SEI [A.h]": {
+              "variable_name": "Loss of capacity to negative SEI [A.h]",
+              "units": "A.h",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of capacity to negative SEI on cracks [A.h]": {
+              "variable_name": "Loss of capacity to negative SEI on cracks [A.h]",
+              "units": "A.h",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of capacity to negative lithium plating [A.h]": {
+              "variable_name": "Loss of capacity to negative lithium plating [A.h]",
+              "units": "A.h",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of capacity to positive SEI [A.h]": {
+              "variable_name": "Loss of capacity to positive SEI [A.h]",
+              "units": "A.h",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of capacity to positive SEI on cracks [A.h]": {
+              "variable_name": "Loss of capacity to positive SEI on cracks [A.h]",
+              "units": "A.h",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of capacity to positive lithium plating [A.h]": {
+              "variable_name": "Loss of capacity to positive lithium plating [A.h]",
+              "units": "A.h",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium due to loss of active material in negative electrode [mol]": {
+              "variable_name": "Loss of lithium due to loss of active material in negative electrode [mol]",
+              "units": "mol",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium due to loss of active material in positive electrode [mol]": {
+              "variable_name": "Loss of lithium due to loss of active material in positive electrode [mol]",
+              "units": "mol",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium inventory [%]": {
+              "variable_name": "Loss of lithium inventory [%]",
+              "units": "%",
+              "initial": -1.6285639503621496e-11,
+              "final": -1.6299850358336698e-11,
+              "delta": -1.4210854715202004e-14,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium inventory, including electrolyte [%]": {
+              "variable_name": "Loss of lithium inventory, including electrolyte [%]",
+              "units": "%",
+              "initial": -1.5859313862165436e-11,
+              "final": -1.5930368135741446e-11,
+              "delta": -7.105427357601002e-14,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium to negative SEI [mol]": {
+              "variable_name": "Loss of lithium to negative SEI [mol]",
+              "units": "mol",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium to negative SEI on cracks [mol]": {
+              "variable_name": "Loss of lithium to negative SEI on cracks [mol]",
+              "units": "mol",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium to negative lithium plating [mol]": {
+              "variable_name": "Loss of lithium to negative lithium plating [mol]",
+              "units": "mol",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium to positive SEI [mol]": {
+              "variable_name": "Loss of lithium to positive SEI [mol]",
+              "units": "mol",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium to positive SEI on cracks [mol]": {
+              "variable_name": "Loss of lithium to positive SEI on cracks [mol]",
+              "units": "mol",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium to positive lithium plating [mol]": {
+              "variable_name": "Loss of lithium to positive lithium plating [mol]",
+              "units": "mol",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Negative SEI concentration [mol.m-3]": {
+              "variable_name": "Negative SEI concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative SEI on cracks concentration [mol.m-3]": {
+              "variable_name": "Negative SEI on cracks concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative SEI on cracks thickness [m]": {
+              "variable_name": "Negative SEI on cracks thickness [m]",
+              "units": "m",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative SEI thickness [m]": {
+              "variable_name": "Negative SEI thickness [m]",
+              "units": "m",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative current collector Ohmic heating [W.m-3]": {
+              "variable_name": "Negative current collector Ohmic heating [W.m-3]",
+              "units": "W.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Negative electrode SEI film overpotential [V]": {
+              "variable_name": "Negative electrode SEI film overpotential [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode SEI interfacial current density [A.m-2]": {
+              "variable_name": "Negative electrode SEI interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode SEI on cracks interfacial current density [A.m-2]": {
+              "variable_name": "Negative electrode SEI on cracks interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode SEI on cracks volumetric interfacial current density [A.m-3]": {
+              "variable_name": "Negative electrode SEI on cracks volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode SEI volumetric interfacial current density [A.m-3]": {
+              "variable_name": "Negative electrode SEI volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode lithium plating interfacial current density [A.m-2]": {
+              "variable_name": "Negative electrode lithium plating interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode lithium plating reaction overpotential [V]": {
+              "variable_name": "Negative electrode lithium plating reaction overpotential [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode lithium plating volumetric interfacial current density [A.m-3]": {
+              "variable_name": "Negative electrode lithium plating volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode ohmic losses [V]": {
+              "variable_name": "Negative electrode ohmic losses [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode reaction overpotential [V]": {
+              "variable_name": "Negative electrode reaction overpotential [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrolyte concentration [Molar]": {
+              "variable_name": "Negative electrolyte concentration [Molar]",
+              "units": "Molar",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrolyte concentration [mol.m-3]": {
+              "variable_name": "Negative electrolyte concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrolyte potential [V]": {
+              "variable_name": "Negative electrolyte potential [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrolyte transport efficiency": {
+              "variable_name": "Negative electrolyte transport efficiency",
+              "units": null,
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative lithium plating concentration [mol.m-3]": {
+              "variable_name": "Negative lithium plating concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative lithium plating thickness [m]": {
+              "variable_name": "Negative lithium plating thickness [m]",
+              "units": "m",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative particle concentration overpotential [V]": {
+              "variable_name": "Negative particle concentration overpotential [V]",
+              "units": "V",
+              "initial": 8.160797219047833e-06,
+              "final": 7.633193089370827e-06,
+              "delta": -5.276041296770062e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Ohmic heating [W.m-3]": {
+              "variable_name": "Ohmic heating [W.m-3]",
+              "units": "W.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Ohmic heating [W]": {
+              "variable_name": "Ohmic heating [W]",
+              "units": "W",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Ohmic heating per unit electrode-pair area [W.m-2]": {
+              "variable_name": "Ohmic heating per unit electrode-pair area [W.m-2]",
+              "units": "W.m-2",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Particle concentration overpotential [V]": {
+              "variable_name": "Particle concentration overpotential [V]",
+              "units": "V",
+              "initial": 0.02101972977771044,
+              "final": 0.020773238552079368,
+              "delta": -0.00024649122563107084,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Positive SEI concentration [mol.m-3]": {
+              "variable_name": "Positive SEI concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive SEI on cracks concentration [mol.m-3]": {
+              "variable_name": "Positive SEI on cracks concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive SEI on cracks thickness [m]": {
+              "variable_name": "Positive SEI on cracks thickness [m]",
+              "units": "m",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive SEI thickness [m]": {
+              "variable_name": "Positive SEI thickness [m]",
+              "units": "m",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive current collector Ohmic heating [W.m-3]": {
+              "variable_name": "Positive current collector Ohmic heating [W.m-3]",
+              "units": "W.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Positive electrode SEI film overpotential [V]": {
+              "variable_name": "Positive electrode SEI film overpotential [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrode SEI interfacial current density [A.m-2]": {
+              "variable_name": "Positive electrode SEI interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrode SEI on cracks interfacial current density [A.m-2]": {
+              "variable_name": "Positive electrode SEI on cracks interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrode SEI on cracks volumetric interfacial current density [A.m-3]": {
+              "variable_name": "Positive electrode SEI on cracks volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrode SEI volumetric interfacial current density [A.m-3]": {
+              "variable_name": "Positive electrode SEI volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrode lithium plating interfacial current density [A.m-2]": {
+              "variable_name": "Positive electrode lithium plating interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrode lithium plating reaction overpotential [V]": {
+              "variable_name": "Positive electrode lithium plating reaction overpotential [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrode lithium plating volumetric interfacial current density [A.m-3]": {
+              "variable_name": "Positive electrode lithium plating volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrode ohmic losses [V]": {
+              "variable_name": "Positive electrode ohmic losses [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrode reaction overpotential [V]": {
+              "variable_name": "Positive electrode reaction overpotential [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrolyte concentration [Molar]": {
+              "variable_name": "Positive electrolyte concentration [Molar]",
+              "units": "Molar",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrolyte concentration [mol.m-3]": {
+              "variable_name": "Positive electrolyte concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrolyte potential [V]": {
+              "variable_name": "Positive electrolyte potential [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive electrolyte transport efficiency": {
+              "variable_name": "Positive electrolyte transport efficiency",
+              "units": null,
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive lithium plating concentration [mol.m-3]": {
+              "variable_name": "Positive lithium plating concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive lithium plating thickness [m]": {
+              "variable_name": "Positive lithium plating thickness [m]",
+              "units": "m",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive particle concentration overpotential [V]": {
+              "variable_name": "Positive particle concentration overpotential [V]",
+              "units": "V",
+              "initial": 0.021027890574929486,
+              "final": 0.02078087174516874,
+              "delta": -0.00024701882976074785,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Resistance [Ohm]": {
+              "variable_name": "Resistance [Ohm]",
+              "units": "Ohm",
+              "initial": 4.105511271312566,
+              "final": 4.10680463515825,
+              "delta": 0.0012933638456837926,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Separator electrolyte concentration [Molar]": {
+              "variable_name": "Separator electrolyte concentration [Molar]",
+              "units": "Molar",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Separator electrolyte concentration [mol.m-3]": {
+              "variable_name": "Separator electrolyte concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Separator electrolyte potential [V]": {
+              "variable_name": "Separator electrolyte potential [V]",
+              "units": "V",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Separator electrolyte transport efficiency": {
+              "variable_name": "Separator electrolyte transport efficiency",
+              "units": null,
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Sum of electrolyte reaction source terms [A.m-3]": {
+              "variable_name": "Sum of electrolyte reaction source terms [A.m-3]",
+              "units": "A.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Sum of negative electrode electrolyte reaction source terms [A.m-3]": {
+              "variable_name": "Sum of negative electrode electrolyte reaction source terms [A.m-3]",
+              "units": "A.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Sum of positive electrode electrolyte reaction source terms [A.m-3]": {
+              "variable_name": "Sum of positive electrode electrolyte reaction source terms [A.m-3]",
+              "units": "A.m-3",
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Sum of x-averaged negative electrode electrolyte reaction source terms [A.m-3]": {
+              "variable_name": "Sum of x-averaged negative electrode electrolyte reaction source terms [A.m-3]",
+              "units": "A.m-3",
+              "initial": -114285.19183846153,
+              "final": -114285.19183857374,
+              "delta": -1.122098183259368e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Sum of x-averaged positive electrode electrolyte reaction source terms [A.m-3]": {
+              "variable_name": "Sum of x-averaged positive electrode electrolyte reaction source terms [A.m-3]",
+              "units": "A.m-3",
+              "initial": 128797.59715129374,
+              "final": 128797.5972010286,
+              "delta": 4.973486647941172e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Total lithium in electrolyte [mol]": {
+              "variable_name": "Total lithium in electrolyte [mol]",
+              "units": "mol",
+              "initial": 0.005367718199999699,
+              "final": 0.00536771819999972,
+              "delta": 2.168404344971009e-17,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Total lithium lost from electrolyte [mol]": {
+              "variable_name": "Total lithium lost from electrolyte [mol]",
+              "units": "mol",
+              "initial": 3.0270924655795284e-16,
+              "final": 2.8102520310824275e-16,
+              "delta": -2.168404344971009e-17,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged Ohmic heating [W.m-3]": {
+              "variable_name": "Volume-averaged Ohmic heating [W.m-3]",
+              "units": "W.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged negative SEI concentration [mol.m-3]": {
+              "variable_name": "Volume-averaged negative SEI concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged negative SEI on cracks concentration [mol.m-3]": {
+              "variable_name": "Volume-averaged negative SEI on cracks concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged negative SEI on cracks thickness [m]": {
+              "variable_name": "Volume-averaged negative SEI on cracks thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged negative SEI thickness [m]": {
+              "variable_name": "Volume-averaged negative SEI thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged negative lithium plating concentration [mol.m-3]": {
+              "variable_name": "Volume-averaged negative lithium plating concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged negative lithium plating thickness [m]": {
+              "variable_name": "Volume-averaged negative lithium plating thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged positive SEI concentration [mol.m-3]": {
+              "variable_name": "Volume-averaged positive SEI concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged positive SEI on cracks concentration [mol.m-3]": {
+              "variable_name": "Volume-averaged positive SEI on cracks concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged positive SEI on cracks thickness [m]": {
+              "variable_name": "Volume-averaged positive SEI on cracks thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged positive SEI thickness [m]": {
+              "variable_name": "Volume-averaged positive SEI thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged positive lithium plating concentration [mol.m-3]": {
+              "variable_name": "Volume-averaged positive lithium plating concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Volume-averaged positive lithium plating thickness [m]": {
+              "variable_name": "Volume-averaged positive lithium plating thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged Ohmic heating [W.m-3]": {
+              "variable_name": "X-averaged Ohmic heating [W.m-3]",
+              "units": "W.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged SEI film overpotential [V]": {
+              "variable_name": "X-averaged SEI film overpotential [V]",
+              "units": "V",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged battery concentration overpotential [V]": {
+              "variable_name": "X-averaged battery concentration overpotential [V]",
+              "units": "V",
+              "initial": 0.006154876705654332,
+              "final": 0.006155228503762236,
+              "delta": 3.5179810790441496e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged battery electrolyte ohmic losses [V]": {
+              "variable_name": "X-averaged battery electrolyte ohmic losses [V]",
+              "units": "V",
+              "initial": 0.0038827458342573073,
+              "final": 0.003882958616966632,
+              "delta": 2.1278270932473947e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged battery negative reaction overpotential [V]": {
+              "variable_name": "X-averaged battery negative reaction overpotential [V]",
+              "units": "V",
+              "initial": -0.02582000856892233,
+              "final": -0.02586472349002976,
+              "delta": -4.4714921107427696e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged battery negative solid phase ohmic losses [V]": {
+              "variable_name": "X-averaged battery negative solid phase ohmic losses [V]",
+              "units": "V",
+              "initial": -1.3318163799477226e-06,
+              "final": -1.3315785066390174e-06,
+              "delta": 2.378733087052549e-10,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged battery positive reaction overpotential [V]": {
+              "variable_name": "X-averaged battery positive reaction overpotential [V]",
+              "units": "V",
+              "initial": 0.002543313446625284,
+              "final": 0.0025447388753647715,
+              "delta": 1.4254287394876997e-06,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged battery positive solid phase ohmic losses [V]": {
+              "variable_name": "X-averaged battery positive solid phase ohmic losses [V]",
+              "units": "V",
+              "initial": 0.0013625508429901956,
+              "final": 0.0013627912402434106,
+              "delta": 2.403972532150078e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged battery reaction overpotential [V]": {
+              "variable_name": "X-averaged battery reaction overpotential [V]",
+              "units": "V",
+              "initial": 0.028363322015547615,
+              "final": 0.02840946236539453,
+              "delta": 4.6140349846915396e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged battery solid phase ohmic losses [V]": {
+              "variable_name": "X-averaged battery solid phase ohmic losses [V]",
+              "units": "V",
+              "initial": 0.0013638826593701432,
+              "final": 0.0013641228187500497,
+              "delta": 2.4015937990650056e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged concentration overpotential [V]": {
+              "variable_name": "X-averaged concentration overpotential [V]",
+              "units": "V",
+              "initial": 0.006154876705654332,
+              "final": 0.006155228503762236,
+              "delta": 3.5179810790441496e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged electrolyte concentration [Molar]": {
+              "variable_name": "X-averaged electrolyte concentration [Molar]",
+              "units": "Molar",
+              "initial": 1.0362298623729662,
+              "final": 1.0362298623729698,
+              "delta": 3.552713678800501e-15,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged electrolyte concentration [mol.m-3]": {
+              "variable_name": "X-averaged electrolyte concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 1036.2298623729662,
+              "final": 1036.2298623729698,
+              "delta": 3.637978807091713e-12,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged electrolyte ohmic losses [V]": {
+              "variable_name": "X-averaged electrolyte ohmic losses [V]",
+              "units": "V",
+              "initial": 0.0038827458342573073,
+              "final": 0.003882958616966632,
+              "delta": 2.1278270932473947e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged electrolyte overpotential [V]": {
+              "variable_name": "X-averaged electrolyte overpotential [V]",
+              "units": "V",
+              "initial": 0.01003762253991164,
+              "final": 0.010038187120728868,
+              "delta": 5.645808172291544e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged electrolyte potential [V]": {
+              "variable_name": "X-averaged electrolyte potential [V]",
+              "units": "V",
+              "initial": -0.06140990305280783,
+              "final": -0.061362719981739554,
+              "delta": 4.718307106827552e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative SEI concentration [mol.m-3]": {
+              "variable_name": "X-averaged negative SEI concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative SEI on cracks concentration [mol.m-3]": {
+              "variable_name": "X-averaged negative SEI on cracks concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative SEI on cracks thickness [m]": {
+              "variable_name": "X-averaged negative SEI on cracks thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative SEI thickness [m]": {
+              "variable_name": "X-averaged negative SEI thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode SEI film overpotential [V]": {
+              "variable_name": "X-averaged negative electrode SEI film overpotential [V]",
+              "units": "V",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode SEI interfacial current density [A.m-2]": {
+              "variable_name": "X-averaged negative electrode SEI interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode SEI on cracks interfacial current density [A.m-2]": {
+              "variable_name": "X-averaged negative electrode SEI on cracks interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode SEI on cracks volumetric interfacial current density [A.m-3]": {
+              "variable_name": "X-averaged negative electrode SEI on cracks volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode SEI volumetric interfacial current density [A.m-3]": {
+              "variable_name": "X-averaged negative electrode SEI volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode lithium plating interfacial current density [A.m-2]": {
+              "variable_name": "X-averaged negative electrode lithium plating interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode lithium plating reaction overpotential [V]": {
+              "variable_name": "X-averaged negative electrode lithium plating reaction overpotential [V]",
+              "units": "V",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode lithium plating volumetric interfacial current density [A.m-3]": {
+              "variable_name": "X-averaged negative electrode lithium plating volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode ohmic losses [V]": {
+              "variable_name": "X-averaged negative electrode ohmic losses [V]",
+              "units": "V",
+              "initial": -1.3318163799477226e-06,
+              "final": -1.3315785066390174e-06,
+              "delta": 2.378733087052549e-10,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode reaction overpotential [V]": {
+              "variable_name": "X-averaged negative electrode reaction overpotential [V]",
+              "units": "V",
+              "initial": -0.02582000856892233,
+              "final": -0.02586472349002976,
+              "delta": -4.4714921107427696e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode resistance [Ohm.m2]": {
+              "variable_name": "X-averaged negative electrode resistance [Ohm.m2]",
+              "units": "Ohm.m2",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrolyte concentration [Molar]": {
+              "variable_name": "X-averaged negative electrolyte concentration [Molar]",
+              "units": "Molar",
+              "initial": 0.9121881090344516,
+              "final": 0.9121820140674235,
+              "delta": -6.094967028080767e-06,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrolyte concentration [mol.m-3]": {
+              "variable_name": "X-averaged negative electrolyte concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 912.1881090344517,
+              "final": 912.1820140674233,
+              "delta": -0.0060949670283889645,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrolyte potential [V]": {
+              "variable_name": "X-averaged negative electrolyte potential [V]",
+              "units": "V",
+              "initial": -0.06622602753785084,
+              "final": -0.06617918812293151,
+              "delta": 4.683941491932797e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrolyte transport efficiency": {
+              "variable_name": "X-averaged negative electrolyte transport efficiency",
+              "units": null,
+              "initial": 0.125,
+              "final": 0.125,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative lithium plating concentration [mol.m-3]": {
+              "variable_name": "X-averaged negative lithium plating concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative lithium plating thickness [m]": {
+              "variable_name": "X-averaged negative lithium plating thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive SEI concentration [mol.m-3]": {
+              "variable_name": "X-averaged positive SEI concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive SEI on cracks concentration [mol.m-3]": {
+              "variable_name": "X-averaged positive SEI on cracks concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive SEI on cracks thickness [m]": {
+              "variable_name": "X-averaged positive SEI on cracks thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive SEI thickness [m]": {
+              "variable_name": "X-averaged positive SEI thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode SEI film overpotential [V]": {
+              "variable_name": "X-averaged positive electrode SEI film overpotential [V]",
+              "units": "V",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode SEI interfacial current density [A.m-2]": {
+              "variable_name": "X-averaged positive electrode SEI interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode SEI on cracks interfacial current density [A.m-2]": {
+              "variable_name": "X-averaged positive electrode SEI on cracks interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode SEI on cracks volumetric interfacial current density [A.m-3]": {
+              "variable_name": "X-averaged positive electrode SEI on cracks volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode SEI volumetric interfacial current density [A.m-3]": {
+              "variable_name": "X-averaged positive electrode SEI volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode lithium plating interfacial current density [A.m-2]": {
+              "variable_name": "X-averaged positive electrode lithium plating interfacial current density [A.m-2]",
+              "units": "A.m-2",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode lithium plating reaction overpotential [V]": {
+              "variable_name": "X-averaged positive electrode lithium plating reaction overpotential [V]",
+              "units": "V",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode lithium plating volumetric interfacial current density [A.m-3]": {
+              "variable_name": "X-averaged positive electrode lithium plating volumetric interfacial current density [A.m-3]",
+              "units": "A.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode ohmic losses [V]": {
+              "variable_name": "X-averaged positive electrode ohmic losses [V]",
+              "units": "V",
+              "initial": 0.0013625508429901956,
+              "final": 0.0013627912402434106,
+              "delta": 2.403972532150078e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode reaction overpotential [V]": {
+              "variable_name": "X-averaged positive electrode reaction overpotential [V]",
+              "units": "V",
+              "initial": 0.002543313446625284,
+              "final": 0.0025447388753647715,
+              "delta": 1.4254287394876997e-06,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode resistance [Ohm.m2]": {
+              "variable_name": "X-averaged positive electrode resistance [Ohm.m2]",
+              "units": "Ohm.m2",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrolyte concentration [Molar]": {
+              "variable_name": "X-averaged positive electrolyte concentration [Molar]",
+              "units": "Molar",
+              "initial": 1.072475547600496,
+              "final": 1.0724773086725736,
+              "delta": 1.7610720777216926e-06,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrolyte concentration [mol.m-3]": {
+              "variable_name": "X-averaged positive electrolyte concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 1072.475547600496,
+              "final": 1072.4773086725736,
+              "delta": 0.0017610720776701783,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrolyte potential [V]": {
+              "variable_name": "X-averaged positive electrolyte potential [V]",
+              "units": "V",
+              "initial": -0.0561884049979392,
+              "final": -0.056141001002202644,
+              "delta": 4.7403995736557125e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrolyte transport efficiency": {
+              "variable_name": "X-averaged positive electrolyte transport efficiency",
+              "units": null,
+              "initial": 0.1938952681217363,
+              "final": 0.1938952681217363,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive lithium plating concentration [mol.m-3]": {
+              "variable_name": "X-averaged positive lithium plating concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive lithium plating thickness [m]": {
+              "variable_name": "X-averaged positive lithium plating thickness [m]",
+              "units": "m",
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged reaction overpotential [V]": {
+              "variable_name": "X-averaged reaction overpotential [V]",
+              "units": "V",
+              "initial": 0.028363322015547615,
+              "final": 0.02840946236539453,
+              "delta": 4.6140349846915396e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged separator electrolyte concentration [Molar]": {
+              "variable_name": "X-averaged separator electrolyte concentration [Molar]",
+              "units": "Molar",
+              "initial": 1.0061839643675663,
+              "final": 1.0061990746311202,
+              "delta": 1.5110263553941294e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged separator electrolyte concentration [mol.m-3]": {
+              "variable_name": "X-averaged separator electrolyte concentration [mol.m-3]",
+              "units": "mol.m-3",
+              "initial": 1006.1839643675663,
+              "final": 1006.1990746311202,
+              "delta": 0.015110263553879122,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged separator electrolyte potential [V]": {
+              "variable_name": "X-averaged separator electrolyte potential [V]",
+              "units": "V",
+              "initial": -0.06011085695467487,
+              "final": -0.06006262575035908,
+              "delta": 4.8231204315789256e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged separator electrolyte transport efficiency": {
+              "variable_name": "X-averaged separator electrolyte transport efficiency",
+              "units": null,
+              "initial": 0.32221576621884906,
+              "final": 0.32221576621884906,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged solid phase ohmic losses [V]": {
+              "variable_name": "X-averaged solid phase ohmic losses [V]",
+              "units": "V",
+              "initial": 0.0013638826593701432,
+              "final": 0.0013641228187500497,
+              "delta": 2.4015937990650056e-07,
+              "available": true,
+              "unavailable_reason": null
+            }
+          },
+          "unavailable_reason": null,
+          "available_count": 113,
+          "unavailable_count": 61
+        }
+      }
+    },
+    "cell_a_r_initial_mohm": 4105.511271312566,
+    "cell_a_r_final_mohm": 4106.80463515825,
+    "cell_a_r_source_variable": "Resistance [Ohm]",
+    "cell_a_r_unavailable_reason": null,
+    "cell_b_r_initial_mohm": 4105.511271312566,
+    "cell_b_r_final_mohm": 4106.80463515825,
+    "cell_b_r_source_variable": "Resistance [Ohm]",
+    "cell_b_r_unavailable_reason": null,
+    "reporting_columns": [
+      "cycle_index",
+      "direction",
+      "throughput_pack_ah",
+      "fcc_estimate_pack_ah",
+      "fcc_estimate_source",
+      "soh_pack_pct",
+      "soh_estimate_source",
+      "termination_reason"
+    ],
+    "state_carry_over_transitions": [],
+    "full_cycle_degradation_trace": [
+      {
+        "full_cycle": 1,
+        "lli_pct": -1.6299850358336698e-11,
+        "lli_pct_unavailable_reason": null,
+        "lam_ne_pct": 2.842170943040401e-14,
+        "lam_ne_pct_unavailable_reason": null,
+        "lam_pe_pct": 0.0,
+        "lam_pe_pct_unavailable_reason": null,
+        "sei_capacity_loss_ah": 0.0,
+        "sei_capacity_loss_ah_unavailable_reason": null,
+        "resistance_ohm": 4.10680463515825,
+        "resistance_ohm_unavailable_reason": null,
+        "throughput_capacity_ah": 6.76666666666643,
+        "throughput_capacity_ah_unavailable_reason": null
+      }
+    ],
+    "degradation_trend_summary": {
+      "lli_pct": {
+        "initial_value": -1.6299850358336698e-11,
+        "final_value": -1.6299850358336698e-11,
+        "absolute_delta": 0.0,
+        "percent_delta": -0.0,
+        "monotonic": true,
+        "monotonic_direction": "constant",
+        "max_cycle_to_cycle_delta": 0.0,
+        "min_cycle_to_cycle_delta": 0.0,
+        "unavailable_count": 0,
+        "unavailable_reasons": []
+      },
+      "lam_ne_pct": {
+        "initial_value": 2.842170943040401e-14,
+        "final_value": 2.842170943040401e-14,
+        "absolute_delta": 0.0,
+        "percent_delta": null,
+        "monotonic": true,
+        "monotonic_direction": "constant",
+        "max_cycle_to_cycle_delta": 0.0,
+        "min_cycle_to_cycle_delta": 0.0,
+        "unavailable_count": 0,
+        "unavailable_reasons": []
+      },
+      "lam_pe_pct": {
+        "initial_value": 0.0,
+        "final_value": 0.0,
+        "absolute_delta": 0.0,
+        "percent_delta": null,
+        "monotonic": true,
+        "monotonic_direction": "constant",
+        "max_cycle_to_cycle_delta": 0.0,
+        "min_cycle_to_cycle_delta": 0.0,
+        "unavailable_count": 0,
+        "unavailable_reasons": []
+      },
+      "sei_capacity_loss_ah": {
+        "initial_value": 0.0,
+        "final_value": 0.0,
+        "absolute_delta": 0.0,
+        "percent_delta": null,
+        "monotonic": true,
+        "monotonic_direction": "constant",
+        "max_cycle_to_cycle_delta": 0.0,
+        "min_cycle_to_cycle_delta": 0.0,
+        "unavailable_count": 0,
+        "unavailable_reasons": []
+      },
+      "resistance_ohm": {
+        "initial_value": 4.10680463515825,
+        "final_value": 4.10680463515825,
+        "absolute_delta": 0.0,
+        "percent_delta": 0.0,
+        "monotonic": true,
+        "monotonic_direction": "constant",
+        "max_cycle_to_cycle_delta": 0.0,
+        "min_cycle_to_cycle_delta": 0.0,
+        "unavailable_count": 0,
+        "unavailable_reasons": []
+      },
+      "throughput_capacity_ah": {
+        "initial_value": 6.76666666666643,
+        "final_value": 6.76666666666643,
+        "absolute_delta": 0.0,
+        "percent_delta": 0.0,
+        "monotonic": true,
+        "monotonic_direction": "constant",
+        "max_cycle_to_cycle_delta": 0.0,
+        "min_cycle_to_cycle_delta": 0.0,
+        "unavailable_count": 0,
+        "unavailable_reasons": []
+      }
+    },
+    "degradation_trend_warnings": [
+      "throughput_capacity_ah does not increase across full cycles.",
+      "resistance_ohm is effectively flat across full cycles.",
+      "LLI/LAM/SEI variables change only at machine-precision scale; this suggests weak aging signal or variable-selection limits."
+    ]
+  },
+  "cycle_rows": [
+    {
+      "cycle_index": 1,
+      "direction": "Discharge",
+      "time_start_s": 30.0,
+      "time_end_s": 14130.0,
+      "duration_s": 14100.0,
+      "start_soc_a_pct": 94.83333333333333,
+      "end_soc_a_pct": 19.8333333333361,
+      "delta_soc_a_pct": -74.99999999999723,
+      "start_soc_b_pct": 94.83333333333333,
+      "end_soc_b_pct": 19.8333333333361,
+      "delta_soc_b_pct": -74.99999999999723,
+      "throughput_a_ah": 3.7499999999998614,
+      "throughput_b_ah": 3.7499999999998614,
+      "throughput_pack_ah": 7.499999999999723,
+      "fcc_estimate_a_ah": 5.0,
+      "fcc_estimate_b_ah": 5.0,
+      "fcc_estimate_pack_ah": 10.0,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 100.0,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 3.5007966095059535,
+      "end_vb_v": 3.5007966095059535,
+      "termination_reason": "Cycle 1 (Discharge): Discharge end: at least one cell reached lower SOC bound (20.0%)",
+      "cell_a_get_resistance_ohm": 0.03801666666666639,
+      "cell_b_get_resistance_ohm": 0.03801666666666639,
+      "pack_get_resistance_ohm": 0.03801666666666639,
+      "cell_a_get_resistance_change_pct": 0.0,
+      "cell_b_get_resistance_change_pct": 0.0,
+      "pack_get_resistance_change_pct": 0.0,
+      "cell_a_get_effective_resistance_ohm": 0.027115463448712518,
+      "cell_b_get_effective_resistance_ohm": 0.027115463448712518,
+      "pack_get_effective_resistance_ohm": 0.027115463448712518,
+      "cell_a_get_effective_resistance_change_pct": 0.0,
+      "cell_b_get_effective_resistance_change_pct": 0.0,
+      "pack_get_effective_resistance_change_pct": 0.0
+    },
+    {
+      "cycle_index": 2,
+      "direction": "Charge",
+      "time_start_s": 14160.0,
+      "time_end_s": 24960.0,
+      "duration_s": 10800.0,
+      "start_soc_a_pct": 20.000000000002785,
+      "end_soc_a_pct": 80.00000000000077,
+      "delta_soc_a_pct": 59.99999999999798,
+      "start_soc_b_pct": 20.000000000002785,
+      "end_soc_b_pct": 80.00000000000077,
+      "delta_soc_b_pct": 59.99999999999798,
+      "throughput_a_ah": 2.9999999999998987,
+      "throughput_b_ah": 2.9999999999998987,
+      "throughput_pack_ah": 5.9999999999997975,
+      "fcc_estimate_a_ah": 5.0,
+      "fcc_estimate_b_ah": 5.0,
+      "fcc_estimate_pack_ah": 10.0,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 100.0,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 4.10680463515825,
+      "end_vb_v": 4.10680463515825,
+      "termination_reason": "Cycle 2 (Charge): Charge end: at least one cell reached upper SOC bound (80.0%)",
+      "cell_a_get_resistance_ohm": 0.031999999999999924,
+      "cell_b_get_resistance_ohm": 0.031999999999999924,
+      "pack_get_resistance_ohm": 0.031999999999999924,
+      "cell_a_get_resistance_change_pct": -15.826391933362155,
+      "cell_b_get_resistance_change_pct": -15.826391933362155,
+      "pack_get_resistance_change_pct": -15.826391933362155,
+      "cell_a_get_effective_resistance_ohm": 0.02714284410011203,
+      "cell_b_get_effective_resistance_ohm": 0.02714284410011203,
+      "pack_get_effective_resistance_ohm": 0.02714284410011203,
+      "cell_a_get_effective_resistance_change_pct": 0.10097799527306717,
+      "cell_b_get_effective_resistance_change_pct": 0.10097799527306717,
+      "pack_get_effective_resistance_change_pct": 0.10097799527306717
+    }
+  ]
+}

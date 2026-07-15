@@ -1,0 +1,845 @@
+{
+  "pybamm_model": {
+    "class": "PyBaMMCellModel",
+    "parameter_set": "Chen2020",
+    "degradation_options": {
+      "SEI": [
+        "reaction limited",
+        "none"
+      ],
+      "loss of active material": "reaction-driven"
+    },
+    "parameter_overrides": {
+      "SEI kinetic rate constant [m.s-1]": 1e-10,
+      "Negative electrode reaction-driven LAM factor [m3.mol-1]": 1e-06,
+      "Positive electrode reaction-driven LAM factor [m3.mol-1]": 1e-06
+    }
+  },
+  "run": {
+    "requested_cycles": 4,
+    "completed_cycles": 8,
+    "stop_reason": "4/4 full cycles completed (8/8 events). Last: Charge end: at least one cell reached upper SOC bound (90.0%)",
+    "runtime_wall_s": 12.237343770015286,
+    "cycle_summary_count": 8,
+    "aging_artifacts": {
+      "output_dir": "scripts/output/aging_cycle_summary_20260706_110725",
+      "cycle_summary_csv": "scripts/output/aging_cycle_summary_20260706_110725/cycle_summary.csv",
+      "aging_summary_json": "scripts/output/aging_cycle_summary_20260706_110725/aging_summary.json"
+    },
+    "aging_summary": {
+      "cycle_count": 8,
+      "fcc_tracking_available": true,
+      "soh_tracking_available": true,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_estimate_source": "nominal_derived",
+      "physical_soh_tracking_available": false,
+      "physical_soh_note": "FCC/SOH fields remain nominal-derived placeholders and are not physical degradation SOH.",
+      "fcc_pack_stats": {
+        "count": 8,
+        "min": 5.7,
+        "max": 5.7,
+        "span": 0.0,
+        "mean": 5.700000000000001
+      },
+      "soh_pack_stats": {
+        "count": 8,
+        "min": 100.0,
+        "max": 100.0,
+        "span": 0.0,
+        "mean": 100.0
+      },
+      "degradation_diagnostics": {
+        "selected_variables": [
+          "Discharge capacity [A.h]",
+          "Throughput capacity [A.h]",
+          "Negative electrode capacity [A.h]",
+          "Positive electrode capacity [A.h]",
+          "Total lithium capacity [A.h]",
+          "LLI [%]",
+          "Loss of lithium inventory [%]",
+          "Loss of lithium inventory, including electrolyte [%]",
+          "LAM_ne [%]",
+          "LAM_pe [%]",
+          "Loss of active material in negative electrode [%]",
+          "Loss of active material in positive electrode [%]",
+          "Loss of capacity to negative SEI [A.h]",
+          "Negative SEI thickness [m]",
+          "Positive SEI thickness [m]",
+          "Negative electrode SEI interfacial current density [A.m-2]",
+          "Resistance [Ohm]",
+          "Local ECM resistance [Ohm]",
+          "X-averaged negative electrode resistance [Ohm.m2]",
+          "X-averaged positive electrode resistance [Ohm.m2]"
+        ],
+        "cells": {
+          "cell_a": {
+            "variables": {
+              "Discharge capacity [A.h]": {
+                "initial": 0.27436461097728726,
+                "final": 0.26349951261033233,
+                "delta": -0.010865098366954928,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Throughput capacity [A.h]": {
+                "initial": 17.636936647628044,
+                "final": 17.647801745994993,
+                "delta": 0.010865098366949155,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Negative electrode capacity [A.h]": {
+                "initial": 5.827615068709299,
+                "final": 5.827615068709299,
+                "delta": 0.0,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Positive electrode capacity [A.h]": {
+                "initial": 8.73231852061247,
+                "final": 8.73231852061247,
+                "delta": 0.0,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Total lithium capacity [A.h]": {
+                "initial": 7.754323494557728,
+                "final": 7.754323494557739,
+                "delta": 1.0658141036401503e-14,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "LLI [%]": {
+                "initial": 0.003301863974115804,
+                "final": 0.0033018639740873823,
+                "delta": -2.842170943040401e-14,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Loss of lithium inventory [%]": {
+                "initial": 0.003301863974115804,
+                "final": 0.0033018639740873823,
+                "delta": -2.842170943040401e-14,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Loss of lithium inventory, including electrolyte [%]": {
+                "initial": 0.0032406078249067605,
+                "final": 0.0032406078248072845,
+                "delta": -9.947598300641403e-14,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "LAM_ne [%]": {
+                "initial": 2.842170943040401e-14,
+                "final": 2.842170943040401e-14,
+                "delta": 0.0,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "LAM_pe [%]": {
+                "initial": 0.0,
+                "final": 0.0,
+                "delta": 0.0,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Loss of active material in negative electrode [%]": {
+                "initial": 2.842170943040401e-14,
+                "final": 2.842170943040401e-14,
+                "delta": 0.0,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Loss of active material in positive electrode [%]": {
+                "initial": 0.0,
+                "final": 0.0,
+                "delta": 0.0,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Loss of capacity to negative SEI [A.h]": {
+                "initial": 0.0,
+                "final": 0.0,
+                "delta": 0.0,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Negative SEI thickness [m]": {
+                "initial": null,
+                "final": null,
+                "delta": null,
+                "available": false,
+                "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+              },
+              "Positive SEI thickness [m]": {
+                "initial": null,
+                "final": null,
+                "delta": null,
+                "available": false,
+                "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+              },
+              "Negative electrode SEI interfacial current density [A.m-2]": {
+                "initial": null,
+                "final": null,
+                "delta": null,
+                "available": false,
+                "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+              },
+              "Resistance [Ohm]": {
+                "initial": 6.355466827068246,
+                "final": 6.37174596781803,
+                "delta": 0.016279140749784204,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Local ECM resistance [Ohm]": {
+                "initial": -0.04797741079487407,
+                "final": -0.061821196795549156,
+                "delta": -0.013843786000675089,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "X-averaged negative electrode resistance [Ohm.m2]": {
+                "initial": 0.0,
+                "final": 0.0,
+                "delta": 0.0,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "X-averaged positive electrode resistance [Ohm.m2]": {
+                "initial": 0.0,
+                "final": 0.0,
+                "delta": 0.0,
+                "available": true,
+                "unavailable_reason": null
+              }
+            },
+            "available_count": 17,
+            "unavailable_count": 3,
+            "available_variables": [
+              "Discharge capacity [A.h]",
+              "Throughput capacity [A.h]",
+              "Negative electrode capacity [A.h]",
+              "Positive electrode capacity [A.h]",
+              "Total lithium capacity [A.h]",
+              "LLI [%]",
+              "Loss of lithium inventory [%]",
+              "Loss of lithium inventory, including electrolyte [%]",
+              "LAM_ne [%]",
+              "LAM_pe [%]",
+              "Loss of active material in negative electrode [%]",
+              "Loss of active material in positive electrode [%]",
+              "Loss of capacity to negative SEI [A.h]",
+              "Resistance [Ohm]",
+              "Local ECM resistance [Ohm]",
+              "X-averaged negative electrode resistance [Ohm.m2]",
+              "X-averaged positive electrode resistance [Ohm.m2]"
+            ],
+            "unavailable_variables": {
+              "Negative SEI thickness [m]": "Variable is not scalar-valued or cannot be converted to float",
+              "Positive SEI thickness [m]": "Variable is not scalar-valued or cannot be converted to float",
+              "Negative electrode SEI interfacial current density [A.m-2]": "Variable is not scalar-valued or cannot be converted to float"
+            }
+          },
+          "cell_b": {
+            "variables": {
+              "Discharge capacity [A.h]": {
+                "initial": 0.2752181235125269,
+                "final": 0.26438960755057406,
+                "delta": -0.010828515961952834,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Throughput capacity [A.h]": {
+                "initial": 17.41348061788192,
+                "final": 17.42430913384388,
+                "delta": 0.010828515961961216,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Negative electrode capacity [A.h]": {
+                "initial": 5.827615068709299,
+                "final": 5.827615068709299,
+                "delta": 0.0,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Positive electrode capacity [A.h]": {
+                "initial": 8.73231852061247,
+                "final": 8.73231852061247,
+                "delta": 0.0,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Total lithium capacity [A.h]": {
+                "initial": 7.754321531260898,
+                "final": 7.754321531260914,
+                "delta": 1.5987211554602254e-14,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "LLI [%]": {
+                "initial": 0.0033276604677041632,
+                "final": 0.0033276604675904764,
+                "delta": -1.1368683772161603e-13,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Loss of lithium inventory [%]": {
+                "initial": 0.0033276604677041632,
+                "final": 0.0033276604675904764,
+                "delta": -1.1368683772161603e-13,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Loss of lithium inventory, including electrolyte [%]": {
+                "initial": 0.0032659257422125165,
+                "final": 0.003265925742070408,
+                "delta": -1.4210854715202004e-13,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "LAM_ne [%]": {
+                "initial": 2.842170943040401e-14,
+                "final": 2.842170943040401e-14,
+                "delta": 0.0,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "LAM_pe [%]": {
+                "initial": 0.0,
+                "final": 0.0,
+                "delta": 0.0,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Loss of active material in negative electrode [%]": {
+                "initial": 2.842170943040401e-14,
+                "final": 2.842170943040401e-14,
+                "delta": 0.0,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Loss of active material in positive electrode [%]": {
+                "initial": 0.0,
+                "final": 0.0,
+                "delta": 0.0,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Loss of capacity to negative SEI [A.h]": {
+                "initial": 0.0,
+                "final": 0.0,
+                "delta": 0.0,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Negative SEI thickness [m]": {
+                "initial": null,
+                "final": null,
+                "delta": null,
+                "available": false,
+                "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+              },
+              "Positive SEI thickness [m]": {
+                "initial": null,
+                "final": null,
+                "delta": null,
+                "available": false,
+                "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+              },
+              "Negative electrode SEI interfacial current density [A.m-2]": {
+                "initial": null,
+                "final": null,
+                "delta": null,
+                "available": false,
+                "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+              },
+              "Resistance [Ohm]": {
+                "initial": 6.376537492278852,
+                "final": 6.392760057932882,
+                "delta": 0.016222565654029353,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "Local ECM resistance [Ohm]": {
+                "initial": -0.047924756805021625,
+                "final": -0.061724154592824966,
+                "delta": -0.013799397787803341,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "X-averaged negative electrode resistance [Ohm.m2]": {
+                "initial": 0.0,
+                "final": 0.0,
+                "delta": 0.0,
+                "available": true,
+                "unavailable_reason": null
+              },
+              "X-averaged positive electrode resistance [Ohm.m2]": {
+                "initial": 0.0,
+                "final": 0.0,
+                "delta": 0.0,
+                "available": true,
+                "unavailable_reason": null
+              }
+            },
+            "available_count": 17,
+            "unavailable_count": 3,
+            "available_variables": [
+              "Discharge capacity [A.h]",
+              "Throughput capacity [A.h]",
+              "Negative electrode capacity [A.h]",
+              "Positive electrode capacity [A.h]",
+              "Total lithium capacity [A.h]",
+              "LLI [%]",
+              "Loss of lithium inventory [%]",
+              "Loss of lithium inventory, including electrolyte [%]",
+              "LAM_ne [%]",
+              "LAM_pe [%]",
+              "Loss of active material in negative electrode [%]",
+              "Loss of active material in positive electrode [%]",
+              "Loss of capacity to negative SEI [A.h]",
+              "Resistance [Ohm]",
+              "Local ECM resistance [Ohm]",
+              "X-averaged negative electrode resistance [Ohm.m2]",
+              "X-averaged positive electrode resistance [Ohm.m2]"
+            ],
+            "unavailable_variables": {
+              "Negative SEI thickness [m]": "Variable is not scalar-valued or cannot be converted to float",
+              "Positive SEI thickness [m]": "Variable is not scalar-valued or cannot be converted to float",
+              "Negative electrode SEI interfacial current density [A.m-2]": "Variable is not scalar-valued or cannot be converted to float"
+            }
+          }
+        }
+      },
+      "cell_a_r_initial_mohm": 6355.466827068246,
+      "cell_a_r_final_mohm": 6371.74596781803,
+      "cell_a_r_source_variable": "Resistance [Ohm]",
+      "cell_a_r_unavailable_reason": null,
+      "cell_b_r_initial_mohm": 6376.537492278852,
+      "cell_b_r_final_mohm": 6392.760057932882,
+      "cell_b_r_source_variable": "Resistance [Ohm]",
+      "cell_b_r_unavailable_reason": null,
+      "reporting_columns": [
+        "cycle_index",
+        "direction",
+        "throughput_pack_ah",
+        "fcc_estimate_pack_ah",
+        "fcc_estimate_source",
+        "soh_pack_pct",
+        "soh_estimate_source",
+        "termination_reason"
+      ]
+    }
+  },
+  "degradation_snapshot": {
+    "cell_a": {
+      "lli_pct": 0.0033018639740873823,
+      "lam_ne_pct": 2.842170943040401e-14,
+      "lam_pe_pct": 0.0,
+      "sei_capacity_loss_ah": 0.0,
+      "plating_capacity_loss_ah": null,
+      "resistance_ohm": 6.37174596781803
+    },
+    "cell_b": {
+      "lli_pct": 0.0033276604675904764,
+      "lam_ne_pct": 2.842170943040401e-14,
+      "lam_pe_pct": 0.0,
+      "sei_capacity_loss_ah": 0.0,
+      "plating_capacity_loss_ah": null,
+      "resistance_ohm": 6.392760057932882
+    }
+  },
+  "checks": {
+    "fcc_changes_across_cycles": false,
+    "soh_changes_across_cycles": false,
+    "aging_summary_captures_cycle_count": true,
+    "runtime_stable_completed_all_cycles": true,
+    "diagnostics_has_lli_field": true,
+    "diagnostics_has_lam_field": true,
+    "diagnostics_has_sei_field": true,
+    "diagnostics_has_resistance_field": true,
+    "cell_a_resistance_summary_present": true,
+    "cell_b_resistance_summary_present": true,
+    "nominal_sources_explicit": true,
+    "physical_soh_marked_unavailable": true
+  },
+  "aging_summary_degradation_diagnostics": {
+    "selected_variables": [
+      "Discharge capacity [A.h]",
+      "Throughput capacity [A.h]",
+      "Negative electrode capacity [A.h]",
+      "Positive electrode capacity [A.h]",
+      "Total lithium capacity [A.h]",
+      "LLI [%]",
+      "Loss of lithium inventory [%]",
+      "Loss of lithium inventory, including electrolyte [%]",
+      "LAM_ne [%]",
+      "LAM_pe [%]",
+      "Loss of active material in negative electrode [%]",
+      "Loss of active material in positive electrode [%]",
+      "Loss of capacity to negative SEI [A.h]",
+      "Negative SEI thickness [m]",
+      "Positive SEI thickness [m]",
+      "Negative electrode SEI interfacial current density [A.m-2]",
+      "Resistance [Ohm]",
+      "Local ECM resistance [Ohm]",
+      "X-averaged negative electrode resistance [Ohm.m2]",
+      "X-averaged positive electrode resistance [Ohm.m2]"
+    ],
+    "cells": {
+      "cell_a": {
+        "variables": {
+          "Discharge capacity [A.h]": {
+            "initial": 0.27436461097728726,
+            "final": 0.26349951261033233,
+            "delta": -0.010865098366954928,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Throughput capacity [A.h]": {
+            "initial": 17.636936647628044,
+            "final": 17.647801745994993,
+            "delta": 0.010865098366949155,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Negative electrode capacity [A.h]": {
+            "initial": 5.827615068709299,
+            "final": 5.827615068709299,
+            "delta": 0.0,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Positive electrode capacity [A.h]": {
+            "initial": 8.73231852061247,
+            "final": 8.73231852061247,
+            "delta": 0.0,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Total lithium capacity [A.h]": {
+            "initial": 7.754323494557728,
+            "final": 7.754323494557739,
+            "delta": 1.0658141036401503e-14,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "LLI [%]": {
+            "initial": 0.003301863974115804,
+            "final": 0.0033018639740873823,
+            "delta": -2.842170943040401e-14,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Loss of lithium inventory [%]": {
+            "initial": 0.003301863974115804,
+            "final": 0.0033018639740873823,
+            "delta": -2.842170943040401e-14,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Loss of lithium inventory, including electrolyte [%]": {
+            "initial": 0.0032406078249067605,
+            "final": 0.0032406078248072845,
+            "delta": -9.947598300641403e-14,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "LAM_ne [%]": {
+            "initial": 2.842170943040401e-14,
+            "final": 2.842170943040401e-14,
+            "delta": 0.0,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "LAM_pe [%]": {
+            "initial": 0.0,
+            "final": 0.0,
+            "delta": 0.0,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Loss of active material in negative electrode [%]": {
+            "initial": 2.842170943040401e-14,
+            "final": 2.842170943040401e-14,
+            "delta": 0.0,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Loss of active material in positive electrode [%]": {
+            "initial": 0.0,
+            "final": 0.0,
+            "delta": 0.0,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Loss of capacity to negative SEI [A.h]": {
+            "initial": 0.0,
+            "final": 0.0,
+            "delta": 0.0,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Negative SEI thickness [m]": {
+            "initial": null,
+            "final": null,
+            "delta": null,
+            "available": false,
+            "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+          },
+          "Positive SEI thickness [m]": {
+            "initial": null,
+            "final": null,
+            "delta": null,
+            "available": false,
+            "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+          },
+          "Negative electrode SEI interfacial current density [A.m-2]": {
+            "initial": null,
+            "final": null,
+            "delta": null,
+            "available": false,
+            "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+          },
+          "Resistance [Ohm]": {
+            "initial": 6.355466827068246,
+            "final": 6.37174596781803,
+            "delta": 0.016279140749784204,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Local ECM resistance [Ohm]": {
+            "initial": -0.04797741079487407,
+            "final": -0.061821196795549156,
+            "delta": -0.013843786000675089,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "X-averaged negative electrode resistance [Ohm.m2]": {
+            "initial": 0.0,
+            "final": 0.0,
+            "delta": 0.0,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "X-averaged positive electrode resistance [Ohm.m2]": {
+            "initial": 0.0,
+            "final": 0.0,
+            "delta": 0.0,
+            "available": true,
+            "unavailable_reason": null
+          }
+        },
+        "available_count": 17,
+        "unavailable_count": 3,
+        "available_variables": [
+          "Discharge capacity [A.h]",
+          "Throughput capacity [A.h]",
+          "Negative electrode capacity [A.h]",
+          "Positive electrode capacity [A.h]",
+          "Total lithium capacity [A.h]",
+          "LLI [%]",
+          "Loss of lithium inventory [%]",
+          "Loss of lithium inventory, including electrolyte [%]",
+          "LAM_ne [%]",
+          "LAM_pe [%]",
+          "Loss of active material in negative electrode [%]",
+          "Loss of active material in positive electrode [%]",
+          "Loss of capacity to negative SEI [A.h]",
+          "Resistance [Ohm]",
+          "Local ECM resistance [Ohm]",
+          "X-averaged negative electrode resistance [Ohm.m2]",
+          "X-averaged positive electrode resistance [Ohm.m2]"
+        ],
+        "unavailable_variables": {
+          "Negative SEI thickness [m]": "Variable is not scalar-valued or cannot be converted to float",
+          "Positive SEI thickness [m]": "Variable is not scalar-valued or cannot be converted to float",
+          "Negative electrode SEI interfacial current density [A.m-2]": "Variable is not scalar-valued or cannot be converted to float"
+        }
+      },
+      "cell_b": {
+        "variables": {
+          "Discharge capacity [A.h]": {
+            "initial": 0.2752181235125269,
+            "final": 0.26438960755057406,
+            "delta": -0.010828515961952834,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Throughput capacity [A.h]": {
+            "initial": 17.41348061788192,
+            "final": 17.42430913384388,
+            "delta": 0.010828515961961216,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Negative electrode capacity [A.h]": {
+            "initial": 5.827615068709299,
+            "final": 5.827615068709299,
+            "delta": 0.0,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Positive electrode capacity [A.h]": {
+            "initial": 8.73231852061247,
+            "final": 8.73231852061247,
+            "delta": 0.0,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Total lithium capacity [A.h]": {
+            "initial": 7.754321531260898,
+            "final": 7.754321531260914,
+            "delta": 1.5987211554602254e-14,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "LLI [%]": {
+            "initial": 0.0033276604677041632,
+            "final": 0.0033276604675904764,
+            "delta": -1.1368683772161603e-13,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Loss of lithium inventory [%]": {
+            "initial": 0.0033276604677041632,
+            "final": 0.0033276604675904764,
+            "delta": -1.1368683772161603e-13,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Loss of lithium inventory, including electrolyte [%]": {
+            "initial": 0.0032659257422125165,
+            "final": 0.003265925742070408,
+            "delta": -1.4210854715202004e-13,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "LAM_ne [%]": {
+            "initial": 2.842170943040401e-14,
+            "final": 2.842170943040401e-14,
+            "delta": 0.0,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "LAM_pe [%]": {
+            "initial": 0.0,
+            "final": 0.0,
+            "delta": 0.0,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Loss of active material in negative electrode [%]": {
+            "initial": 2.842170943040401e-14,
+            "final": 2.842170943040401e-14,
+            "delta": 0.0,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Loss of active material in positive electrode [%]": {
+            "initial": 0.0,
+            "final": 0.0,
+            "delta": 0.0,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Loss of capacity to negative SEI [A.h]": {
+            "initial": 0.0,
+            "final": 0.0,
+            "delta": 0.0,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Negative SEI thickness [m]": {
+            "initial": null,
+            "final": null,
+            "delta": null,
+            "available": false,
+            "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+          },
+          "Positive SEI thickness [m]": {
+            "initial": null,
+            "final": null,
+            "delta": null,
+            "available": false,
+            "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+          },
+          "Negative electrode SEI interfacial current density [A.m-2]": {
+            "initial": null,
+            "final": null,
+            "delta": null,
+            "available": false,
+            "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+          },
+          "Resistance [Ohm]": {
+            "initial": 6.376537492278852,
+            "final": 6.392760057932882,
+            "delta": 0.016222565654029353,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "Local ECM resistance [Ohm]": {
+            "initial": -0.047924756805021625,
+            "final": -0.061724154592824966,
+            "delta": -0.013799397787803341,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "X-averaged negative electrode resistance [Ohm.m2]": {
+            "initial": 0.0,
+            "final": 0.0,
+            "delta": 0.0,
+            "available": true,
+            "unavailable_reason": null
+          },
+          "X-averaged positive electrode resistance [Ohm.m2]": {
+            "initial": 0.0,
+            "final": 0.0,
+            "delta": 0.0,
+            "available": true,
+            "unavailable_reason": null
+          }
+        },
+        "available_count": 17,
+        "unavailable_count": 3,
+        "available_variables": [
+          "Discharge capacity [A.h]",
+          "Throughput capacity [A.h]",
+          "Negative electrode capacity [A.h]",
+          "Positive electrode capacity [A.h]",
+          "Total lithium capacity [A.h]",
+          "LLI [%]",
+          "Loss of lithium inventory [%]",
+          "Loss of lithium inventory, including electrolyte [%]",
+          "LAM_ne [%]",
+          "LAM_pe [%]",
+          "Loss of active material in negative electrode [%]",
+          "Loss of active material in positive electrode [%]",
+          "Loss of capacity to negative SEI [A.h]",
+          "Resistance [Ohm]",
+          "Local ECM resistance [Ohm]",
+          "X-averaged negative electrode resistance [Ohm.m2]",
+          "X-averaged positive electrode resistance [Ohm.m2]"
+        ],
+        "unavailable_variables": {
+          "Negative SEI thickness [m]": "Variable is not scalar-valued or cannot be converted to float",
+          "Positive SEI thickness [m]": "Variable is not scalar-valued or cannot be converted to float",
+          "Negative electrode SEI interfacial current density [A.m-2]": "Variable is not scalar-valued or cannot be converted to float"
+        }
+      }
+    }
+  },
+  "aging_summary_resistance_fields": {
+    "cell_a_r_initial_mohm": 6355.466827068246,
+    "cell_a_r_final_mohm": 6371.74596781803,
+    "cell_a_r_source_variable": "Resistance [Ohm]",
+    "cell_a_r_unavailable_reason": null,
+    "cell_b_r_initial_mohm": 6376.537492278852,
+    "cell_b_r_final_mohm": 6392.760057932882,
+    "cell_b_r_source_variable": "Resistance [Ohm]",
+    "cell_b_r_unavailable_reason": null
+  }
+}

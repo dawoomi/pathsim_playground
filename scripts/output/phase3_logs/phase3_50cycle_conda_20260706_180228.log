@@ -1,0 +1,1555 @@
+18:02:32 - INFO - LOGGING (log: True)
+18:02:32 - INFO - BLOCKS (total: 2, dynamic: 0, static: 2, eventful: 0)
+18:02:32 - INFO - GRAPH (nodes: 2, edges: 1, alg. depth: 2, loop depth: 0, runtime: 0.027ms)
+18:02:32 - INFO - RESET (time: 0.0)
+
+[ParallelPackBlock.update] t=0.00s, SOC_A=99.0%, SOC_B=99.0%
+  Current-sharing source: Placeholder Resistance
+  r_a_total = 0.030100 Ohm (from cell_a.get_resistance())
+  r_b_total = 0.030100 Ohm (from cell_b.get_resistance())
+  Current sharing: i_a = i_pack * (0.030100 / 0.060200), i_b = i_pack * (0.030100 / 0.060200)
+[Stage3Policy] optional signals unavailable for 'linear_cccv': ['temperature_c', 'plating_risk_score', 'diffusion_estimator', 'anode_potential_v']
+[Stage3Policy] selected='linear_cccv' version=1.0.0
+[Cycle 1 Discharge] Cycle Start: SOC_A=99.000%, SOC_B=99.000%
+[Cycle 1 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 2 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 2] CV entry t=35580.0s V_avg=4.2000V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 2] Charge termination t=37380.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.190V, I_avg_abs=0.2077A) I_cell_avg_abs=0.2077A I_pack=-0.4154A
+[Cycle 2 Charge] Cycle End: SOC_A=91.742%, SOC_B=96.528%
+Cycle 1 End:
+    Loss of lithium inventory [%]: CellA=0.01473211757, CellB=0.01653503487
+    LAM_ne [%]: CellA=0.0006243772747, CellB=0.0007002260595
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.193161768, CellB=19.97457861
+    Loss of capacity to negative SEI [Ah]: CellA=0.001098189242, CellB=0.001231596274
+    Throughput capacity [Ah]: CellA=9.911775047, CellB=9.996468464
+    Cell A IDs: model id=277512389159376, simulation id=277512389150992, solution id=277512387427856
+    Cell B IDs: model id=277512388152464, simulation id=277512389126224, solution id=277512392410000
+Cycle 2 Start:
+    Loss of lithium inventory [%]: CellA=0.01473211757, CellB=0.01653503487
+    LAM_ne [%]: CellA=0.0006243772747, CellB=0.0007002260595
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.001098189242, CellB=0.001231596274
+    Throughput capacity [Ah]: CellA=9.911775047, CellB=9.996468464
+    Cell A IDs: model id=277512392337616, simulation id=277512399700112, solution id=277512398073744
+    Cell B IDs: model id=277512400250896, simulation id=277512391113616, solution id=277512396079760
+Carry-Over Check: Cycle 1 End -> Cycle 2 Start
+    Loss of lithium inventory [%]: CellA end/start=0.01473211757/0.01473211757 (delta=1.421085472e-14), CellB end/start=0.01653503487/0.01653503487 (delta=1.421085472e-14)
+    LAM_ne [%]: CellA end/start=0.0006243772747/0.0006243772747 (delta=0), CellB end/start=0.0007002260595/0.0007002260595 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.193161768/0 (delta=-4.193161768), CellB end/start=19.97457861/0 (delta=-19.97457861)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.001098189242/0.001098189242 (delta=5.377642776e-17), CellB end/start=0.001231596274/0.001231596274 (delta=5.377642776e-17)
+    Throughput capacity [Ah]: CellA end/start=9.911775047/9.911775047 (delta=0), CellB end/start=9.996468464/9.996468464 (delta=0)
+[Cycle 3 Discharge] Cycle Start: SOC_A=91.742%, SOC_B=96.528%
+[Cycle 3 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 4 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 4] CV entry t=71760.0s V_avg=4.1816V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 4] Charge termination t=73560.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.184V, I_avg_abs=0.3206A) I_cell_avg_abs=0.3206A I_pack=-0.6412A
+[Cycle 4 Charge] Cycle End: SOC_A=94.524%, SOC_B=90.892%
+Cycle 2 End:
+    Loss of lithium inventory [%]: CellA=0.03029959637, CellB=0.03120747643
+    LAM_ne [%]: CellA=0.001283924675, CellB=0.001322131106
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=12.93124373, CellB=4.174029411
+    Loss of capacity to negative SEI [Ah]: CellA=0.002258237644, CellB=0.002325437225
+    Throughput capacity [Ah]: CellA=19.68711954, CellB=19.54325929
+    Cell A IDs: model id=277512383969744, simulation id=277512383988432, solution id=277512381363344
+    Cell B IDs: model id=277512383079760, simulation id=277512383101328, solution id=277512379993808
+Cycle 3 Start:
+    Loss of lithium inventory [%]: CellA=0.03029959637, CellB=0.03120747643
+    LAM_ne [%]: CellA=0.001283924675, CellB=0.001322131106
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.002258237644, CellB=0.002325437225
+    Throughput capacity [Ah]: CellA=19.68711954, CellB=19.54325929
+    Cell A IDs: model id=277512379350288, simulation id=277512379272464, solution id=277512378354192
+    Cell B IDs: model id=277512384672528, simulation id=277512384669520, solution id=277512378360272
+Carry-Over Check: Cycle 2 End -> Cycle 3 Start
+    Loss of lithium inventory [%]: CellA end/start=0.03029959637/0.03029959637 (delta=2.842170943e-14), CellB end/start=0.03120747643/0.03120747643 (delta=-5.684341886e-14)
+    LAM_ne [%]: CellA end/start=0.001283924675/0.001283924675 (delta=0), CellB end/start=0.001322131106/0.001322131106 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=12.93124373/0 (delta=-12.93124373), CellB end/start=4.174029411/0 (delta=-4.174029411)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.002258237644/0.002258237644 (delta=5.724587471e-17), CellB end/start=0.002325437225/0.002325437225 (delta=5.898059818e-17)
+    Throughput capacity [Ah]: CellA end/start=19.68711954/19.68711954 (delta=0), CellB end/start=19.54325929/19.54325929 (delta=0)
+[Cycle 5 Discharge] Cycle Start: SOC_A=94.524%, SOC_B=90.892%
+[Cycle 5 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 6 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 6] CV entry t=108480.0s V_avg=4.1919V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 6] Charge termination t=110280.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.188V, I_avg_abs=0.2495A) I_cell_avg_abs=0.2495A I_pack=-0.4990A
+[Cycle 6 Charge] Cycle End: SOC_A=91.705%, SOC_B=95.620%
+Cycle 3 End:
+    Loss of lithium inventory [%]: CellA=0.04478072997, CellB=0.04720895274
+    LAM_ne [%]: CellA=0.001897753815, CellB=0.001999950175
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.177442509, CellB=16.63426089
+    Loss of capacity to negative SEI [Ah]: CellA=0.003337874243, CellB=0.003517622846
+    Throughput capacity [Ah]: CellA=29.4255646, CellB=29.35795227
+    Cell A IDs: model id=277512432009168, simulation id=277512392982736, solution id=277512400275728
+    Cell B IDs: model id=277512398683984, simulation id=277512398992784, solution id=277512400288336
+Cycle 4 Start:
+    Loss of lithium inventory [%]: CellA=0.04478072997, CellB=0.04720895274
+    LAM_ne [%]: CellA=0.001897753815, CellB=0.001999950175
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.003337874243, CellB=0.003517622846
+    Throughput capacity [Ah]: CellA=29.4255646, CellB=29.35795227
+    Cell A IDs: model id=277512394183632, simulation id=277512393677648, solution id=277512393684624
+    Cell B IDs: model id=277512384874064, simulation id=277512385212304, solution id=277512385189584
+Carry-Over Check: Cycle 3 End -> Cycle 4 Start
+    Loss of lithium inventory [%]: CellA end/start=0.04478072997/0.04478072997 (delta=0), CellB end/start=0.04720895274/0.04720895274 (delta=2.842170943e-14)
+    LAM_ne [%]: CellA end/start=0.001897753815/0.001897753815 (delta=0), CellB end/start=0.001999950175/0.001999950175 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.177442509/0 (delta=-4.177442509), CellB end/start=16.63426089/0 (delta=-16.63426089)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.003337874243/0.003337874243 (delta=5.03069808e-17), CellB end/start=0.003517622846/0.003517622846 (delta=5.204170428e-17)
+    Throughput capacity [Ah]: CellA end/start=29.4255646/29.4255646 (delta=0), CellB end/start=29.35795227/29.35795227 (delta=0)
+[Cycle 7 Discharge] Cycle Start: SOC_A=91.705%, SOC_B=95.620%
+[Cycle 7 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 8 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 8] CV entry t=144780.0s V_avg=4.1857V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 8] Charge termination t=146580.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2890A) I_cell_avg_abs=0.2890A I_pack=-0.5780A
+[Cycle 8 Charge] Cycle End: SOC_A=95.166%, SOC_B=90.904%
+Cycle 4 End:
+    Loss of lithium inventory [%]: CellA=0.0604762699, CellB=0.06184345648
+    LAM_ne [%]: CellA=0.002562678798, CellB=0.002620263701
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=14.34001252, CellB=4.180543415
+    Loss of capacity to negative SEI [Ah]: CellA=0.004507381034, CellB=0.004608664543
+    Throughput capacity [Ah]: CellA=39.21454731, CellB=38.92391708
+    Cell A IDs: model id=277512391836048, simulation id=277512398044688, solution id=277512398230160
+    Cell B IDs: model id=277512397257488, simulation id=277512431756944, solution id=277512398238288
+Cycle 5 Start:
+    Loss of lithium inventory [%]: CellA=0.0604762699, CellB=0.06184345648
+    LAM_ne [%]: CellA=0.002562678798, CellB=0.002620263701
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.004507381034, CellB=0.004608664543
+    Throughput capacity [Ah]: CellA=39.21454731, CellB=38.92391708
+    Cell A IDs: model id=277512399291344, simulation id=277512399772624, solution id=277512380325712
+    Cell B IDs: model id=277512379603792, simulation id=277512378218640, solution id=277512382938640
+Carry-Over Check: Cycle 4 End -> Cycle 5 Start
+    Loss of lithium inventory [%]: CellA end/start=0.0604762699/0.0604762699 (delta=8.526512829e-14), CellB end/start=0.06184345648/0.06184345648 (delta=5.684341886e-14)
+    LAM_ne [%]: CellA end/start=0.002562678798/0.002562678798 (delta=0), CellB end/start=0.002620263701/0.002620263701 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=14.34001252/0 (delta=-14.34001252), CellB end/start=4.180543415/0 (delta=-4.180543415)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.004507381034/0.004507381034 (delta=4.857225733e-17), CellB end/start=0.004608664543/0.004608664543 (delta=5.724587471e-17)
+    Throughput capacity [Ah]: CellA end/start=39.21454731/39.21454731 (delta=0), CellB end/start=38.92391708/38.92391708 (delta=0)
+[Cycle 9 Discharge] Cycle Start: SOC_A=95.166%, SOC_B=90.904%
+[Cycle 9 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 10 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 10] CV entry t=181380.0s V_avg=4.1877V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 10] Charge termination t=183180.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2755A) I_cell_avg_abs=0.2755A I_pack=-0.5509A
+[Cycle 10 Charge] Cycle End: SOC_A=91.692%, SOC_B=95.048%
+Cycle 5 End:
+    Loss of lithium inventory [%]: CellA=0.07496015427, CellB=0.07770379714
+    LAM_ne [%]: CellA=0.003176621873, CellB=0.003292154237
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.172543085, CellB=15.07162764
+    Loss of capacity to negative SEI [Ah]: CellA=0.00558721803, CellB=0.005790422733
+    Throughput capacity [Ah]: CellA=48.93785215, CellB=48.7188918
+    Cell A IDs: model id=277512383624464, simulation id=277512381797584, solution id=277512378151504
+    Cell B IDs: model id=277512382149520, simulation id=277512379495568, solution id=277512396135568
+Cycle 6 Start:
+    Loss of lithium inventory [%]: CellA=0.07496015427, CellB=0.07770379714
+    LAM_ne [%]: CellA=0.003176621873, CellB=0.003292154237
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.00558721803, CellB=0.005790422733
+    Throughput capacity [Ah]: CellA=48.93785215, CellB=48.7188918
+    Cell A IDs: model id=277512396156432, simulation id=277512378617936, solution id=277512396149008
+    Cell B IDs: model id=277512398132176, simulation id=277512377703504, solution id=277512398824656
+Carry-Over Check: Cycle 5 End -> Cycle 6 Start
+    Loss of lithium inventory [%]: CellA end/start=0.07496015427/0.07496015427 (delta=-1.421085472e-14), CellB end/start=0.07770379714/0.07770379714 (delta=-2.842170943e-14)
+    LAM_ne [%]: CellA end/start=0.003176621873/0.003176621873 (delta=0), CellB end/start=0.003292154237/0.003292154237 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.172543085/0 (delta=-4.172543085), CellB end/start=15.07162764/0 (delta=-15.07162764)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.00558721803/0.00558721803 (delta=5.724587471e-17), CellB end/start=0.005790422733/0.005790422733 (delta=6.071532166e-17)
+    Throughput capacity [Ah]: CellA end/start=48.93785215/48.93785215 (delta=0), CellB end/start=48.7188918/48.7188918 (delta=0)
+[Cycle 11 Discharge] Cycle Start: SOC_A=91.692%, SOC_B=95.048%
+[Cycle 11 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 12 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 12] CV entry t=217740.0s V_avg=4.1882V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 12] Charge termination t=219540.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2722A) I_cell_avg_abs=0.2722A I_pack=-0.5443A
+[Cycle 12 Charge] Cycle End: SOC_A=95.503%, SOC_B=90.911%
+Cycle 6 End:
+    Loss of lithium inventory [%]: CellA=0.09071698355, CellB=0.09230852279
+    LAM_ne [%]: CellA=0.003844119208, CellB=0.003911217868
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=15.22444604, CellB=4.185054449
+    Loss of capacity to negative SEI [Ah]: CellA=0.006761249214, CellB=0.006879266044
+    Throughput capacity [Ah]: CellA=58.73201536, CellB=58.29688529
+    Cell A IDs: model id=277512392770064, simulation id=277512392889808, solution id=277512393988304
+    Cell B IDs: model id=277512397724240, simulation id=277512389336720, solution id=277512394199376
+Cycle 7 Start:
+    Loss of lithium inventory [%]: CellA=0.09071698355, CellB=0.09230852279
+    LAM_ne [%]: CellA=0.003844119208, CellB=0.003911217868
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.006761249214, CellB=0.006879266044
+    Throughput capacity [Ah]: CellA=58.73201536, CellB=58.29688529
+    Cell A IDs: model id=277512390603280, simulation id=277512386869008, solution id=277512375742864
+    Cell B IDs: model id=277512389720336, simulation id=277512375469072, solution id=277512386120080
+Carry-Over Check: Cycle 6 End -> Cycle 7 Start
+    Loss of lithium inventory [%]: CellA end/start=0.09071698355/0.09071698355 (delta=1.421085472e-14), CellB end/start=0.09230852279/0.09230852279 (delta=0)
+    LAM_ne [%]: CellA end/start=0.003844119208/0.003844119208 (delta=0), CellB end/start=0.003911217868/0.003911217868 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=15.22444604/0 (delta=-15.22444604), CellB end/start=4.185054449/0 (delta=-4.185054449)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.006761249214/0.006761249214 (delta=5.204170428e-17), CellB end/start=0.006879266044/0.006879266044 (delta=5.551115123e-17)
+    Throughput capacity [Ah]: CellA end/start=58.73201536/58.73201536 (delta=0), CellB end/start=58.29688529/58.29688529 (delta=0)
+[Cycle 13 Discharge] Cycle Start: SOC_A=95.503%, SOC_B=90.911%
+[Cycle 13 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 14 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 14] CV entry t=254340.0s V_avg=4.1878V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 14] Charge termination t=256140.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2744A) I_cell_avg_abs=0.2744A I_pack=-0.5489A
+[Cycle 14 Charge] Cycle End: SOC_A=91.684%, SOC_B=95.070%
+Cycle 7 End:
+    Loss of lithium inventory [%]: CellA=0.1051951583, CellB=0.108162228
+    LAM_ne [%]: CellA=0.004457821457, CellB=0.004582829956
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.170645288, CellB=15.12740531
+    Loss of capacity to negative SEI [Ah]: CellA=0.007840662632, CellB=0.008060534486
+    Throughput capacity [Ah]: CellA=68.44735775, CellB=68.08807744
+    Cell A IDs: model id=277512394112400, simulation id=277512396260176, solution id=277512399942224
+    Cell B IDs: model id=277512392663056, simulation id=277512396294096, solution id=277512399040912
+Cycle 8 Start:
+    Loss of lithium inventory [%]: CellA=0.1051951583, CellB=0.108162228
+    LAM_ne [%]: CellA=0.004457821457, CellB=0.004582829956
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.007840662632, CellB=0.008060534486
+    Throughput capacity [Ah]: CellA=68.44735775, CellB=68.08807744
+    Cell A IDs: model id=277512399762896, simulation id=277512394568592, solution id=277512384367376
+    Cell B IDs: model id=277512387039376, simulation id=277512384056080, solution id=277512381374480
+Carry-Over Check: Cycle 7 End -> Cycle 8 Start
+    Loss of lithium inventory [%]: CellA end/start=0.1051951583/0.1051951583 (delta=4.263256415e-14), CellB end/start=0.108162228/0.108162228 (delta=-1.421085472e-14)
+    LAM_ne [%]: CellA end/start=0.004457821457/0.004457821457 (delta=0), CellB end/start=0.004582829956/0.004582829956 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.170645288/0 (delta=-4.170645288), CellB end/start=15.12740531/0 (delta=-15.12740531)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.007840662632/0.007840662632 (delta=5.551115123e-17), CellB end/start=0.008060534486/0.008060534486 (delta=5.898059818e-17)
+    Throughput capacity [Ah]: CellA end/start=68.44735775/68.44735775 (delta=0), CellB end/start=68.08807744/68.08807744 (delta=0)
+[Cycle 15 Discharge] Cycle Start: SOC_A=91.684%, SOC_B=95.070%
+[Cycle 15 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 16 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 16] CV entry t=290580.0s V_avg=4.1862V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 16] Charge termination t=292380.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2853A) I_cell_avg_abs=0.2853A I_pack=-0.5706A
+[Cycle 16 Charge] Cycle End: SOC_A=95.240%, SOC_B=90.897%
+Cycle 8 End:
+    Loss of lithium inventory [%]: CellA=0.120873335, CellB=0.1227464288
+    LAM_ne [%]: CellA=0.005122014001, CellB=0.005201029743
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=14.5255746, CellB=4.180729486
+    Loss of capacity to negative SEI [Ah]: CellA=0.00900888117, CellB=0.009147858422
+    Throughput capacity [Ah]: CellA=78.22886055, CellB=77.6319602
+    Cell A IDs: model id=277512377909136, simulation id=277512396556752, solution id=277512386122320
+    Cell B IDs: model id=277512388116112, simulation id=277512419567248, solution id=277512399867792
+Cycle 9 Start:
+    Loss of lithium inventory [%]: CellA=0.120873335, CellB=0.1227464288
+    LAM_ne [%]: CellA=0.005122014001, CellB=0.005201029743
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.00900888117, CellB=0.009147858422
+    Throughput capacity [Ah]: CellA=78.22886055, CellB=77.6319602
+    Cell A IDs: model id=277512381223440, simulation id=277512381255696, solution id=277512393698960
+    Cell B IDs: model id=277512397900880, simulation id=277512381260496, solution id=277512389628240
+Carry-Over Check: Cycle 8 End -> Cycle 9 Start
+    Loss of lithium inventory [%]: CellA end/start=0.120873335/0.120873335 (delta=-2.842170943e-14), CellB end/start=0.1227464288/0.1227464288 (delta=5.684341886e-14)
+    LAM_ne [%]: CellA end/start=0.005122014001/0.005122014001 (delta=0), CellB end/start=0.005201029743/0.005201029743 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=14.5255746/0 (delta=-14.5255746), CellB end/start=4.180729486/0 (delta=-4.180729486)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.00900888117/0.00900888117 (delta=5.898059818e-17), CellB end/start=0.009147858422/0.009147858422 (delta=4.857225733e-17)
+    Throughput capacity [Ah]: CellA end/start=78.22886055/78.22886055 (delta=0), CellB end/start=77.6319602/77.6319602 (delta=0)
+[Cycle 17 Discharge] Cycle Start: SOC_A=95.240%, SOC_B=90.897%
+[Cycle 17 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 18 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 18] CV entry t=327180.0s V_avg=4.1883V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 18] Charge termination t=328980.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2716A) I_cell_avg_abs=0.2716A I_pack=-0.5432A
+[Cycle 18 Charge] Cycle End: SOC_A=91.687%, SOC_B=95.133%
+Cycle 9 End:
+    Loss of lithium inventory [%]: CellA=0.1353291495, CellB=0.1385940276
+    LAM_ne [%]: CellA=0.005734777287, CellB=0.00587238273
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.17339987, CellB=15.28626648
+    Loss of capacity to negative SEI [Ah]: CellA=0.01008664309, CellB=0.01032867114
+    Throughput capacity [Ah]: CellA=87.95037939, CellB=87.41991419
+    Cell A IDs: model id=277512388508432, simulation id=277512388315856, solution id=277512376527632
+    Cell B IDs: model id=277512377415888, simulation id=277512376519696, solution id=277512392324624
+Cycle 10 Start:
+    Loss of lithium inventory [%]: CellA=0.1353291495, CellB=0.1385940276
+    LAM_ne [%]: CellA=0.005734777287, CellB=0.00587238273
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.01008664309, CellB=0.01032867114
+    Throughput capacity [Ah]: CellA=87.95037939, CellB=87.41991419
+    Cell A IDs: model id=277512391503952, simulation id=277512391497872, solution id=277512382678992
+    Cell B IDs: model id=277512377683472, simulation id=277512410597136, solution id=277512398072976
+Carry-Over Check: Cycle 9 End -> Cycle 10 Start
+    Loss of lithium inventory [%]: CellA end/start=0.1353291495/0.1353291495 (delta=7.105427358e-14), CellB end/start=0.1385940276/0.1385940276 (delta=2.842170943e-14)
+    LAM_ne [%]: CellA end/start=0.005734777287/0.005734777287 (delta=0), CellB end/start=0.00587238273/0.00587238273 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.17339987/0 (delta=-4.17339987), CellB end/start=15.28626648/0 (delta=-15.28626648)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.01008664309/0.01008664309 (delta=5.204170428e-17), CellB end/start=0.01032867114/0.01032867114 (delta=5.551115123e-17)
+    Throughput capacity [Ah]: CellA end/start=87.95037939/87.95037939 (delta=0), CellB end/start=87.41991419/87.41991419 (delta=0)
+[Cycle 19 Discharge] Cycle Start: SOC_A=91.687%, SOC_B=95.133%
+[Cycle 19 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 20 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 20] CV entry t=363420.0s V_avg=4.1865V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 20] Charge termination t=365220.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2834A) I_cell_avg_abs=0.2834A I_pack=-0.5668A
+[Cycle 20 Charge] Cycle End: SOC_A=95.277%, SOC_B=90.894%
+Cycle 10 End:
+    Loss of lithium inventory [%]: CellA=0.1510013598, CellB=0.1531644475
+    LAM_ne [%]: CellA=0.006398718308, CellB=0.006490003103
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=14.62130085, CellB=4.180902843
+    Loss of capacity to negative SEI [Ah]: CellA=0.01125441923, CellB=0.01141497597
+    Throughput capacity [Ah]: CellA=97.72855987, CellB=96.96239618
+    Cell A IDs: model id=277512384557008, simulation id=277512384292560, solution id=277512379547408
+    Cell B IDs: model id=277512380934544, simulation id=277512380877008, solution id=277512379600464
+Cycle 11 Start:
+    Loss of lithium inventory [%]: CellA=0.1510013598, CellB=0.1531644475
+    LAM_ne [%]: CellA=0.006398718308, CellB=0.006490003103
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.01125441923, CellB=0.01141497597
+    Throughput capacity [Ah]: CellA=97.72855987, CellB=96.96239618
+    Cell A IDs: model id=277512387120656, simulation id=277512387121296, solution id=277512380924432
+    Cell B IDs: model id=277512394320592, simulation id=277512387922192, solution id=277512382787088
+Carry-Over Check: Cycle 10 End -> Cycle 11 Start
+    Loss of lithium inventory [%]: CellA end/start=0.1510013598/0.1510013598 (delta=-2.842170943e-14), CellB end/start=0.1531644475/0.1531644475 (delta=0)
+    LAM_ne [%]: CellA end/start=0.006398718308/0.006398718308 (delta=0), CellB end/start=0.006490003103/0.006490003103 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=14.62130085/0 (delta=-14.62130085), CellB end/start=4.180902843/0 (delta=-4.180902843)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.01125441923/0.01125441923 (delta=6.245004514e-17), CellB end/start=0.01141497597/0.01141497597 (delta=5.204170428e-17)
+    Throughput capacity [Ah]: CellA end/start=97.72855987/97.72855987 (delta=0), CellB end/start=96.96239618/96.96239618 (delta=0)
+[Cycle 21 Discharge] Cycle Start: SOC_A=95.277%, SOC_B=90.894%
+[Cycle 21 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 22 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 22] CV entry t=399900.0s V_avg=4.1863V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 22] Charge termination t=401700.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2848A) I_cell_avg_abs=0.2848A I_pack=-0.5695A
+[Cycle 22 Charge] Cycle End: SOC_A=91.673%, SOC_B=94.839%
+Cycle 11 End:
+    Loss of lithium inventory [%]: CellA=0.1654372296, CellB=0.1689334345
+    LAM_ne [%]: CellA=0.007010642134, CellB=0.007158053607
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.168652289, CellB=14.58117328
+    Loss of capacity to negative SEI [Ah]: CellA=0.01233070466, CellB=0.0125899801
+    Throughput capacity [Ah]: CellA=107.4155084, CellB=106.7377814
+    Cell A IDs: model id=277512397439056, simulation id=277512398155536, solution id=277512396042832
+    Cell B IDs: model id=277512396382288, simulation id=277512396333456, solution id=277512386542032
+Cycle 12 Start:
+    Loss of lithium inventory [%]: CellA=0.1654372296, CellB=0.1689334345
+    LAM_ne [%]: CellA=0.007010642134, CellB=0.007158053607
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.01233070466, CellB=0.0125899801
+    Throughput capacity [Ah]: CellA=107.4155084, CellB=106.7377814
+    Cell A IDs: model id=277512390757904, simulation id=277512385687312, solution id=277512397784272
+    Cell B IDs: model id=277512390691216, simulation id=277512374759568, solution id=277512375663120
+Carry-Over Check: Cycle 11 End -> Cycle 12 Start
+    Loss of lithium inventory [%]: CellA end/start=0.1654372296/0.1654372296 (delta=2.842170943e-14), CellB end/start=0.1689334345/0.1689334345 (delta=-1.421085472e-14)
+    LAM_ne [%]: CellA end/start=0.007010642134/0.007010642134 (delta=0), CellB end/start=0.007158053607/0.007158053607 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.168652289/0 (delta=-4.168652289), CellB end/start=14.58117328/0 (delta=-14.58117328)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.01233070466/0.01233070466 (delta=5.551115123e-17), CellB end/start=0.0125899801/0.0125899801 (delta=5.551115123e-17)
+    Throughput capacity [Ah]: CellA end/start=107.4155084/107.4155084 (delta=0), CellB end/start=106.7377814/106.7377814 (delta=0)
+[Cycle 23 Discharge] Cycle Start: SOC_A=91.673%, SOC_B=94.839%
+[Cycle 23 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 24 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 24] CV entry t=436140.0s V_avg=4.1870V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 24] Charge termination t=437940.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2806A) I_cell_avg_abs=0.2806A I_pack=-0.5611A
+[Cycle 24 Charge] Cycle End: SOC_A=95.333%, SOC_B=90.896%
+Cycle 12 End:
+    Loss of lithium inventory [%]: CellA=0.1811033987, CellB=0.1834811776
+    LAM_ne [%]: CellA=0.007674327253, CellB=0.007774721572
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=14.76944087, CellB=4.18378606
+    Loss of capacity to negative SEI [Ah]: CellA=0.01349803071, CellB=0.01367460978
+    Throughput capacity [Ah]: CellA=117.1904684, CellB=116.2864586
+    Cell A IDs: model id=277512431773968, simulation id=277512385875088, solution id=277512383529552
+    Cell B IDs: model id=277512394718608, simulation id=277512396014928, solution id=277512380532368
+Cycle 13 Start:
+    Loss of lithium inventory [%]: CellA=0.1811033987, CellB=0.1834811776
+    LAM_ne [%]: CellA=0.007674327253, CellB=0.007774721572
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.01349803071, CellB=0.01367460978
+    Throughput capacity [Ah]: CellA=117.1904684, CellB=116.2864586
+    Cell A IDs: model id=277512398680208, simulation id=277512380695760, solution id=277512396480912
+    Cell B IDs: model id=277512389766864, simulation id=277512395897872, solution id=277512396866256
+Carry-Over Check: Cycle 12 End -> Cycle 13 Start
+    Loss of lithium inventory [%]: CellA end/start=0.1811033987/0.1811033987 (delta=2.842170943e-14), CellB end/start=0.1834811776/0.1834811776 (delta=-2.842170943e-14)
+    LAM_ne [%]: CellA end/start=0.007674327253/0.007674327253 (delta=0), CellB end/start=0.007774721572/0.007774721572 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=14.76944087/0 (delta=-14.76944087), CellB end/start=4.18378606/0 (delta=-4.18378606)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.01349803071/0.01349803071 (delta=5.898059818e-17), CellB end/start=0.01367460978/0.01367460978 (delta=5.551115123e-17)
+    Throughput capacity [Ah]: CellA end/start=117.1904684/117.1904684 (delta=0), CellB end/start=116.2864586/116.2864586 (delta=0)
+[Cycle 25 Discharge] Cycle Start: SOC_A=95.333%, SOC_B=90.896%
+[Cycle 25 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 26 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 26] CV entry t=472620.0s V_avg=4.1866V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 26] Charge termination t=474420.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2829A) I_cell_avg_abs=0.2829A I_pack=-0.5657A
+[Cycle 26 Charge] Cycle End: SOC_A=91.670%, SOC_B=94.881%
+Cycle 13 End:
+    Loss of lithium inventory [%]: CellA=0.1955258845, CellB=0.1992440759
+    LAM_ne [%]: CellA=0.008285688369, CellB=0.008442515572
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.1689165, CellB=14.67808771
+    Loss of capacity to negative SEI [Ah]: CellA=0.01457332641, CellB=0.01484916276
+    Throughput capacity [Ah]: CellA=126.8760188, CellB=126.0584936
+    Cell A IDs: model id=277512381871184, simulation id=277512381682512, solution id=277512378446416
+    Cell B IDs: model id=277512377932880, simulation id=277512377935952, solution id=277512397590928
+Cycle 14 Start:
+    Loss of lithium inventory [%]: CellA=0.1955258845, CellB=0.1992440759
+    LAM_ne [%]: CellA=0.008285688369, CellB=0.008442515572
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.01457332641, CellB=0.01484916276
+    Throughput capacity [Ah]: CellA=126.8760188, CellB=126.0584936
+    Cell A IDs: model id=277512399276432, simulation id=277512396446096, solution id=277512431776912
+    Cell B IDs: model id=277512393323280, simulation id=277512396119696, solution id=277512388107728
+Carry-Over Check: Cycle 13 End -> Cycle 14 Start
+    Loss of lithium inventory [%]: CellA end/start=0.1955258845/0.1955258845 (delta=4.263256415e-14), CellB end/start=0.1992440759/0.1992440759 (delta=0)
+    LAM_ne [%]: CellA end/start=0.008285688369/0.008285688369 (delta=0), CellB end/start=0.008442515572/0.008442515572 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.1689165/0 (delta=-4.1689165), CellB end/start=14.67808771/0 (delta=-14.67808771)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.01457332641/0.01457332641 (delta=4.857225733e-17), CellB end/start=0.01484916276/0.01484916276 (delta=5.551115123e-17)
+    Throughput capacity [Ah]: CellA end/start=126.8760188/126.8760188 (delta=0), CellB end/start=126.0584936/126.0584936 (delta=0)
+[Cycle 27 Discharge] Cycle Start: SOC_A=91.670%, SOC_B=94.881%
+[Cycle 27 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 28 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 28] CV entry t=508860.0s V_avg=4.1873V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 28] Charge termination t=510660.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2786A) I_cell_avg_abs=0.2786A I_pack=-0.5573A
+[Cycle 28 Charge] Cycle End: SOC_A=95.372%, SOC_B=90.893%
+Cycle 14 End:
+    Loss of lithium inventory [%]: CellA=0.2111859165, CellB=0.2137776855
+    LAM_ne [%]: CellA=0.008949114772, CellB=0.009058589526
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=14.87116845, CellB=4.184128117
+    Loss of capacity to negative SEI [Ah]: CellA=0.01574019742, CellB=0.01593274766
+    Throughput capacity [Ah]: CellA=136.6475249, CellB=135.6062543
+    Cell A IDs: model id=277512376119504, simulation id=277512376357776, solution id=277512374788304
+    Cell B IDs: model id=277512390233616, simulation id=277512386198480, solution id=277512374914448
+Cycle 15 Start:
+    Loss of lithium inventory [%]: CellA=0.2111859165, CellB=0.2137776855
+    LAM_ne [%]: CellA=0.008949114772, CellB=0.009058589526
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.01574019742, CellB=0.01593274766
+    Throughput capacity [Ah]: CellA=136.6475249, CellB=135.6062543
+    Cell A IDs: model id=277512394597712, simulation id=277512374990544, solution id=277512375043024
+    Cell B IDs: model id=277512373323792, simulation id=277512394966864, solution id=277512388112208
+Carry-Over Check: Cycle 14 End -> Cycle 15 Start
+    Loss of lithium inventory [%]: CellA end/start=0.2111859165/0.2111859165 (delta=7.105427358e-14), CellB end/start=0.2137776855/0.2137776855 (delta=-8.526512829e-14)
+    LAM_ne [%]: CellA end/start=0.008949114772/0.008949114772 (delta=0), CellB end/start=0.009058589526/0.009058589526 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=14.87116845/0 (delta=-14.87116845), CellB end/start=4.184128117/0 (delta=-4.184128117)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.01574019742/0.01574019742 (delta=5.551115123e-17), CellB end/start=0.01593274766/0.01593274766 (delta=5.551115123e-17)
+    Throughput capacity [Ah]: CellA end/start=136.6475249/136.6475249 (delta=0), CellB end/start=135.6062543/135.6062543 (delta=0)
+[Cycle 29 Discharge] Cycle Start: SOC_A=95.372%, SOC_B=90.893%
+[Cycle 29 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 30 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 30] CV entry t=545340.0s V_avg=4.1869V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 30] Charge termination t=547140.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2809A) I_cell_avg_abs=0.2809A I_pack=-0.5619A
+[Cycle 30 Charge] Cycle End: SOC_A=91.668%, SOC_B=94.924%
+Cycle 15 End:
+    Loss of lithium inventory [%]: CellA=0.2255944754, CellB=0.2295343322
+    LAM_ne [%]: CellA=0.009559890348, CellB=0.009726120099
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.169328765, CellB=14.77888526
+    Loss of capacity to negative SEI [Ah]: CellA=0.01681446324, CellB=0.01710683731
+    Throughput capacity [Ah]: CellA=146.3321456, CellB=145.3748162
+    Cell A IDs: model id=277512383412880, simulation id=277512393339472, solution id=277512383132240
+    Cell B IDs: model id=277512373968784, simulation id=277512394180176, solution id=277512389601616
+Cycle 16 Start:
+    Loss of lithium inventory [%]: CellA=0.2255944754, CellB=0.2295343322
+    LAM_ne [%]: CellA=0.009559890348, CellB=0.009726120099
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.01681446324, CellB=0.01710683731
+    Throughput capacity [Ah]: CellA=146.3321456, CellB=145.3748162
+    Cell A IDs: model id=277512389442704, simulation id=277512389658448, solution id=277512381760720
+    Cell B IDs: model id=277512381342352, simulation id=277512379074576, solution id=277512381411792
+Carry-Over Check: Cycle 15 End -> Cycle 16 Start
+    Loss of lithium inventory [%]: CellA end/start=0.2255944754/0.2255944754 (delta=-9.947598301e-14), CellB end/start=0.2295343322/0.2295343322 (delta=-5.684341886e-14)
+    LAM_ne [%]: CellA end/start=0.009559890348/0.009559890348 (delta=0), CellB end/start=0.009726120099/0.009726120099 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.169328765/0 (delta=-4.169328765), CellB end/start=14.77888526/0 (delta=-14.77888526)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.01681446324/0.01681446324 (delta=5.551115123e-17), CellB end/start=0.01710683731/0.01710683731 (delta=6.245004514e-17)
+    Throughput capacity [Ah]: CellA end/start=146.3321456/146.3321456 (delta=0), CellB end/start=145.3748162/145.3748162 (delta=0)
+[Cycle 31 Discharge] Cycle Start: SOC_A=91.668%, SOC_B=94.924%
+[Cycle 31 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 32 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 32] CV entry t=581580.0s V_avg=4.1876V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 32] Charge termination t=583380.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2767A) I_cell_avg_abs=0.2767A I_pack=-0.5534A
+[Cycle 32 Charge] Cycle End: SOC_A=95.409%, SOC_B=90.890%
+Cycle 16 End:
+    Loss of lithium inventory [%]: CellA=0.2412483892, CellB=0.244053834
+    LAM_ne [%]: CellA=0.01022305888, CellB=0.01034160095
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=14.97384331, CellB=4.184461598
+    Loss of capacity to negative SEI [Ah]: CellA=0.01798088068, CellB=0.01818937903
+    Throughput capacity [Ah]: CellA=156.100204, CellB=154.9216373
+    Cell A IDs: model id=277512398204432, simulation id=277512391462416, solution id=277512401083408
+    Cell B IDs: model id=277512398283088, simulation id=277512397011088, solution id=277512401082640
+Cycle 17 Start:
+    Loss of lithium inventory [%]: CellA=0.2412483892, CellB=0.244053834
+    LAM_ne [%]: CellA=0.01022305888, CellB=0.01034160095
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.01798088068, CellB=0.01818937903
+    Throughput capacity [Ah]: CellA=156.100204, CellB=154.9216373
+    Cell A IDs: model id=277512385313104, simulation id=277512385469136, solution id=277512396496464
+    Cell B IDs: model id=277512377131152, simulation id=277512376777936, solution id=277512377135440
+Carry-Over Check: Cycle 16 End -> Cycle 17 Start
+    Loss of lithium inventory [%]: CellA end/start=0.2412483892/0.2412483892 (delta=-1.136868377e-13), CellB end/start=0.244053834/0.244053834 (delta=1.421085472e-14)
+    LAM_ne [%]: CellA end/start=0.01022305888/0.01022305888 (delta=0), CellB end/start=0.01034160095/0.01034160095 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=14.97384331/0 (delta=-14.97384331), CellB end/start=4.184461598/0 (delta=-4.184461598)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.01798088068/0.01798088068 (delta=5.551115123e-17), CellB end/start=0.01818937903/0.01818937903 (delta=5.551115123e-17)
+    Throughput capacity [Ah]: CellA end/start=156.100204/156.100204 (delta=0), CellB end/start=154.9216373/154.9216373 (delta=0)
+[Cycle 33 Discharge] Cycle Start: SOC_A=95.409%, SOC_B=90.890%
+[Cycle 33 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 34 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 34] CV entry t=618060.0s V_avg=4.1872V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 34] Charge termination t=619860.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2790A) I_cell_avg_abs=0.2790A I_pack=-0.5580A
+[Cycle 34 Charge] Cycle End: SOC_A=91.665%, SOC_B=94.966%
+Cycle 17 End:
+    Loss of lithium inventory [%]: CellA=0.2556430493, CellB=0.2598042529
+    LAM_ne [%]: CellA=0.0108332501, CellB=0.01100886914
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.16974246, CellB=14.88110385
+    Loss of capacity to negative SEI [Ah]: CellA=0.01905411872, CellB=0.01936300718
+    Throughput capacity [Ah]: CellA=165.7838994, CellB=164.6867276
+    Cell A IDs: model id=277512373739408, simulation id=277512373749456, solution id=277512381542096
+    Cell B IDs: model id=277512373084880, simulation id=277512377290960, solution id=277512380138640
+Cycle 18 Start:
+    Loss of lithium inventory [%]: CellA=0.2556430493, CellB=0.2598042529
+    LAM_ne [%]: CellA=0.0108332501, CellB=0.01100886914
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.01905411872, CellB=0.01936300718
+    Throughput capacity [Ah]: CellA=165.7838994, CellB=164.6867276
+    Cell A IDs: model id=277512383336720, simulation id=277512396064208, solution id=277512399011920
+    Cell B IDs: model id=277512399876624, simulation id=277512393451472, solution id=277512383040080
+Carry-Over Check: Cycle 17 End -> Cycle 18 Start
+    Loss of lithium inventory [%]: CellA end/start=0.2556430493/0.2556430493 (delta=9.947598301e-14), CellB end/start=0.2598042529/0.2598042529 (delta=-2.842170943e-14)
+    LAM_ne [%]: CellA end/start=0.0108332501/0.0108332501 (delta=0), CellB end/start=0.01100886914/0.01100886914 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.16974246/0 (delta=-4.16974246), CellB end/start=14.88110385/0 (delta=-14.88110385)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.01905411872/0.01905411872 (delta=5.551115123e-17), CellB end/start=0.01936300718/0.01936300718 (delta=6.245004514e-17)
+    Throughput capacity [Ah]: CellA end/start=165.7838994/165.7838994 (delta=0), CellB end/start=164.6867276/164.6867276 (delta=0)
+[Cycle 35 Discharge] Cycle Start: SOC_A=91.665%, SOC_B=94.966%
+[Cycle 35 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 36 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 36] CV entry t=654300.0s V_avg=4.1879V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 36] Charge termination t=656100.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2748A) I_cell_avg_abs=0.2748A I_pack=-0.5496A
+[Cycle 36 Charge] Cycle End: SOC_A=95.447%, SOC_B=90.887%
+Cycle 18 End:
+    Loss of lithium inventory [%]: CellA=0.2712908645, CellB=0.27430965
+    LAM_ne [%]: CellA=0.01149616165, CellB=0.01162375697
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=15.07774736, CellB=4.184794974
+    Loss of capacity to negative SEI [Ah]: CellA=0.02022008417, CellB=0.02044450587
+    Throughput capacity [Ah]: CellA=175.5485094, CellB=174.2326089
+    Cell A IDs: model id=277512383805712, simulation id=277512384201232, solution id=277512377691728
+    Cell B IDs: model id=277512371598736, simulation id=277512396911696, solution id=277512378470672
+Cycle 19 Start:
+    Loss of lithium inventory [%]: CellA=0.2712908645, CellB=0.27430965
+    LAM_ne [%]: CellA=0.01149616165, CellB=0.01162375697
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.02022008417, CellB=0.02044450587
+    Throughput capacity [Ah]: CellA=175.5485094, CellB=174.2326089
+    Cell A IDs: model id=277512397600400, simulation id=277512397601616, solution id=277512397871888
+    Cell B IDs: model id=277512398730704, simulation id=277512398722896, solution id=277512399164304
+Carry-Over Check: Cycle 18 End -> Cycle 19 Start
+    Loss of lithium inventory [%]: CellA end/start=0.2712908645/0.2712908645 (delta=7.105427358e-14), CellB end/start=0.27430965/0.27430965 (delta=-2.842170943e-14)
+    LAM_ne [%]: CellA end/start=0.01149616165/0.01149616165 (delta=0), CellB end/start=0.01162375697/0.01162375697 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=15.07774736/0 (delta=-15.07774736), CellB end/start=4.184794974/0 (delta=-4.184794974)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.02022008417/0.02022008417 (delta=5.551115123e-17), CellB end/start=0.02044450587/0.02044450587 (delta=5.551115123e-17)
+    Throughput capacity [Ah]: CellA end/start=175.5485094/175.5485094 (delta=0), CellB end/start=174.2326089/174.2326089 (delta=0)
+[Cycle 37 Discharge] Cycle Start: SOC_A=95.447%, SOC_B=90.887%
+[Cycle 37 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 38 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 38] CV entry t=690780.0s V_avg=4.1875V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 38] Charge termination t=692580.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2771A) I_cell_avg_abs=0.2771A I_pack=-0.5541A
+[Cycle 38 Charge] Cycle End: SOC_A=91.663%, SOC_B=95.009%
+Cycle 19 End:
+    Loss of lithium inventory [%]: CellA=0.2856716363, CellB=0.2900538215
+    LAM_ne [%]: CellA=0.01210576893, CellB=0.01229076195
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.170156792, CellB=14.98452895
+    Loss of capacity to negative SEI [Ah]: CellA=0.02129229512, CellB=0.02161767106
+    Throughput capacity [Ah]: CellA=185.2312814, CellB=183.9942266
+    Cell A IDs: model id=277512390653328, simulation id=277512378440912, solution id=277512386802256
+    Cell B IDs: model id=277512391036688, simulation id=277512378405008, solution id=277512376077328
+Cycle 20 Start:
+    Loss of lithium inventory [%]: CellA=0.2856716363, CellB=0.2900538215
+    LAM_ne [%]: CellA=0.01210576893, CellB=0.01229076195
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.02129229512, CellB=0.02161767106
+    Throughput capacity [Ah]: CellA=185.2312814, CellB=183.9942266
+    Cell A IDs: model id=277512388162128, simulation id=277512376057616, solution id=277512387704400
+    Cell B IDs: model id=277512388834960, simulation id=277512375786768, solution id=277512383274064
+Carry-Over Check: Cycle 19 End -> Cycle 20 Start
+    Loss of lithium inventory [%]: CellA end/start=0.2856716363/0.2856716363 (delta=1.136868377e-13), CellB end/start=0.2900538215/0.2900538215 (delta=5.684341886e-14)
+    LAM_ne [%]: CellA end/start=0.01210576893/0.01210576893 (delta=0), CellB end/start=0.01229076195/0.01229076195 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.170156792/0 (delta=-4.170156792), CellB end/start=14.98452895/0 (delta=-14.98452895)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.02129229512/0.02129229512 (delta=6.245004514e-17), CellB end/start=0.02161767106/0.02161767106 (delta=4.857225733e-17)
+    Throughput capacity [Ah]: CellA end/start=185.2312814/185.2312814 (delta=0), CellB end/start=183.9942266/183.9942266 (delta=0)
+[Cycle 39 Discharge] Cycle Start: SOC_A=91.663%, SOC_B=95.009%
+[Cycle 39 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 40 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 40] CV entry t=727020.0s V_avg=4.1882V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 40] Charge termination t=728820.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2729A) I_cell_avg_abs=0.2729A I_pack=-0.5458A
+[Cycle 40 Charge] Cycle End: SOC_A=95.485%, SOC_B=90.884%
+Cycle 20 End:
+    Loss of lithium inventory [%]: CellA=0.3013133471, CellB=0.3045452181
+    LAM_ne [%]: CellA=0.01276842325, CellB=0.01290506113
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=15.18285242, CellB=4.185129123
+    Loss of capacity to negative SEI [Ah]: CellA=0.02245780815, CellB=0.0226981344
+    Throughput capacity [Ah]: CellA=194.9924413, CellB=193.5391705
+    Cell A IDs: model id=277512379509008, simulation id=277512391295632, solution id=277512373555856
+    Cell B IDs: model id=277512393061136, simulation id=277512393062160, solution id=277512397568144
+Cycle 21 Start:
+    Loss of lithium inventory [%]: CellA=0.3013133471, CellB=0.3045452181
+    LAM_ne [%]: CellA=0.01276842325, CellB=0.01290506113
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.02245780815, CellB=0.0226981344
+    Throughput capacity [Ah]: CellA=194.9924413, CellB=193.5391705
+    Cell A IDs: model id=277512393662160, simulation id=277512393446608, solution id=277512382951824
+    Cell B IDs: model id=277512392504080, simulation id=277512381346832, solution id=277512381253712
+Carry-Over Check: Cycle 20 End -> Cycle 21 Start
+    Loss of lithium inventory [%]: CellA end/start=0.3013133471/0.3013133471 (delta=-8.526512829e-14), CellB end/start=0.3045452181/0.3045452181 (delta=1.421085472e-14)
+    LAM_ne [%]: CellA end/start=0.01276842325/0.01276842325 (delta=0), CellB end/start=0.01290506113/0.01290506113 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=15.18285242/0 (delta=-15.18285242), CellB end/start=4.185129123/0 (delta=-4.185129123)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.02245780815/0.02245780815 (delta=5.551115123e-17), CellB end/start=0.0226981344/0.0226981344 (delta=4.857225733e-17)
+    Throughput capacity [Ah]: CellA end/start=194.9924413/194.9924413 (delta=0), CellB end/start=193.5391705/193.5391705 (delta=0)
+[Cycle 41 Discharge] Cycle Start: SOC_A=95.485%, SOC_B=90.884%
+[Cycle 41 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 42 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 42] CV entry t=763500.0s V_avg=4.1878V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 42] Charge termination t=765300.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2751A) I_cell_avg_abs=0.2751A I_pack=-0.5503A
+[Cycle 42 Charge] Cycle End: SOC_A=91.660%, SOC_B=95.051%
+Cycle 21 End:
+    Loss of lithium inventory [%]: CellA=0.3156802536, CellB=0.3202831526
+    LAM_ne [%]: CellA=0.0133774475, CellB=0.01357180336
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.170571955, CellB=15.08914472
+    Loss of capacity to negative SEI [Ah]: CellA=0.02352899365, CellB=0.02387083747
+    Throughput capacity [Ah]: CellA=204.6742924, CellB=203.2973143
+    Cell A IDs: model id=277512379204752, simulation id=277512378550544, solution id=277512382870096
+    Cell B IDs: model id=277512393445072, simulation id=277512385311312, solution id=277512398179600
+Cycle 22 Start:
+    Loss of lithium inventory [%]: CellA=0.3156802536, CellB=0.3202831526
+    LAM_ne [%]: CellA=0.0133774475, CellB=0.01357180336
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.02352899365, CellB=0.02387083747
+    Throughput capacity [Ah]: CellA=204.6742924, CellB=203.2973143
+    Cell A IDs: model id=277512387748816, simulation id=277512393854864, solution id=277512397694416
+    Cell B IDs: model id=277512384000080, simulation id=277512398077776, solution id=277512391520784
+Carry-Over Check: Cycle 21 End -> Cycle 22 Start
+    Loss of lithium inventory [%]: CellA end/start=0.3156802536/0.3156802536 (delta=4.263256415e-14), CellB end/start=0.3202831526/0.3202831526 (delta=-8.526512829e-14)
+    LAM_ne [%]: CellA end/start=0.0133774475/0.0133774475 (delta=0), CellB end/start=0.01357180336/0.01357180336 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.170571955/0 (delta=-4.170571955), CellB end/start=15.08914472/0 (delta=-15.08914472)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.02352899365/0.02352899365 (delta=5.551115123e-17), CellB end/start=0.02387083747/0.02387083747 (delta=4.857225733e-17)
+    Throughput capacity [Ah]: CellA end/start=204.6742924/204.6742924 (delta=0), CellB end/start=203.2973143/203.2973143 (delta=0)
+[Cycle 43 Discharge] Cycle Start: SOC_A=91.660%, SOC_B=95.051%
+[Cycle 43 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 44 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 44] CV entry t=799620.0s V_avg=4.1863V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 44] Charge termination t=801420.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2861A) I_cell_avg_abs=0.2861A I_pack=-0.5722A
+[Cycle 44 Charge] Cycle End: SOC_A=95.220%, SOC_B=90.870%
+Cycle 22 End:
+    Loss of lithium inventory [%]: CellA=0.3312437897, CellB=0.33475468
+    LAM_ne [%]: CellA=0.01403681698, CellB=0.01418526599
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=14.48380172, CellB=4.180642614
+    Loss of capacity to negative SEI [Ah]: CellA=0.02468872911, CellB=0.02494982942
+    Throughput capacity [Ah]: CellA=214.4229107, CellB=212.8076839
+    Cell A IDs: model id=277512391071120, simulation id=277512390432720, solution id=277512372229392
+    Cell B IDs: model id=277512387389008, simulation id=277512387613648, solution id=277512373039696
+Cycle 23 Start:
+    Loss of lithium inventory [%]: CellA=0.3312437897, CellB=0.33475468
+    LAM_ne [%]: CellA=0.01403681698, CellB=0.01418526599
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.02468872911, CellB=0.02494982942
+    Throughput capacity [Ah]: CellA=214.4229107, CellB=212.8076839
+    Cell A IDs: model id=277512389507920, simulation id=277512387786448, solution id=277512387742480
+    Cell B IDs: model id=277512380052240, simulation id=277512398076112, solution id=277512391196496
+Carry-Over Check: Cycle 22 End -> Cycle 23 Start
+    Loss of lithium inventory [%]: CellA end/start=0.3312437897/0.3312437897 (delta=0), CellB end/start=0.33475468/0.33475468 (delta=-4.263256415e-14)
+    LAM_ne [%]: CellA end/start=0.01403681698/0.01403681698 (delta=0), CellB end/start=0.01418526599/0.01418526599 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=14.48380172/0 (delta=-14.48380172), CellB end/start=4.180642614/0 (delta=-4.180642614)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.02468872911/0.02468872911 (delta=5.551115123e-17), CellB end/start=0.02494982942/0.02494982942 (delta=4.857225733e-17)
+    Throughput capacity [Ah]: CellA end/start=214.4229107/214.4229107 (delta=0), CellB end/start=212.8076839/212.8076839 (delta=0)
+[Cycle 45 Discharge] Cycle Start: SOC_A=95.220%, SOC_B=90.870%
+[Cycle 45 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 46 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 46] CV entry t=836100.0s V_avg=4.1883V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 46] Charge termination t=837900.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2723A) I_cell_avg_abs=0.2723A I_pack=-0.5445A
+[Cycle 46 Charge] Cycle End: SOC_A=91.663%, SOC_B=95.114%
+Cycle 23 End:
+    Loss of lithium inventory [%]: CellA=0.3455883587, CellB=0.3504866248
+    LAM_ne [%]: CellA=0.01464490302, CellB=0.01485175458
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.173337772, CellB=15.24681446
+    Loss of capacity to negative SEI [Ah]: CellA=0.02575826443, CellB=0.02612208638
+    Throughput capacity [Ah]: CellA=224.110988, CellB=222.5626048
+    Cell A IDs: model id=277512397638544, simulation id=277512375393680, solution id=277512376382032
+    Cell B IDs: model id=277512369950224, simulation id=277512369958352, solution id=277512382421456
+Cycle 24 Start:
+    Loss of lithium inventory [%]: CellA=0.3455883587, CellB=0.3504866248
+    LAM_ne [%]: CellA=0.01464490302, CellB=0.01485175458
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.02575826443, CellB=0.02612208638
+    Throughput capacity [Ah]: CellA=224.110988, CellB=222.5626048
+    Cell A IDs: model id=277512393424464, simulation id=277512393425488, solution id=277512380859088
+    Cell B IDs: model id=277512389964880, simulation id=277512381510800, solution id=277512375348880
+Carry-Over Check: Cycle 23 End -> Cycle 24 Start
+    Loss of lithium inventory [%]: CellA end/start=0.3455883587/0.3455883587 (delta=-2.842170943e-14), CellB end/start=0.3504866248/0.3504866248 (delta=2.842170943e-14)
+    LAM_ne [%]: CellA end/start=0.01464490302/0.01464490302 (delta=0), CellB end/start=0.01485175458/0.01485175458 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.173337772/0 (delta=-4.173337772), CellB end/start=15.24681446/0 (delta=-15.24681446)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.02575826443/0.02575826443 (delta=6.245004514e-17), CellB end/start=0.02612208638/0.02612208638 (delta=6.938893904e-17)
+    Throughput capacity [Ah]: CellA end/start=224.110988/224.110988 (delta=0), CellB end/start=222.5626048/222.5626048 (delta=0)
+[Cycle 47 Discharge] Cycle Start: SOC_A=91.663%, SOC_B=95.114%
+[Cycle 47 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 48 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 48] CV entry t=872220.0s V_avg=4.1866V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 48] Charge termination t=874020.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2842A) I_cell_avg_abs=0.2842A I_pack=-0.5685A
+[Cycle 48 Charge] Cycle End: SOC_A=95.256%, SOC_B=90.866%
+Cycle 24 End:
+    Loss of lithium inventory [%]: CellA=0.3611459945, CellB=0.3649446391
+    LAM_ne [%]: CellA=0.01530402397, CellB=0.01546464884
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=14.578038, CellB=4.180811972
+    Loss of capacity to negative SEI [Ah]: CellA=0.02691756277, CellB=0.02720007865
+    Throughput capacity [Ah]: CellA=233.856304, CellB=232.0715721
+    Cell A IDs: model id=277512393485072, simulation id=277512397178448, solution id=277512380489680
+    Cell B IDs: model id=277512372292368, simulation id=277512380153360, solution id=277512369838992
+Cycle 25 Start:
+    Loss of lithium inventory [%]: CellA=0.3611459945, CellB=0.3649446391
+    LAM_ne [%]: CellA=0.01530402397, CellB=0.01546464884
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.02691756277, CellB=0.02720007865
+    Throughput capacity [Ah]: CellA=233.856304, CellB=232.0715721
+    Cell A IDs: model id=277512369375888, simulation id=277512369581584, solution id=277512378449424
+    Cell B IDs: model id=277512390368400, simulation id=277512387611088, solution id=277512372870800
+Carry-Over Check: Cycle 24 End -> Cycle 25 Start
+    Loss of lithium inventory [%]: CellA end/start=0.3611459945/0.3611459945 (delta=-4.263256415e-14), CellB end/start=0.3649446391/0.3649446391 (delta=0)
+    LAM_ne [%]: CellA end/start=0.01530402397/0.01530402397 (delta=0), CellB end/start=0.01546464884/0.01546464884 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=14.578038/0 (delta=-14.578038), CellB end/start=4.180811972/0 (delta=-4.180811972)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.02691756277/0.02691756277 (delta=6.245004514e-17), CellB end/start=0.02720007865/0.02720007865 (delta=4.857225733e-17)
+    Throughput capacity [Ah]: CellA end/start=233.856304/233.856304 (delta=0), CellB end/start=232.0715721/232.0715721 (delta=0)
+[Cycle 49 Discharge] Cycle Start: SOC_A=95.256%, SOC_B=90.866%
+[Cycle 49 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 50 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 50] CV entry t=908580.0s V_avg=4.1864V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 50] Charge termination t=910380.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2855A) I_cell_avg_abs=0.2855A I_pack=-0.5709A
+[Cycle 50 Charge] Cycle End: SOC_A=91.649%, SOC_B=94.819%
+Cycle 25 End:
+    Loss of lithium inventory [%]: CellA=0.3754707842, CellB=0.3805982297
+    LAM_ne [%]: CellA=0.01591127735, CellB=0.01612784511
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.168588673, CellB=14.54435826
+    Loss of capacity to negative SEI [Ah]: CellA=0.02798563355, CellB=0.0283665449
+    Throughput capacity [Ah]: CellA=243.5098145, CellB=241.8139259
+    Cell A IDs: model id=277512378969872, simulation id=277512378733392, solution id=277512378438032
+    Cell B IDs: model id=277512396569616, simulation id=277512379219344, solution id=277512391802704
+Cycle 26 Start:
+    Loss of lithium inventory [%]: CellA=0.3754707842, CellB=0.3805982297
+    LAM_ne [%]: CellA=0.01591127735, CellB=0.01612784511
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.02798563355, CellB=0.0283665449
+    Throughput capacity [Ah]: CellA=243.5098145, CellB=241.8139259
+    Cell A IDs: model id=277512392046608, simulation id=277512392412304, solution id=277512400489232
+    Cell B IDs: model id=277512385304144, simulation id=277512393654800, solution id=277512396496528
+Carry-Over Check: Cycle 25 End -> Cycle 26 Start
+    Loss of lithium inventory [%]: CellA end/start=0.3754707842/0.3754707842 (delta=-2.842170943e-14), CellB end/start=0.3805982297/0.3805982297 (delta=1.421085472e-14)
+    LAM_ne [%]: CellA end/start=0.01591127735/0.01591127735 (delta=0), CellB end/start=0.01612784511/0.01612784511 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.168588673/0 (delta=-4.168588673), CellB end/start=14.54435826/0 (delta=-14.54435826)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.02798563355/0.02798563355 (delta=4.857225733e-17), CellB end/start=0.0283665449/0.0283665449 (delta=5.551115123e-17)
+    Throughput capacity [Ah]: CellA end/start=243.5098145/243.5098145 (delta=0), CellB end/start=241.8139259/241.8139259 (delta=0)
+[Cycle 51 Discharge] Cycle Start: SOC_A=91.649%, SOC_B=94.819%
+[Cycle 51 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 52 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 52] CV entry t=944700.0s V_avg=4.1870V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 52] Charge termination t=946500.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2814A) I_cell_avg_abs=0.2814A I_pack=-0.5628A
+[Cycle 52 Charge] Cycle End: SOC_A=95.313%, SOC_B=90.869%
+Cycle 26 End:
+    Loss of lithium inventory [%]: CellA=0.3910224119, CellB=0.3950335297
+    LAM_ne [%]: CellA=0.01657014385, CellB=0.01673978513
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=14.72501444, CellB=4.183697487
+    Loss of capacity to negative SEI [Ah]: CellA=0.02914448436, CellB=0.02944285881
+    Throughput capacity [Ah]: CellA=253.2519364, CellB=251.3291088
+    Cell A IDs: model id=277512393259216, simulation id=277512393958352, solution id=277512371000656
+    Cell B IDs: model id=277512389328016, simulation id=277512394045136, solution id=277512370426256
+Cycle 27 Start:
+    Loss of lithium inventory [%]: CellA=0.3910224119, CellB=0.3950335297
+    LAM_ne [%]: CellA=0.01657014385, CellB=0.01673978513
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.02914448436, CellB=0.02944285881
+    Throughput capacity [Ah]: CellA=253.2519364, CellB=251.3291088
+    Cell A IDs: model id=277512399901456, simulation id=277512382648848, solution id=277512371012816
+    Cell B IDs: model id=277512380232464, simulation id=277512383192016, solution id=277512381007056
+Carry-Over Check: Cycle 26 End -> Cycle 27 Start
+    Loss of lithium inventory [%]: CellA end/start=0.3910224119/0.3910224119 (delta=1.421085472e-14), CellB end/start=0.3950335297/0.3950335297 (delta=-9.947598301e-14)
+    LAM_ne [%]: CellA end/start=0.01657014385/0.01657014385 (delta=0), CellB end/start=0.01673978513/0.01673978513 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=14.72501444/0 (delta=-14.72501444), CellB end/start=4.183697487/0 (delta=-4.183697487)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.02914448436/0.02914448436 (delta=6.245004514e-17), CellB end/start=0.02944285881/0.02944285881 (delta=4.857225733e-17)
+    Throughput capacity [Ah]: CellA end/start=253.2519364/253.2519364 (delta=0), CellB end/start=251.3291088/251.3291088 (delta=0)
+[Cycle 53 Discharge] Cycle Start: SOC_A=95.313%, SOC_B=90.869%
+[Cycle 53 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 54 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 54] CV entry t=981060.0s V_avg=4.1866V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 54] Charge termination t=982860.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2836A) I_cell_avg_abs=0.2836A I_pack=-0.5672A
+[Cycle 54 Charge] Cycle End: SOC_A=91.646%, SOC_B=94.860%
+Cycle 27 End:
+    Loss of lithium inventory [%]: CellA=0.4053339691, CellB=0.4106810722
+    LAM_ne [%]: CellA=0.01717684062, CellB=0.01740272677
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.168847932, CellB=14.63982136
+    Loss of capacity to negative SEI [Ah]: CellA=0.03021157614, CellB=0.03060887718
+    Throughput capacity [Ah]: CellA=262.904046, CellB=261.0681319
+    Cell A IDs: model id=277512375816464, simulation id=277512385228368, solution id=277512380658896
+    Cell B IDs: model id=277512414950544, simulation id=277512401084240, solution id=277512369466576
+Cycle 28 Start:
+    Loss of lithium inventory [%]: CellA=0.4053339691, CellB=0.4106810722
+    LAM_ne [%]: CellA=0.01717684062, CellB=0.01740272677
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.03021157614, CellB=0.03060887718
+    Throughput capacity [Ah]: CellA=262.904046, CellB=261.0681319
+    Cell A IDs: model id=277512373806096, simulation id=277512374026512, solution id=277512376582288
+    Cell B IDs: model id=277512377018576, simulation id=277512369280784, solution id=277512410411664
+Carry-Over Check: Cycle 27 End -> Cycle 28 Start
+    Loss of lithium inventory [%]: CellA end/start=0.4053339691/0.4053339691 (delta=0), CellB end/start=0.4106810722/0.4106810722 (delta=-5.684341886e-14)
+    LAM_ne [%]: CellA end/start=0.01717684062/0.01717684062 (delta=0), CellB end/start=0.01740272677/0.01740272677 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.168847932/0 (delta=-4.168847932), CellB end/start=14.63982136/0 (delta=-14.63982136)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.03021157614/0.03021157614 (delta=4.857225733e-17), CellB end/start=0.03060887718/0.03060887718 (delta=4.163336342e-17)
+    Throughput capacity [Ah]: CellA end/start=262.904046/262.904046 (delta=0), CellB end/start=261.0681319/261.0681319 (delta=0)
+[Cycle 55 Discharge] Cycle Start: SOC_A=91.646%, SOC_B=94.860%
+[Cycle 55 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 56 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 56] CV entry t=1017180.0s V_avg=4.1873V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 56] Charge termination t=1018980.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2795A) I_cell_avg_abs=0.2795A I_pack=-0.5590A
+[Cycle 56 Charge] Cycle End: SOC_A=95.351%, SOC_B=90.866%
+Cycle 28 End:
+    Loss of lithium inventory [%]: CellA=0.4208795321, CellB=0.4251023855
+    LAM_ne [%]: CellA=0.01783545161, CellB=0.01801407876
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=14.82554124, CellB=4.184038004
+    Loss of capacity to negative SEI [Ah]: CellA=0.03136997754, CellB=0.03168415684
+    Throughput capacity [Ah]: CellA=272.6427372, CellB=270.5824038
+    Cell A IDs: model id=277512386878352, simulation id=277512397643024, solution id=277512370485520
+    Cell B IDs: model id=277512380232144, simulation id=277512381018576, solution id=277512394669584
+Cycle 29 Start:
+    Loss of lithium inventory [%]: CellA=0.4208795321, CellB=0.4251023855
+    LAM_ne [%]: CellA=0.01783545161, CellB=0.01801407876
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.03136997754, CellB=0.03168415684
+    Throughput capacity [Ah]: CellA=272.6427372, CellB=270.5824038
+    Cell A IDs: model id=277512372646416, simulation id=277512383116880, solution id=277512373034640
+    Cell B IDs: model id=277512392437008, simulation id=277512393076432, solution id=277512368107920
+Carry-Over Check: Cycle 28 End -> Cycle 29 Start
+    Loss of lithium inventory [%]: CellA end/start=0.4208795321/0.4208795321 (delta=-8.526512829e-14), CellB end/start=0.4251023855/0.4251023855 (delta=-5.684341886e-14)
+    LAM_ne [%]: CellA end/start=0.01783545161/0.01783545161 (delta=0), CellB end/start=0.01801407876/0.01801407876 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=14.82554124/0 (delta=-14.82554124), CellB end/start=4.184038004/0 (delta=-4.184038004)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.03136997754/0.03136997754 (delta=4.163336342e-17), CellB end/start=0.03168415684/0.03168415684 (delta=4.857225733e-17)
+    Throughput capacity [Ah]: CellA end/start=272.6427372/272.6427372 (delta=0), CellB end/start=270.5824038/270.5824038 (delta=0)
+[Cycle 57 Discharge] Cycle Start: SOC_A=95.351%, SOC_B=90.866%
+[Cycle 57 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 58 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 58] CV entry t=1053540.0s V_avg=4.1870V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 58] Charge termination t=1055340.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2817A) I_cell_avg_abs=0.2817A I_pack=-0.5633A
+[Cycle 58 Charge] Cycle End: SOC_A=91.643%, SOC_B=94.903%
+Cycle 29 End:
+    Loss of lithium inventory [%]: CellA=0.4351773156, CellB=0.4407437402
+    LAM_ne [%]: CellA=0.0184415691, CellB=0.0186767598
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.169256589, CellB=14.73965115
+    Loss of capacity to negative SEI [Ah]: CellA=0.03243605045, CellB=0.03284971686
+    Throughput capacity [Ah]: CellA=282.2939185, CellB=280.3179793
+    Cell A IDs: model id=277512372166864, simulation id=277512372005776, solution id=277512398167888
+    Cell B IDs: model id=277512386878736, simulation id=277512399138960, solution id=277512375339600
+Cycle 30 Start:
+    Loss of lithium inventory [%]: CellA=0.4351773156, CellB=0.4407437402
+    LAM_ne [%]: CellA=0.0184415691, CellB=0.0186767598
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.03243605045, CellB=0.03284971686
+    Throughput capacity [Ah]: CellA=282.2939185, CellB=280.3179793
+    Cell A IDs: model id=277512393056208, simulation id=277512369436880, solution id=277512378439248
+    Cell B IDs: model id=277512380325072, simulation id=277512371010896, solution id=277512393612048
+Carry-Over Check: Cycle 29 End -> Cycle 30 Start
+    Loss of lithium inventory [%]: CellA end/start=0.4351773156/0.4351773156 (delta=8.526512829e-14), CellB end/start=0.4407437402/0.4407437402 (delta=4.263256415e-14)
+    LAM_ne [%]: CellA end/start=0.0184415691/0.0184415691 (delta=0), CellB end/start=0.0186767598/0.0186767598 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.169256589/0 (delta=-4.169256589), CellB end/start=14.73965115/0 (delta=-14.73965115)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.03243605045/0.03243605045 (delta=6.245004514e-17), CellB end/start=0.03284971686/0.03284971686 (delta=4.857225733e-17)
+    Throughput capacity [Ah]: CellA end/start=282.2939185/282.2939185 (delta=0), CellB end/start=280.3179793/280.3179793 (delta=0)
+[Cycle 59 Discharge] Cycle Start: SOC_A=91.643%, SOC_B=94.903%
+[Cycle 59 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 60 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 60] CV entry t=1089660.0s V_avg=4.1876V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 60] Charge termination t=1091460.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2776A) I_cell_avg_abs=0.2776A I_pack=-0.5552A
+[Cycle 60 Charge] Cycle End: SOC_A=95.389%, SOC_B=90.863%
+Cycle 30 End:
+    Loss of lithium inventory [%]: CellA=0.4507168251, CellB=0.4551511059
+    LAM_ne [%]: CellA=0.01909992511, CellB=0.01928752522
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=14.92683853, CellB=4.184367976
+    Loss of capacity to negative SEI [Ah]: CellA=0.03359400337, CellB=0.03392396481
+    Throughput capacity [Ah]: CellA=292.0291833, CellB=289.8313107
+    Cell A IDs: model id=277512372858192, simulation id=277512372887376, solution id=277512388384912
+    Cell B IDs: model id=277512373666384, simulation id=277512374180624, solution id=277512388695568
+Cycle 31 Start:
+    Loss of lithium inventory [%]: CellA=0.4507168251, CellB=0.4551511059
+    LAM_ne [%]: CellA=0.01909992511, CellB=0.01928752522
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.03359400337, CellB=0.03392396481
+    Throughput capacity [Ah]: CellA=292.0291833, CellB=289.8313107
+    Cell A IDs: model id=277512399109584, simulation id=277512392943824, solution id=277512376197392
+    Cell B IDs: model id=277512391204176, simulation id=277512410464464, solution id=277512397244304
+Carry-Over Check: Cycle 30 End -> Cycle 31 Start
+    Loss of lithium inventory [%]: CellA end/start=0.4507168251/0.4507168251 (delta=0), CellB end/start=0.4551511059/0.4551511059 (delta=-5.684341886e-14)
+    LAM_ne [%]: CellA end/start=0.01909992511/0.01909992511 (delta=0), CellB end/start=0.01928752522/0.01928752522 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=14.92683853/0 (delta=-14.92683853), CellB end/start=4.184367976/0 (delta=-4.184367976)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.03359400337/0.03359400337 (delta=4.163336342e-17), CellB end/start=0.03392396481/0.03392396481 (delta=5.551115123e-17)
+    Throughput capacity [Ah]: CellA end/start=292.0291833/292.0291833 (delta=0), CellB end/start=289.8313107/289.8313107 (delta=0)
+[Cycle 61 Discharge] Cycle Start: SOC_A=95.389%, SOC_B=90.863%
+[Cycle 61 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 62 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 62] CV entry t=1126020.0s V_avg=4.1873V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 62] Charge termination t=1127820.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2797A) I_cell_avg_abs=0.2797A I_pack=-0.5595A
+[Cycle 62 Charge] Cycle End: SOC_A=91.640%, SOC_B=94.945%
+Cycle 31 End:
+    Loss of lithium inventory [%]: CellA=0.4650008811, CellB=0.470786276
+    LAM_ne [%]: CellA=0.01970546519, CellB=0.0199499458
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.169667171, CellB=14.84068846
+    Loss of capacity to negative SEI [Ah]: CellA=0.03465906072, CellB=0.03508906673
+    Throughput capacity [Ah]: CellA=301.6794423, CellB=299.5634375
+    Cell A IDs: model id=277512391383120, simulation id=277512394106704, solution id=277512393411984
+    Cell B IDs: model id=277512368109840, simulation id=277512367011216, solution id=277512389860368
+Cycle 32 Start:
+    Loss of lithium inventory [%]: CellA=0.4650008811, CellB=0.470786276
+    LAM_ne [%]: CellA=0.01970546519, CellB=0.0199499458
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.03465906072, CellB=0.03508906673
+    Throughput capacity [Ah]: CellA=301.6794423, CellB=299.5634375
+    Cell A IDs: model id=277512368878032, simulation id=277512394083536, solution id=277512383215184
+    Cell B IDs: model id=277512369729680, simulation id=277512370082384, solution id=277512383213200
+Carry-Over Check: Cycle 31 End -> Cycle 32 Start
+    Loss of lithium inventory [%]: CellA end/start=0.4650008811/0.4650008811 (delta=-5.684341886e-14), CellB end/start=0.470786276/0.470786276 (delta=5.684341886e-14)
+    LAM_ne [%]: CellA end/start=0.01970546519/0.01970546519 (delta=0), CellB end/start=0.0199499458/0.0199499458 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.169667171/0 (delta=-4.169667171), CellB end/start=14.84068846/0 (delta=-14.84068846)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.03465906072/0.03465906072 (delta=6.245004514e-17), CellB end/start=0.03508906673/0.03508906673 (delta=5.551115123e-17)
+    Throughput capacity [Ah]: CellA end/start=301.6794423/301.6794423 (delta=0), CellB end/start=299.5634375/299.5634375 (delta=0)
+[Cycle 63 Discharge] Cycle Start: SOC_A=91.640%, SOC_B=94.945%
+[Cycle 63 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 64 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 64] CV entry t=1162140.0s V_avg=4.1879V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 64] Charge termination t=1163940.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2757A) I_cell_avg_abs=0.2757A I_pack=-0.5514A
+[Cycle 64 Charge] Cycle End: SOC_A=95.426%, SOC_B=90.859%
+Cycle 32 End:
+    Loss of lithium inventory [%]: CellA=0.4805343541, CellB=0.485179694
+    LAM_ne [%]: CellA=0.02036356697, CellB=0.02056012459
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=15.0294778, CellB=4.18469846
+    Loss of capacity to negative SEI [Ah]: CellA=0.03581656649, CellB=0.03616228288
+    Throughput capacity [Ah]: CellA=311.4112818, CellB=309.0758311
+    Cell A IDs: model id=277512396075280, simulation id=277512392044304, solution id=277512388606672
+    Cell B IDs: model id=277512410447312, simulation id=277512384708368, solution id=277512387519888
+Cycle 33 Start:
+    Loss of lithium inventory [%]: CellA=0.4805343541, CellB=0.485179694
+    LAM_ne [%]: CellA=0.02036356697, CellB=0.02056012459
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.03581656649, CellB=0.03616228288
+    Throughput capacity [Ah]: CellA=311.4112818, CellB=309.0758311
+    Cell A IDs: model id=277512397824272, simulation id=277512392106640, solution id=277512380343504
+    Cell B IDs: model id=277512367294672, simulation id=277512388393936, solution id=277512377198928
+Carry-Over Check: Cycle 32 End -> Cycle 33 Start
+    Loss of lithium inventory [%]: CellA end/start=0.4805343541/0.4805343541 (delta=-8.526512829e-14), CellB end/start=0.485179694/0.485179694 (delta=-2.842170943e-14)
+    LAM_ne [%]: CellA end/start=0.02036356697/0.02036356697 (delta=0), CellB end/start=0.02056012459/0.02056012459 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=15.0294778/0 (delta=-15.0294778), CellB end/start=4.18469846/0 (delta=-4.18469846)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.03581656649/0.03581656649 (delta=4.163336342e-17), CellB end/start=0.03616228288/0.03616228288 (delta=4.163336342e-17)
+    Throughput capacity [Ah]: CellA end/start=311.4112818/311.4112818 (delta=0), CellB end/start=309.0758311/309.0758311 (delta=0)
+[Cycle 65 Discharge] Cycle Start: SOC_A=95.426%, SOC_B=90.859%
+[Cycle 65 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 66 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 66] CV entry t=1198500.0s V_avg=4.1876V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 66] Charge termination t=1200300.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2778A) I_cell_avg_abs=0.2778A I_pack=-0.5556A
+[Cycle 66 Charge] Cycle End: SOC_A=91.637%, SOC_B=94.987%
+Cycle 33 End:
+    Loss of lithium inventory [%]: CellA=0.4948046754, CellB=0.5008087256
+    LAM_ne [%]: CellA=0.02096852935, CellB=0.02122228675
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.170077901, CellB=14.94275717
+    Loss of capacity to negative SEI [Ah]: CellA=0.03688060773, CellB=0.03732693027
+    Throughput capacity [Ah]: CellA=321.060619, CellB=318.8045065
+    Cell A IDs: model id=277512371803600, simulation id=277512371998544, solution id=277512384707024
+    Cell B IDs: model id=277512392478864, simulation id=277512392475600, solution id=277512410605392
+Cycle 34 Start:
+    Loss of lithium inventory [%]: CellA=0.4948046754, CellB=0.5008087256
+    LAM_ne [%]: CellA=0.02096852935, CellB=0.02122228675
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.03688060773, CellB=0.03732693027
+    Throughput capacity [Ah]: CellA=321.060619, CellB=318.8045065
+    Cell A IDs: model id=277512367260304, simulation id=277512382191824, solution id=277512394076368
+    Cell B IDs: model id=277512396509904, simulation id=277512383275280, solution id=277512384011920
+Carry-Over Check: Cycle 33 End -> Cycle 34 Start
+    Loss of lithium inventory [%]: CellA end/start=0.4948046754/0.4948046754 (delta=1.136868377e-13), CellB end/start=0.5008087256/0.5008087256 (delta=-2.842170943e-14)
+    LAM_ne [%]: CellA end/start=0.02096852935/0.02096852935 (delta=0), CellB end/start=0.02122228675/0.02122228675 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.170077901/0 (delta=-4.170077901), CellB end/start=14.94275717/0 (delta=-14.94275717)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.03688060773/0.03688060773 (delta=4.857225733e-17), CellB end/start=0.03732693027/0.03732693027 (delta=6.938893904e-17)
+    Throughput capacity [Ah]: CellA end/start=321.060619/321.060619 (delta=0), CellB end/start=318.8045065/318.8045065 (delta=0)
+[Cycle 67 Discharge] Cycle Start: SOC_A=91.637%, SOC_B=94.987%
+[Cycle 67 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 68 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 68] CV entry t=1234620.0s V_avg=4.1882V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 68] Charge termination t=1236420.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2738A) I_cell_avg_abs=0.2738A I_pack=-0.5476A
+[Cycle 68 Charge] Cycle End: SOC_A=95.464%, SOC_B=90.856%
+Cycle 34 End:
+    Loss of lithium inventory [%]: CellA=0.5103321128, CellB=0.5151882103
+    LAM_ne [%]: CellA=0.02162637695, CellB=0.02183187946
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=15.13331848, CellB=4.18503023
+    Loss of capacity to negative SEI [Ah]: CellA=0.03803766644, CellB=0.0383991156
+    Throughput capacity [Ah]: CellA=330.7890322, CellB=328.3159661
+    Cell A IDs: model id=277512379164176, simulation id=277512378627664, solution id=277512366339600
+    Cell B IDs: model id=277512369277392, simulation id=277512369548496, solution id=277512369541840
+Cycle 35 Start:
+    Loss of lithium inventory [%]: CellA=0.5103321128, CellB=0.5151882103
+    LAM_ne [%]: CellA=0.02162637695, CellB=0.02183187946
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.03803766644, CellB=0.0383991156
+    Throughput capacity [Ah]: CellA=330.7890322, CellB=328.3159661
+    Cell A IDs: model id=277512383199056, simulation id=277512366316624, solution id=277512381549328
+    Cell B IDs: model id=277512380686288, simulation id=277512374701584, solution id=277512392930896
+Carry-Over Check: Cycle 34 End -> Cycle 35 Start
+    Loss of lithium inventory [%]: CellA end/start=0.5103321128/0.5103321128 (delta=-1.421085472e-14), CellB end/start=0.5151882103/0.5151882103 (delta=0)
+    LAM_ne [%]: CellA end/start=0.02162637695/0.02162637695 (delta=0), CellB end/start=0.02183187946/0.02183187946 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=15.13331848/0 (delta=-15.13331848), CellB end/start=4.18503023/0 (delta=-4.18503023)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.03803766644/0.03803766644 (delta=6.245004514e-17), CellB end/start=0.0383991156/0.0383991156 (delta=5.551115123e-17)
+    Throughput capacity [Ah]: CellA end/start=330.7890322/330.7890322 (delta=0), CellB end/start=328.3159661/328.3159661 (delta=0)
+[Cycle 69 Discharge] Cycle Start: SOC_A=95.464%, SOC_B=90.856%
+[Cycle 69 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 70 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 70] CV entry t=1270980.0s V_avg=4.1879V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 70] Charge termination t=1272780.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2759A) I_cell_avg_abs=0.2759A I_pack=-0.5518A
+[Cycle 70 Charge] Cycle End: SOC_A=91.635%, SOC_B=95.029%
+Cycle 35 End:
+    Loss of lithium inventory [%]: CellA=0.5245887238, CellB=0.5308110652
+    LAM_ne [%]: CellA=0.02223076263, CellB=0.02249378156
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.170489328, CellB=15.04619214
+    Loss of capacity to negative SEI [Ah]: CellA=0.03910069335, CellB=0.03956330558
+    Throughput capacity [Ah]: CellA=340.4374497, CellB=338.0411913
+    Cell A IDs: model id=277512431863952, simulation id=277512376345424, solution id=277512393136848
+    Cell B IDs: model id=277512392169552, simulation id=277512387744528, solution id=277512400494608
+Cycle 36 Start:
+    Loss of lithium inventory [%]: CellA=0.5245887238, CellB=0.5308110652
+    LAM_ne [%]: CellA=0.02223076263, CellB=0.02249378156
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.03910069335, CellB=0.03956330558
+    Throughput capacity [Ah]: CellA=340.4374497, CellB=338.0411913
+    Cell A IDs: model id=277512386919696, simulation id=277512387511504, solution id=277512387253584
+    Cell B IDs: model id=277512388036816, simulation id=277512374290320, solution id=277512399160848
+Carry-Over Check: Cycle 35 End -> Cycle 36 Start
+    Loss of lithium inventory [%]: CellA end/start=0.5245887238/0.5245887238 (delta=8.526512829e-14), CellB end/start=0.5308110652/0.5308110652 (delta=-2.842170943e-14)
+    LAM_ne [%]: CellA end/start=0.02223076263/0.02223076263 (delta=0), CellB end/start=0.02249378156/0.02249378156 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.170489328/0 (delta=-4.170489328), CellB end/start=15.04619214/0 (delta=-15.04619214)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.03910069335/0.03910069335 (delta=4.857225733e-17), CellB end/start=0.03956330558/0.03956330558 (delta=4.857225733e-17)
+    Throughput capacity [Ah]: CellA end/start=340.4374497/340.4374497 (delta=0), CellB end/start=338.0411913/338.0411913 (delta=0)
+[Cycle 71 Discharge] Cycle Start: SOC_A=91.635%, SOC_B=95.029%
+[Cycle 71 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 72 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 72] CV entry t=1306980.0s V_avg=4.1863V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 72] Charge termination t=1308780.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2870A) I_cell_avg_abs=0.2870A I_pack=-0.5740A
+[Cycle 72 Charge] Cycle End: SOC_A=95.197%, SOC_B=90.841%
+Cycle 36 End:
+    Loss of lithium inventory [%]: CellA=0.5400383167, CellB=0.5451708489
+    LAM_ne [%]: CellA=0.02288533904, CellB=0.02310254463
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=14.43726717, CellB=4.180541918
+    Loss of capacity to negative SEI [Ah]: CellA=0.04025199851, CellB=0.04063403169
+    Throughput capacity [Ah]: CellA=350.153314, CellB=347.5180764
+    Cell A IDs: model id=277512397689104, simulation id=277512377383888, solution id=277512366308432
+    Cell B IDs: model id=277512398236880, simulation id=277512398155664, solution id=277512399286864
+Cycle 37 Start:
+    Loss of lithium inventory [%]: CellA=0.5400383167, CellB=0.5451708489
+    LAM_ne [%]: CellA=0.02288533904, CellB=0.02310254463
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.04025199851, CellB=0.04063403169
+    Throughput capacity [Ah]: CellA=350.153314, CellB=347.5180764
+    Cell A IDs: model id=277512392322448, simulation id=277512368362384, solution id=277512379162704
+    Cell B IDs: model id=277512383286352, simulation id=277512379452880, solution id=277512379024656
+Carry-Over Check: Cycle 36 End -> Cycle 37 Start
+    Loss of lithium inventory [%]: CellA end/start=0.5400383167/0.5400383167 (delta=-1.136868377e-13), CellB end/start=0.5451708489/0.5451708489 (delta=7.105427358e-14)
+    LAM_ne [%]: CellA end/start=0.02288533904/0.02288533904 (delta=0), CellB end/start=0.02310254463/0.02310254463 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=14.43726717/0 (delta=-14.43726717), CellB end/start=4.180541918/0 (delta=-4.180541918)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.04025199851/0.04025199851 (delta=3.469446952e-17), CellB end/start=0.04063403169/0.04063403169 (delta=5.551115123e-17)
+    Throughput capacity [Ah]: CellA end/start=350.153314/350.153314 (delta=0), CellB end/start=347.5180764/347.5180764 (delta=0)
+[Cycle 73 Discharge] Cycle Start: SOC_A=95.197%, SOC_B=90.841%
+[Cycle 73 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 74 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 74] CV entry t=1343340.0s V_avg=4.1883V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 74] Charge termination t=1345140.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2731A) I_cell_avg_abs=0.2731A I_pack=-0.5461A
+[Cycle 74 Charge] Cycle End: SOC_A=91.637%, SOC_B=95.092%
+Cycle 37 End:
+    Loss of lithium inventory [%]: CellA=0.554272584, CellB=0.5607877814
+    LAM_ne [%]: CellA=0.02348878605, CellB=0.02376419605
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.173259157, CellB=15.20254677
+    Loss of capacity to negative SEI [Ah]: CellA=0.04131337444, CellB=0.04179778076
+    Throughput capacity [Ah]: CellA=359.8079844, CellB=357.2401044
+    Cell A IDs: model id=277512372433360, simulation id=277512372600720, solution id=277512387898704
+    Cell B IDs: model id=277512392421968, simulation id=277512398190352, solution id=277512369904336
+Cycle 38 Start:
+    Loss of lithium inventory [%]: CellA=0.554272584, CellB=0.5607877814
+    LAM_ne [%]: CellA=0.02348878605, CellB=0.02376419605
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.04131337444, CellB=0.04179778076
+    Throughput capacity [Ah]: CellA=359.8079844, CellB=357.2401044
+    Cell A IDs: model id=277512388639056, simulation id=277512373835408, solution id=277512379434128
+    Cell B IDs: model id=277512366676048, simulation id=277512393591888, solution id=277512385221520
+Carry-Over Check: Cycle 37 End -> Cycle 38 Start
+    Loss of lithium inventory [%]: CellA end/start=0.554272584/0.554272584 (delta=-4.263256415e-14), CellB end/start=0.5607877814/0.5607877814 (delta=-5.684341886e-14)
+    LAM_ne [%]: CellA end/start=0.02348878605/0.02348878605 (delta=0), CellB end/start=0.02376419605/0.02376419605 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.173259157/0 (delta=-4.173259157), CellB end/start=15.20254677/0 (delta=-15.20254677)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.04131337444/0.04131337444 (delta=5.551115123e-17), CellB end/start=0.04179778076/0.04179778076 (delta=6.245004514e-17)
+    Throughput capacity [Ah]: CellA end/start=359.8079844/359.8079844 (delta=0), CellB end/start=357.2401044/357.2401044 (delta=0)
+[Cycle 75 Discharge] Cycle Start: SOC_A=91.637%, SOC_B=95.092%
+[Cycle 75 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 76 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 76] CV entry t=1379340.0s V_avg=4.1866V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 76] Charge termination t=1381140.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2852A) I_cell_avg_abs=0.2852A I_pack=-0.5703A
+[Cycle 76 Charge] Cycle End: SOC_A=95.234%, SOC_B=90.838%
+Cycle 38 End:
+    Loss of lithium inventory [%]: CellA=0.5697163383, CellB=0.5751342881
+    LAM_ne [%]: CellA=0.0241431167, CellB=0.02437240044
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=14.53045781, CellB=4.180707223
+    Loss of capacity to negative SEI [Ah]: CellA=0.04246424734, CellB=0.04286752424
+    Throughput capacity [Ah]: CellA=369.5205731, CellB=366.7155855
+    Cell A IDs: model id=277512365295952, simulation id=277512388162832, solution id=277512367187280
+    Cell B IDs: model id=277512377092048, simulation id=277512373978960, solution id=277512364061264
+Cycle 39 Start:
+    Loss of lithium inventory [%]: CellA=0.5697163383, CellB=0.5751342881
+    LAM_ne [%]: CellA=0.0241431167, CellB=0.02437240044
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.04246424734, CellB=0.04286752424
+    Throughput capacity [Ah]: CellA=369.5205731, CellB=366.7155855
+    Cell A IDs: model id=277512376204112, simulation id=277512397820880, solution id=277512368289680
+    Cell B IDs: model id=277512364394832, simulation id=277512378131856, solution id=277512385702288
+Carry-Over Check: Cycle 38 End -> Cycle 39 Start
+    Loss of lithium inventory [%]: CellA end/start=0.5697163383/0.5697163383 (delta=2.842170943e-14), CellB end/start=0.5751342881/0.5751342881 (delta=1.421085472e-14)
+    LAM_ne [%]: CellA end/start=0.0241431167/0.0241431167 (delta=0), CellB end/start=0.02437240044/0.02437240044 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=14.53045781/0 (delta=-14.53045781), CellB end/start=4.180707223/0 (delta=-4.180707223)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.04246424734/0.04246424734 (delta=4.857225733e-17), CellB end/start=0.04286752424/0.04286752424 (delta=6.245004514e-17)
+    Throughput capacity [Ah]: CellA end/start=369.5205731/369.5205731 (delta=0), CellB end/start=366.7155855/366.7155855 (delta=0)
+[Cycle 77 Discharge] Cycle Start: SOC_A=95.234%, SOC_B=90.838%
+[Cycle 77 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 78 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 78] CV entry t=1415580.0s V_avg=4.1864V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 78] Charge termination t=1417380.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2863A) I_cell_avg_abs=0.2863A I_pack=-0.5726A
+[Cycle 78 Charge] Cycle End: SOC_A=91.623%, SOC_B=94.796%
+Cycle 39 End:
+    Loss of lithium inventory [%]: CellA=0.583930986, CellB=0.590673148
+    LAM_ne [%]: CellA=0.02474573764, CellB=0.02503077066
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.168507226, CellB=14.50267019
+    Loss of capacity to negative SEI [Ah]: CellA=0.04352417033, CellB=0.04402550216
+    Throughput capacity [Ah]: CellA=379.1406748, CellB=376.4250403
+    Cell A IDs: model id=277512379745296, simulation id=277512368762064, solution id=277512362848848
+    Cell B IDs: model id=277512381895632, simulation id=277512381893456, solution id=277512382467152
+Cycle 40 Start:
+    Loss of lithium inventory [%]: CellA=0.583930986, CellB=0.590673148
+    LAM_ne [%]: CellA=0.02474573764, CellB=0.02503077066
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.04352417033, CellB=0.04402550216
+    Throughput capacity [Ah]: CellA=379.1406748, CellB=376.4250403
+    Cell A IDs: model id=277512383588624, simulation id=277512383601232, solution id=277512371123088
+    Cell B IDs: model id=277512370756432, simulation id=277512382467024, solution id=277512381536656
+Carry-Over Check: Cycle 39 End -> Cycle 40 Start
+    Loss of lithium inventory [%]: CellA end/start=0.583930986/0.583930986 (delta=-7.105427358e-14), CellB end/start=0.590673148/0.590673148 (delta=-5.684341886e-14)
+    LAM_ne [%]: CellA end/start=0.02474573764/0.02474573764 (delta=0), CellB end/start=0.02503077066/0.02503077066 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.168507226/0 (delta=-4.168507226), CellB end/start=14.50267019/0 (delta=-14.50267019)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.04352417033/0.04352417033 (delta=5.551115123e-17), CellB end/start=0.04402550216/0.04402550216 (delta=4.163336342e-17)
+    Throughput capacity [Ah]: CellA end/start=379.1406748/379.1406748 (delta=0), CellB end/start=376.4250403/376.4250403 (delta=0)
+[Cycle 79 Discharge] Cycle Start: SOC_A=91.623%, SOC_B=94.796%
+[Cycle 79 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 80 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 80] CV entry t=1451580.0s V_avg=4.1870V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 80] Charge termination t=1453380.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2823A) I_cell_avg_abs=0.2823A I_pack=-0.5647A
+[Cycle 80 Charge] Cycle End: SOC_A=95.290%, SOC_B=90.840%
+Cycle 40 End:
+    Loss of lithium inventory [%]: CellA=0.5993688099, CellB=0.6049969709
+    LAM_ne [%]: CellA=0.02539981724, CellB=0.02563802216
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=14.67604566, CellB=4.183597543
+    Loss of capacity to negative SEI [Ah]: CellA=0.04467460167, CellB=0.04509356964
+    Throughput capacity [Ah]: CellA=388.850094, CellB=385.9067639
+    Cell A IDs: model id=277512379505360, simulation id=277512382892112, solution id=277512375390352
+    Cell B IDs: model id=277512367846096, simulation id=277512391299152, solution id=277512387523152
+Cycle 41 Start:
+    Loss of lithium inventory [%]: CellA=0.5993688099, CellB=0.6049969709
+    LAM_ne [%]: CellA=0.02539981724, CellB=0.02563802216
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.04467460167, CellB=0.04509356964
+    Throughput capacity [Ah]: CellA=388.850094, CellB=385.9067639
+    Cell A IDs: model id=277512393058512, simulation id=277512398075024, solution id=277512393333840
+    Cell B IDs: model id=277512388151568, simulation id=277512394707856, solution id=277512374117008
+Carry-Over Check: Cycle 40 End -> Cycle 41 Start
+    Loss of lithium inventory [%]: CellA end/start=0.5993688099/0.5993688099 (delta=-1.421085472e-14), CellB end/start=0.6049969709/0.6049969709 (delta=4.263256415e-14)
+    LAM_ne [%]: CellA end/start=0.02539981724/0.02539981724 (delta=0), CellB end/start=0.02563802216/0.02563802216 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=14.67604566/0 (delta=-14.67604566), CellB end/start=4.183597543/0 (delta=-4.183597543)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.04467460167/0.04467460167 (delta=4.163336342e-17), CellB end/start=0.04509356964/0.04509356964 (delta=4.857225733e-17)
+    Throughput capacity [Ah]: CellA end/start=388.850094/388.850094 (delta=0), CellB end/start=385.9067639/385.9067639 (delta=0)
+[Cycle 81 Discharge] Cycle Start: SOC_A=95.290%, SOC_B=90.840%
+[Cycle 81 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 82 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 82] CV entry t=1487820.0s V_avg=4.1867V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 82] Charge termination t=1489620.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2844A) I_cell_avg_abs=0.2844A I_pack=-0.5688A
+[Cycle 82 Charge] Cycle End: SOC_A=91.620%, SOC_B=94.837%
+Cycle 41 End:
+    Loss of lithium inventory [%]: CellA=0.613570376, CellB=0.6205298905
+    LAM_ne [%]: CellA=0.02600188761, CellB=0.02629614288
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.168761649, CellB=14.5970945
+    Loss of capacity to negative SEI [Ah]: CellA=0.0457335563, CellB=0.04625110871
+    Throughput capacity [Ah]: CellA=398.4687937, CellB=395.6129142
+    Cell A IDs: model id=277512366326544, simulation id=277512366736784, solution id=277512368104528
+    Cell B IDs: model id=277512398234512, simulation id=277512387047568, solution id=277512394011280
+Cycle 42 Start:
+    Loss of lithium inventory [%]: CellA=0.613570376, CellB=0.6205298905
+    LAM_ne [%]: CellA=0.02600188761, CellB=0.02629614288
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.0457335563, CellB=0.04625110871
+    Throughput capacity [Ah]: CellA=398.4687937, CellB=395.6129142
+    Cell A IDs: model id=277512367146064, simulation id=277512367048336, solution id=277512377543568
+    Cell B IDs: model id=277512397649488, simulation id=277512397650256, solution id=277512395965840
+Carry-Over Check: Cycle 41 End -> Cycle 42 Start
+    Loss of lithium inventory [%]: CellA end/start=0.613570376/0.613570376 (delta=2.842170943e-14), CellB end/start=0.6205298905/0.6205298905 (delta=-2.842170943e-14)
+    LAM_ne [%]: CellA end/start=0.02600188761/0.02600188761 (delta=0), CellB end/start=0.02629614288/0.02629614288 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.168761649/0 (delta=-4.168761649), CellB end/start=14.5970945/0 (delta=-14.5970945)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.0457335563/0.0457335563 (delta=5.551115123e-17), CellB end/start=0.04625110871/0.04625110871 (delta=5.551115123e-17)
+    Throughput capacity [Ah]: CellA end/start=398.4687937/398.4687937 (delta=0), CellB end/start=395.6129142/395.6129142 (delta=0)
+[Cycle 83 Discharge] Cycle Start: SOC_A=91.620%, SOC_B=94.837%
+[Cycle 83 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 84 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 84] CV entry t=1523820.0s V_avg=4.1873V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 84] Charge termination t=1525620.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2804A) I_cell_avg_abs=0.2804A I_pack=-0.5609A
+[Cycle 84 Charge] Cycle End: SOC_A=95.328%, SOC_B=90.837%
+Cycle 42 End:
+    Loss of lithium inventory [%]: CellA=0.6290022105, CellB=0.6348398264
+    LAM_ne [%]: CellA=0.02665571505, CellB=0.02690280989
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=14.77519859, CellB=4.183934207
+    Loss of capacity to negative SEI [Ah]: CellA=0.04688354412, CellB=0.04731814817
+    Throughput capacity [Ah]: CellA=408.174804, CellB=405.0937274
+    Cell A IDs: model id=277512368615568, simulation id=277512369004048, solution id=277512383125072
+    Cell B IDs: model id=277512392715728, simulation id=277512393086608, solution id=277512371123856
+Cycle 43 Start:
+    Loss of lithium inventory [%]: CellA=0.6290022105, CellB=0.6348398264
+    LAM_ne [%]: CellA=0.02665571505, CellB=0.02690280989
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.04688354412, CellB=0.04731814817
+    Throughput capacity [Ah]: CellA=408.174804, CellB=405.0937274
+    Cell A IDs: model id=277512397692432, simulation id=277512387899536, solution id=277512368366032
+    Cell B IDs: model id=277512373692944, simulation id=277512396444176, solution id=277512376341840
+Carry-Over Check: Cycle 42 End -> Cycle 43 Start
+    Loss of lithium inventory [%]: CellA end/start=0.6290022105/0.6290022105 (delta=0), CellB end/start=0.6348398264/0.6348398264 (delta=-2.842170943e-14)
+    LAM_ne [%]: CellA end/start=0.02665571505/0.02665571505 (delta=0), CellB end/start=0.02690280989/0.02690280989 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=14.77519859/0 (delta=-14.77519859), CellB end/start=4.183934207/0 (delta=-4.183934207)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.04688354412/0.04688354412 (delta=5.551115123e-17), CellB end/start=0.04731814817/0.04731814817 (delta=4.163336342e-17)
+    Throughput capacity [Ah]: CellA end/start=408.174804/408.174804 (delta=0), CellB end/start=405.0937274/405.0937274 (delta=0)
+[Cycle 85 Discharge] Cycle Start: SOC_A=95.328%, SOC_B=90.837%
+[Cycle 85 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 86 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 86] CV entry t=1560060.0s V_avg=4.1870V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 86] Charge termination t=1561860.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2825A) I_cell_avg_abs=0.2825A I_pack=-0.5650A
+[Cycle 86 Charge] Cycle End: SOC_A=91.617%, SOC_B=94.880%
+Cycle 43 End:
+    Loss of lithium inventory [%]: CellA=0.6431901689, CellB=0.650366631
+    LAM_ne [%]: CellA=0.02725721293, CellB=0.02756067321
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.169167017, CellB=14.69572048
+    Loss of capacity to negative SEI [Ah]: CellA=0.04794149181, CellB=0.04847523452
+    Throughput capacity [Ah]: CellA=417.792578, CellB=414.7964534
+    Cell A IDs: model id=277512431869200, simulation id=277512393049552, solution id=277512371301264
+    Cell B IDs: model id=277512376512464, simulation id=277512388526736, solution id=277512387529232
+Cycle 44 Start:
+    Loss of lithium inventory [%]: CellA=0.6431901689, CellB=0.650366631
+    LAM_ne [%]: CellA=0.02725721293, CellB=0.02756067321
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.04794149181, CellB=0.04847523452
+    Throughput capacity [Ah]: CellA=417.792578, CellB=414.7964534
+    Cell A IDs: model id=277512373028240, simulation id=277512372616272, solution id=277512361815696
+    Cell B IDs: model id=277512367205008, simulation id=277512387622160, solution id=277512393449104
+Carry-Over Check: Cycle 43 End -> Cycle 44 Start
+    Loss of lithium inventory [%]: CellA end/start=0.6431901689/0.6431901689 (delta=0), CellB end/start=0.650366631/0.650366631 (delta=-1.421085472e-13)
+    LAM_ne [%]: CellA end/start=0.02725721293/0.02725721293 (delta=0), CellB end/start=0.02756067321/0.02756067321 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.169167017/0 (delta=-4.169167017), CellB end/start=14.69572048/0 (delta=-14.69572048)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.04794149181/0.04794149181 (delta=4.163336342e-17), CellB end/start=0.04847523452/0.04847523452 (delta=5.551115123e-17)
+    Throughput capacity [Ah]: CellA end/start=417.792578/417.792578 (delta=0), CellB end/start=414.7964534/414.7964534 (delta=0)
+[Cycle 87 Discharge] Cycle Start: SOC_A=91.617%, SOC_B=94.880%
+[Cycle 87 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 88 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 88] CV entry t=1596060.0s V_avg=4.1876V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 88] Charge termination t=1597860.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2785A) I_cell_avg_abs=0.2785A I_pack=-0.5571A
+[Cycle 88 Charge] Cycle End: SOC_A=95.365%, SOC_B=90.834%
+Cycle 44 End:
+    Loss of lithium inventory [%]: CellA=0.6586160112, CellB=0.6646627868
+    LAM_ne [%]: CellA=0.02791078809, CellB=0.02816676067
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=14.87537481, CellB=4.184261347
+    Loss of capacity to negative SEI [Ah]: CellA=0.0490910359, CellB=0.04954125462
+    Throughput capacity [Ah]: CellA=427.4951876, CellB=424.2763273
+    Cell A IDs: model id=277512385885008, simulation id=277512378134672, solution id=277512391510800
+    Cell B IDs: model id=277512376750736, simulation id=277512400497872, solution id=277512401089104
+Cycle 45 Start:
+    Loss of lithium inventory [%]: CellA=0.6586160112, CellB=0.6646627868
+    LAM_ne [%]: CellA=0.02791078809, CellB=0.02816676067
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.0490910359, CellB=0.04954125462
+    Throughput capacity [Ah]: CellA=427.4951876, CellB=424.2763273
+    Cell A IDs: model id=277512398677904, simulation id=277512377895312, solution id=277512391589520
+    Cell B IDs: model id=277512370087504, simulation id=277512370088016, solution id=277512398476112
+Carry-Over Check: Cycle 44 End -> Cycle 45 Start
+    Loss of lithium inventory [%]: CellA end/start=0.6586160112/0.6586160112 (delta=2.842170943e-14), CellB end/start=0.6646627868/0.6646627868 (delta=-2.842170943e-14)
+    LAM_ne [%]: CellA end/start=0.02791078809/0.02791078809 (delta=0), CellB end/start=0.02816676067/0.02816676067 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=14.87537481/0 (delta=-14.87537481), CellB end/start=4.184261347/0 (delta=-4.184261347)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.0490910359/0.0490910359 (delta=4.857225733e-17), CellB end/start=0.04954125462/0.04954125462 (delta=5.551115123e-17)
+    Throughput capacity [Ah]: CellA end/start=427.4951876/427.4951876 (delta=0), CellB end/start=424.2763273/424.2763273 (delta=0)
+[Cycle 89 Discharge] Cycle Start: SOC_A=95.365%, SOC_B=90.834%
+[Cycle 89 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 90 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 90] CV entry t=1632300.0s V_avg=4.1873V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 90] Charge termination t=1634100.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2806A) I_cell_avg_abs=0.2806A I_pack=-0.5612A
+[Cycle 90 Charge] Cycle End: SOC_A=91.614%, SOC_B=94.922%
+Cycle 45 End:
+    Loss of lithium inventory [%]: CellA=0.6727903748, CellB=0.6801834725
+    LAM_ne [%]: CellA=0.02851171396, CellB=0.02882436646
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.169573417, CellB=14.79552039
+    Loss of capacity to negative SEI [Ah]: CellA=0.05014797751, CellB=0.05069788801
+    Throughput capacity [Ah]: CellA=437.1120392, CellB=433.9756279
+    Cell A IDs: model id=277512383998608, simulation id=277512385396496, solution id=277512382779728
+    Cell B IDs: model id=277512376350480, simulation id=277512383114832, solution id=277512390721232
+Cycle 46 Start:
+    Loss of lithium inventory [%]: CellA=0.6727903748, CellB=0.6801834725
+    LAM_ne [%]: CellA=0.02851171396, CellB=0.02882436646
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.05014797751, CellB=0.05069788801
+    Throughput capacity [Ah]: CellA=437.1120392, CellB=433.9756279
+    Cell A IDs: model id=277512398089744, simulation id=277512394870992, solution id=277512398062928
+    Cell B IDs: model id=277512394107728, simulation id=277512398075152, solution id=277512376643088
+Carry-Over Check: Cycle 45 End -> Cycle 46 Start
+    Loss of lithium inventory [%]: CellA end/start=0.6727903748/0.6727903748 (delta=-4.263256415e-14), CellB end/start=0.6801834725/0.6801834725 (delta=-1.421085472e-14)
+    LAM_ne [%]: CellA end/start=0.02851171396/0.02851171396 (delta=0), CellB end/start=0.02882436646/0.02882436646 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.169573417/0 (delta=-4.169573417), CellB end/start=14.79552039/0 (delta=-14.79552039)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.05014797751/0.05014797751 (delta=4.163336342e-17), CellB end/start=0.05069788801/0.05069788801 (delta=4.163336342e-17)
+    Throughput capacity [Ah]: CellA end/start=437.1120392/437.1120392 (delta=0), CellB end/start=433.9756279/433.9756279 (delta=0)
+[Cycle 91 Discharge] Cycle Start: SOC_A=91.614%, SOC_B=94.922%
+[Cycle 91 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 92 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 92] CV entry t=1668300.0s V_avg=4.1879V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 92] Charge termination t=1670100.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2766A) I_cell_avg_abs=0.2766A I_pack=-0.5533A
+[Cycle 92 Charge] Cycle End: SOC_A=95.403%, SOC_B=90.830%
+Cycle 46 End:
+    Loss of lithium inventory [%]: CellA=0.6882101463, CellB=0.6944658496
+    LAM_ne [%]: CellA=0.02916503337, CellB=0.02942987421
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=14.97665536, CellB=4.184588915
+    Loss of capacity to negative SEI [Ah]: CellA=0.05129707179, CellB=0.05176288849
+    Throughput capacity [Ah]: CellA=446.8112463, CellB=443.4545657
+    Cell A IDs: model id=277512364720080, simulation id=277512363845328, solution id=277512387128528
+    Cell B IDs: model id=277512366240976, simulation id=277512366242768, solution id=277512410405008
+Cycle 47 Start:
+    Loss of lithium inventory [%]: CellA=0.6882101463, CellB=0.6944658496
+    LAM_ne [%]: CellA=0.02916503337, CellB=0.02942987421
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.05129707179, CellB=0.05176288849
+    Throughput capacity [Ah]: CellA=446.8112463, CellB=443.4545657
+    Cell A IDs: model id=277512380696464, simulation id=277512393595216, solution id=277512371416592
+    Cell B IDs: model id=277512368155920, simulation id=277512372189776, solution id=277512385380496
+Carry-Over Check: Cycle 46 End -> Cycle 47 Start
+    Loss of lithium inventory [%]: CellA end/start=0.6882101463/0.6882101463 (delta=-4.263256415e-14), CellB end/start=0.6944658496/0.6944658496 (delta=-1.136868377e-13)
+    LAM_ne [%]: CellA end/start=0.02916503337/0.02916503337 (delta=0), CellB end/start=0.02942987421/0.02942987421 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=14.97665536/0 (delta=-14.97665536), CellB end/start=4.184588915/0 (delta=-4.184588915)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.05129707179/0.05129707179 (delta=3.469446952e-17), CellB end/start=0.05176288849/0.05176288849 (delta=4.857225733e-17)
+    Throughput capacity [Ah]: CellA end/start=446.8112463/446.8112463 (delta=0), CellB end/start=443.4545657/443.4545657 (delta=0)
+[Cycle 93 Discharge] Cycle Start: SOC_A=95.403%, SOC_B=90.830%
+[Cycle 93 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 94 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 94] CV entry t=1704540.0s V_avg=4.1876V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 94] Charge termination t=1706340.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2787A) I_cell_avg_abs=0.2787A I_pack=-0.5574A
+[Cycle 94 Charge] Cycle End: SOC_A=91.611%, SOC_B=94.964%
+Cycle 47 End:
+    Loss of lithium inventory [%]: CellA=0.7023709283, CellB=0.7099804497
+    LAM_ne [%]: CellA=0.02976538774, CellB=0.03008722393
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.169980655, CellB=14.89644403
+    Loss of capacity to negative SEI [Ah]: CellA=0.05235300822, CellB=0.05291907149
+    Throughput capacity [Ah]: CellA=456.4271781, CellB=453.1504398
+    Cell A IDs: model id=277512391610064, simulation id=277512381538576, solution id=277512390898320
+    Cell B IDs: model id=277512367578768, simulation id=277512380231632, solution id=277512369940176
+Cycle 48 Start:
+    Loss of lithium inventory [%]: CellA=0.7023709283, CellB=0.7099804497
+    LAM_ne [%]: CellA=0.02976538774, CellB=0.03008722393
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.05235300822, CellB=0.05291907149
+    Throughput capacity [Ah]: CellA=456.4271781, CellB=453.1504398
+    Cell A IDs: model id=277512362208464, simulation id=277512391004944, solution id=277512431681232
+    Cell B IDs: model id=277512391308496, simulation id=277512399106000, solution id=277512362150160
+Carry-Over Check: Cycle 47 End -> Cycle 48 Start
+    Loss of lithium inventory [%]: CellA end/start=0.7023709283/0.7023709283 (delta=-7.105427358e-14), CellB end/start=0.7099804497/0.7099804497 (delta=2.842170943e-14)
+    LAM_ne [%]: CellA end/start=0.02976538774/0.02976538774 (delta=0), CellB end/start=0.03008722393/0.03008722393 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.169980655/0 (delta=-4.169980655), CellB end/start=14.89644403/0 (delta=-14.89644403)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.05235300822/0.05235300822 (delta=3.469446952e-17), CellB end/start=0.05291907149/0.05291907149 (delta=4.163336342e-17)
+    Throughput capacity [Ah]: CellA end/start=456.4271781/456.4271781 (delta=0), CellB end/start=453.1504398/453.1504398 (delta=0)
+[Cycle 95 Discharge] Cycle Start: SOC_A=91.611%, SOC_B=94.964%
+[Cycle 95 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 96 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 96] CV entry t=1740540.0s V_avg=4.1882V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 96] Charge termination t=1742340.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2748A) I_cell_avg_abs=0.2748A I_pack=-0.5495A
+[Cycle 96 Charge] Cycle End: SOC_A=95.440%, SOC_B=90.827%
+Cycle 48 End:
+    Loss of lithium inventory [%]: CellA=0.7177847122, CellB=0.7242490416
+    LAM_ne [%]: CellA=0.03041845511, CellB=0.03069215164
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=15.0791181, CellB=4.184917282
+    Loss of capacity to negative SEI [Ah]: CellA=0.05350165919, CellB=0.05398305177
+    Throughput capacity [Ah]: CellA=466.1229821, CellB=462.6284442
+    Cell A IDs: model id=277512399025616, simulation id=277512376645456, solution id=277512378997456
+    Cell B IDs: model id=277512376196560, simulation id=277512393944464, solution id=277512379003408
+Cycle 49 Start:
+    Loss of lithium inventory [%]: CellA=0.7177847122, CellB=0.7242490416
+    LAM_ne [%]: CellA=0.03041845511, CellB=0.03069215164
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.05350165919, CellB=0.05398305177
+    Throughput capacity [Ah]: CellA=466.1229821, CellB=462.6284442
+    Cell A IDs: model id=277512365558288, simulation id=277512365843984, solution id=277512365452944
+    Cell B IDs: model id=277512363406160, simulation id=277512363282064, solution id=277512361221584
+Carry-Over Check: Cycle 48 End -> Cycle 49 Start
+    Loss of lithium inventory [%]: CellA end/start=0.7177847122/0.7177847122 (delta=-8.526512829e-14), CellB end/start=0.7242490416/0.7242490416 (delta=0)
+    LAM_ne [%]: CellA end/start=0.03041845511/0.03041845511 (delta=0), CellB end/start=0.03069215164/0.03069215164 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=15.0791181/0 (delta=-15.0791181), CellB end/start=4.184917282/0 (delta=-4.184917282)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.05350165919/0.05350165919 (delta=4.163336342e-17), CellB end/start=0.05398305177/0.05398305177 (delta=6.938893904e-17)
+    Throughput capacity [Ah]: CellA end/start=466.1229821/466.1229821 (delta=0), CellB end/start=462.6284442/462.6284442 (delta=0)
+[Cycle 97 Discharge] Cycle Start: SOC_A=95.440%, SOC_B=90.827%
+[Cycle 97 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 98 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 98] CV entry t=1776780.0s V_avg=4.1879V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 98] Charge termination t=1778580.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2768A) I_cell_avg_abs=0.2768A I_pack=-0.5536A
+[Cycle 98 Charge] Cycle End: SOC_A=91.608%, SOC_B=95.005%
+Cycle 49 End:
+    Loss of lithium inventory [%]: CellA=0.7319319207, CellB=0.7397575325
+    LAM_ne [%]: CellA=0.0310182383, CellB=0.03134924429
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=4.17038854, CellB=14.99856397
+    Loss of capacity to negative SEI [Ah]: CellA=0.054556591, CellB=0.05513878261
+    Throughput capacity [Ah]: CellA=475.737996, CellB=472.3208911
+    Cell A IDs: model id=277512367268752, simulation id=277512379406352, solution id=277512386042640
+    Cell B IDs: model id=277512380707600, simulation id=277512396264272, solution id=277512372491024
+Cycle 50 Start:
+    Loss of lithium inventory [%]: CellA=0.7319319207, CellB=0.7397575325
+    LAM_ne [%]: CellA=0.0310182383, CellB=0.03134924429
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=0, CellB=0
+    Loss of capacity to negative SEI [Ah]: CellA=0.054556591, CellB=0.05513878261
+    Throughput capacity [Ah]: CellA=475.737996, CellB=472.3208911
+    Cell A IDs: model id=277512378446096, simulation id=277512384957328, solution id=277512390949648
+    Cell B IDs: model id=277512377290448, simulation id=277512393862416, solution id=277512396493456
+Carry-Over Check: Cycle 49 End -> Cycle 50 Start
+    Loss of lithium inventory [%]: CellA end/start=0.7319319207/0.7319319207 (delta=9.947598301e-14), CellB end/start=0.7397575325/0.7397575325 (delta=5.684341886e-14)
+    LAM_ne [%]: CellA end/start=0.0310182383/0.0310182383 (delta=0), CellB end/start=0.03134924429/0.03134924429 (delta=0)
+    LAM_pe [%]: CellA end/start=-2.842170943e-14/-2.842170943e-14 (delta=0), CellB end/start=-2.842170943e-14/-2.842170943e-14 (delta=0)
+    Resistance [Ohm]: CellA end/start=4.17038854/0 (delta=-4.17038854), CellB end/start=14.99856397/0 (delta=-14.99856397)
+    Loss of capacity to negative SEI [Ah]: CellA end/start=0.054556591/0.054556591 (delta=5.551115123e-17), CellB end/start=0.05513878261/0.05513878261 (delta=6.938893904e-17)
+    Throughput capacity [Ah]: CellA end/start=475.737996/475.737996 (delta=0), CellB end/start=472.3208911/472.3208911 (delta=0)
+[Cycle 99 Discharge] Cycle Start: SOC_A=91.608%, SOC_B=95.005%
+[Cycle 99 Discharge] Cycle End: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 100 Charge] Cycle Start: SOC_A=0.000%, SOC_B=0.000%
+[Cycle 100] CV entry t=1812660.0s V_avg=4.1863V V_max=4.2000V I_pack=-2.0000A target=4.2000V
+[Cycle 100] Charge termination t=1814460.0s reason=cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2880A) I_cell_avg_abs=0.2880A I_pack=-0.5760A
+[Cycle 100 Charge] Cycle End: SOC_A=95.172%, SOC_B=90.812%
+Cycle 50 End:
+    Loss of lithium inventory [%]: CellA=0.7472682261, CellB=0.7540065965
+    LAM_ne [%]: CellA=0.03166804969, CellB=0.03195334951
+    LAM_pe [%]: CellA=-2.842170943e-14, CellB=-2.842170943e-14
+    Resistance [Ohm]: CellA=14.38672723, CellB=4.180427555
+    Loss of capacity to negative SEI [Ah]: CellA=0.05569951516, CellB=0.05620131624
+    Throughput capacity [Ah]: CellA=485.4212465, CellB=481.7643217
+    Cell A IDs: model id=277512370308816, simulation id=277512396073744, solution id=277512390747024
+    Cell B IDs: model id=277512392932240, simulation id=277512388330960, solution id=277512383921680
+OUTPUT_DIR=scripts/output/full_cycle_aging_experiment_20260706_181439_50cycles
+CYCLES_COMPLETED=100
+STOP_REASON=50/50 full cycles completed (100/100 events). Last: cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2880A)
+RUNTIME_WALL_S=728.125
+MAX_END_OF_CHARGE_CELL_V=4.200000000000028
+CHARGE_AH_MEAN=5.314229419479253
+DISCHARGE_AH_MEAN=5.28761426993477
+CYCLES_COMPLETE_NORMALLY=False
+REPORT_JSON=scripts/output/full_cycle_aging_experiment_20260706_181439_50cycles/report.json

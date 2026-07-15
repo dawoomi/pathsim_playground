@@ -1,0 +1,1667 @@
+{
+  "aging_summary": {
+    "cycle_count": 20,
+    "fcc_tracking_available": true,
+    "soh_tracking_available": true,
+    "fcc_estimate_source": "nominal_derived",
+    "soh_estimate_source": "nominal_derived",
+    "physical_soh_tracking_available": false,
+    "physical_soh_note": "FCC/SOH fields remain nominal-derived placeholders and are not physical degradation SOH.",
+    "resistance_variable_note": "Resistance [Ohm] is a PyBaMM model-derived diagnostic proxy and is not a validated experimental DCIR measurement.",
+    "fcc_pack_stats": {
+      "count": 20,
+      "min": 5.7,
+      "max": 5.7,
+      "span": 0.0,
+      "mean": 5.700000000000002
+    },
+    "soh_pack_stats": {
+      "count": 20,
+      "min": 100.0,
+      "max": 100.0,
+      "span": 0.0,
+      "mean": 100.0
+    },
+    "degradation_diagnostics": {
+      "selected_variables": [
+        "Discharge capacity [A.h]",
+        "Throughput capacity [A.h]",
+        "Negative electrode capacity [A.h]",
+        "Positive electrode capacity [A.h]",
+        "Total lithium capacity [A.h]",
+        "LLI [%]",
+        "Loss of lithium inventory [%]",
+        "Loss of lithium inventory, including electrolyte [%]",
+        "LAM_ne [%]",
+        "LAM_pe [%]",
+        "Loss of active material in negative electrode [%]",
+        "Loss of active material in positive electrode [%]",
+        "Loss of capacity to negative SEI [A.h]",
+        "Negative SEI thickness [m]",
+        "Positive SEI thickness [m]",
+        "Negative electrode SEI interfacial current density [A.m-2]",
+        "Resistance [Ohm]",
+        "Local ECM resistance [Ohm]",
+        "X-averaged negative electrode resistance [Ohm.m2]",
+        "X-averaged positive electrode resistance [Ohm.m2]"
+      ],
+      "cells": {
+        "cell_a": {
+          "variables": {
+            "Discharge capacity [A.h]": {
+              "initial": 0.11645396247428538,
+              "final": 0.11169785838582563,
+              "delta": -0.0047561040884597505,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Throughput capacity [A.h]": {
+              "initial": 97.72380376275076,
+              "final": 97.72855986683923,
+              "delta": 0.004756104088471602,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Negative electrode capacity [A.h]": {
+              "initial": 5.827242312029355,
+              "final": 5.827242176036977,
+              "delta": -1.3599237824735155e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Positive electrode capacity [A.h]": {
+              "initial": 8.732318520612468,
+              "final": 8.732318520612468,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Total lithium capacity [A.h]": {
+              "initial": 7.74308673567202,
+              "final": 7.7430825113146104,
+              "delta": -4.2243574096545444e-06,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "LLI [%]": {
+              "initial": 0.15094585441639197,
+              "final": 0.15100135983314544,
+              "delta": 5.550541675347631e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium inventory [%]": {
+              "initial": 0.15094585441639197,
+              "final": 0.15100135983314544,
+              "delta": 5.550541675347631e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium inventory, including electrolyte [%]": {
+              "initial": 0.14814550835312446,
+              "final": 0.14819998403392276,
+              "delta": 5.447568079830489e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "LAM_ne [%]": {
+              "initial": 0.0063963847225920745,
+              "final": 0.006398718308062712,
+              "delta": 2.333585470637445e-06,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "LAM_pe [%]": {
+              "initial": -2.842170943040401e-14,
+              "final": -2.842170943040401e-14,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of active material in negative electrode [%]": {
+              "initial": 0.0063963847225920745,
+              "final": 0.006398718308062712,
+              "delta": 2.333585470637445e-06,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of active material in positive electrode [%]": {
+              "initial": -2.842170943040401e-14,
+              "final": -2.842170943040401e-14,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of capacity to negative SEI [A.h]": {
+              "initial": 0.011250314790982154,
+              "final": 0.011254419230006833,
+              "delta": 4.104439024679024e-06,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Negative SEI thickness [m]": {
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive SEI thickness [m]": {
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode SEI interfacial current density [A.m-2]": {
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Resistance [Ohm]": {
+              "initial": 14.617410430283034,
+              "final": 14.621300849692926,
+              "delta": 0.0038904194098918765,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Local ECM resistance [Ohm]": {
+              "initial": -0.09207901655921767,
+              "final": -0.09133093914729785,
+              "delta": 0.0007480774119198175,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode resistance [Ohm.m2]": {
+              "initial": 0.00219771653544963,
+              "final": 0.002198153524921996,
+              "delta": 4.369894723659472e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode resistance [Ohm.m2]": {
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            }
+          },
+          "available_count": 17,
+          "unavailable_count": 3,
+          "available_variables": [
+            "Discharge capacity [A.h]",
+            "Throughput capacity [A.h]",
+            "Negative electrode capacity [A.h]",
+            "Positive electrode capacity [A.h]",
+            "Total lithium capacity [A.h]",
+            "LLI [%]",
+            "Loss of lithium inventory [%]",
+            "Loss of lithium inventory, including electrolyte [%]",
+            "LAM_ne [%]",
+            "LAM_pe [%]",
+            "Loss of active material in negative electrode [%]",
+            "Loss of active material in positive electrode [%]",
+            "Loss of capacity to negative SEI [A.h]",
+            "Resistance [Ohm]",
+            "Local ECM resistance [Ohm]",
+            "X-averaged negative electrode resistance [Ohm.m2]",
+            "X-averaged positive electrode resistance [Ohm.m2]"
+          ],
+          "unavailable_variables": {
+            "Negative SEI thickness [m]": "Variable is not scalar-valued or cannot be converted to float",
+            "Positive SEI thickness [m]": "Variable is not scalar-valued or cannot be converted to float",
+            "Negative electrode SEI interfacial current density [A.m-2]": "Variable is not scalar-valued or cannot be converted to float"
+          }
+        },
+        "cell_b": {
+          "variables": {
+            "Discharge capacity [A.h]": {
+              "initial": 0.2221801084925062,
+              "final": 0.21886782629218934,
+              "delta": -0.003312282200316846,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Throughput capacity [A.h]": {
+              "initial": 96.95908390019572,
+              "final": 96.96239618239603,
+              "delta": 0.003312282200312211,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Negative electrode capacity [A.h]": {
+              "initial": 5.827236898284625,
+              "final": 5.827236856310505,
+              "delta": -4.197412017958868e-08,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Positive electrode capacity [A.h]": {
+              "initial": 8.732318520612468,
+              "final": 8.732318520612468,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Total lithium capacity [A.h]": {
+              "initial": 7.742919187906252,
+              "final": 7.742917884940464,
+              "delta": -1.3029657877083878e-06,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "LLI [%]": {
+              "initial": 0.15314732736526082,
+              "final": 0.15316444752156144,
+              "delta": 1.7120156300620692e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium inventory [%]": {
+              "initial": 0.15314732736526082,
+              "final": 0.15316444752156144,
+              "delta": 1.7120156300620692e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of lithium inventory, including electrolyte [%]": {
+              "initial": 0.1503061395973475,
+              "final": 0.15032294214066155,
+              "delta": 1.680254331404285e-05,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "LAM_ne [%]": {
+              "initial": 0.006489282840689725,
+              "final": 0.006490003103124309,
+              "delta": 7.202624345836739e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "LAM_pe [%]": {
+              "initial": -2.842170943040401e-14,
+              "final": -2.842170943040401e-14,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of active material in negative electrode [%]": {
+              "initial": 0.006489282840689725,
+              "final": 0.006490003103124309,
+              "delta": 7.202624345836739e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of active material in positive electrode [%]": {
+              "initial": -2.842170943040401e-14,
+              "final": -2.842170943040401e-14,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Loss of capacity to negative SEI [A.h]": {
+              "initial": 0.011413709133005595,
+              "final": 0.011414975970298313,
+              "delta": 1.2668372927175653e-06,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Negative SEI thickness [m]": {
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Positive SEI thickness [m]": {
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Negative electrode SEI interfacial current density [A.m-2]": {
+              "initial": null,
+              "final": null,
+              "delta": null,
+              "available": false,
+              "unavailable_reason": "Variable is not scalar-valued or cannot be converted to float"
+            },
+            "Resistance [Ohm]": {
+              "initial": 4.179877765508779,
+              "final": 4.180902842736488,
+              "delta": 0.0010250772277089482,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "Local ECM resistance [Ohm]": {
+              "initial": -0.0781711341886236,
+              "final": -0.07857584816172092,
+              "delta": -0.00040471397309731205,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged negative electrode resistance [Ohm.m2]": {
+              "initial": 0.0022151127416457977,
+              "final": 0.0022152476189418583,
+              "delta": 1.3487729606060858e-07,
+              "available": true,
+              "unavailable_reason": null
+            },
+            "X-averaged positive electrode resistance [Ohm.m2]": {
+              "initial": 0.0,
+              "final": 0.0,
+              "delta": 0.0,
+              "available": true,
+              "unavailable_reason": null
+            }
+          },
+          "available_count": 17,
+          "unavailable_count": 3,
+          "available_variables": [
+            "Discharge capacity [A.h]",
+            "Throughput capacity [A.h]",
+            "Negative electrode capacity [A.h]",
+            "Positive electrode capacity [A.h]",
+            "Total lithium capacity [A.h]",
+            "LLI [%]",
+            "Loss of lithium inventory [%]",
+            "Loss of lithium inventory, including electrolyte [%]",
+            "LAM_ne [%]",
+            "LAM_pe [%]",
+            "Loss of active material in negative electrode [%]",
+            "Loss of active material in positive electrode [%]",
+            "Loss of capacity to negative SEI [A.h]",
+            "Resistance [Ohm]",
+            "Local ECM resistance [Ohm]",
+            "X-averaged negative electrode resistance [Ohm.m2]",
+            "X-averaged positive electrode resistance [Ohm.m2]"
+          ],
+          "unavailable_variables": {
+            "Negative SEI thickness [m]": "Variable is not scalar-valued or cannot be converted to float",
+            "Positive SEI thickness [m]": "Variable is not scalar-valued or cannot be converted to float",
+            "Negative electrode SEI interfacial current density [A.m-2]": "Variable is not scalar-valued or cannot be converted to float"
+          }
+        }
+      }
+    },
+    "cell_a_r_initial_mohm": 14617.410430283033,
+    "cell_a_r_final_mohm": 14621.300849692925,
+    "cell_a_r_source_variable": "Resistance [Ohm]",
+    "cell_a_r_unavailable_reason": null,
+    "cell_b_r_initial_mohm": 4179.87776550878,
+    "cell_b_r_final_mohm": 4180.902842736488,
+    "cell_b_r_source_variable": "Resistance [Ohm]",
+    "cell_b_r_unavailable_reason": null,
+    "reporting_columns": [
+      "cycle_index",
+      "direction",
+      "throughput_pack_ah",
+      "fcc_estimate_pack_ah",
+      "fcc_estimate_source",
+      "soh_pack_pct",
+      "soh_estimate_source",
+      "termination_reason"
+    ],
+    "state_carry_over_transitions": [
+      {
+        "from_full_cycle": 1,
+        "to_full_cycle": 2,
+        "variables": {
+          "Loss of lithium inventory [%]": {
+            "cell_a_end": 0.014732117574268955,
+            "cell_a_next_start": 0.014732117574283166,
+            "cell_a_delta": 1.4210854715202004e-14,
+            "cell_b_end": 0.016535034871864696,
+            "cell_b_next_start": 0.016535034871878906,
+            "cell_b_delta": 1.4210854715202004e-14
+          },
+          "LAM_ne [%]": {
+            "cell_a_end": 0.0006243772747325238,
+            "cell_a_next_start": 0.0006243772747325238,
+            "cell_a_delta": 0.0,
+            "cell_b_end": 0.000700226059549891,
+            "cell_b_next_start": 0.000700226059549891,
+            "cell_b_delta": 0.0
+          },
+          "LAM_pe [%]": {
+            "cell_a_end": -2.842170943040401e-14,
+            "cell_a_next_start": -2.842170943040401e-14,
+            "cell_a_delta": 0.0,
+            "cell_b_end": -2.842170943040401e-14,
+            "cell_b_next_start": -2.842170943040401e-14,
+            "cell_b_delta": 0.0
+          },
+          "Resistance [Ohm]": {
+            "cell_a_end": 4.193161767696006,
+            "cell_a_next_start": 0.0,
+            "cell_a_delta": -4.193161767696006,
+            "cell_b_end": 19.974578614628474,
+            "cell_b_next_start": 0.0,
+            "cell_b_delta": -19.974578614628474
+          },
+          "Loss of capacity to negative SEI [Ah]": {
+            "cell_a_end": 0.0010981892417975432,
+            "cell_a_next_start": 0.001098189241797597,
+            "cell_a_delta": 5.377642775528102e-17,
+            "cell_b_end": 0.0012315962741344649,
+            "cell_b_next_start": 0.0012315962741345186,
+            "cell_b_delta": 5.377642775528102e-17
+          },
+          "Throughput capacity [Ah]": {
+            "cell_a_end": 9.911775046602747,
+            "cell_a_next_start": 9.911775046602747,
+            "cell_a_delta": 0.0,
+            "cell_b_end": 9.996468464317148,
+            "cell_b_next_start": 9.996468464317148,
+            "cell_b_delta": 0.0
+          }
+        }
+      },
+      {
+        "from_full_cycle": 2,
+        "to_full_cycle": 3,
+        "variables": {
+          "Loss of lithium inventory [%]": {
+            "cell_a_end": 0.030299596369161463,
+            "cell_a_next_start": 0.030299596369189885,
+            "cell_a_delta": 2.842170943040401e-14,
+            "cell_b_end": 0.03120747643262689,
+            "cell_b_next_start": 0.031207476432570047,
+            "cell_b_delta": -5.684341886080802e-14
+          },
+          "LAM_ne [%]": {
+            "cell_a_end": 0.0012839246750644406,
+            "cell_a_next_start": 0.0012839246750644406,
+            "cell_a_delta": 0.0,
+            "cell_b_end": 0.0013221311064910424,
+            "cell_b_next_start": 0.0013221311064910424,
+            "cell_b_delta": 0.0
+          },
+          "LAM_pe [%]": {
+            "cell_a_end": -2.842170943040401e-14,
+            "cell_a_next_start": -2.842170943040401e-14,
+            "cell_a_delta": 0.0,
+            "cell_b_end": -2.842170943040401e-14,
+            "cell_b_next_start": -2.842170943040401e-14,
+            "cell_b_delta": 0.0
+          },
+          "Resistance [Ohm]": {
+            "cell_a_end": 12.93124372531092,
+            "cell_a_next_start": 0.0,
+            "cell_a_delta": -12.93124372531092,
+            "cell_b_end": 4.174029410949914,
+            "cell_b_next_start": 0.0,
+            "cell_b_delta": -4.174029410949914
+          },
+          "Loss of capacity to negative SEI [Ah]": {
+            "cell_a_end": 0.0022582376435048377,
+            "cell_a_next_start": 0.002258237643504895,
+            "cell_a_delta": 5.724587470723463e-17,
+            "cell_b_end": 0.0023254372252605893,
+            "cell_b_next_start": 0.0023254372252606483,
+            "cell_b_delta": 5.898059818321144e-17
+          },
+          "Throughput capacity [Ah]": {
+            "cell_a_end": 19.687119537690943,
+            "cell_a_next_start": 19.687119537690943,
+            "cell_a_delta": 0.0,
+            "cell_b_end": 19.54325928662276,
+            "cell_b_next_start": 19.54325928662276,
+            "cell_b_delta": 0.0
+          }
+        }
+      },
+      {
+        "from_full_cycle": 3,
+        "to_full_cycle": 4,
+        "variables": {
+          "Loss of lithium inventory [%]": {
+            "cell_a_end": 0.04478072997125082,
+            "cell_a_next_start": 0.04478072997125082,
+            "cell_a_delta": 0.0,
+            "cell_b_end": 0.047208952738373,
+            "cell_b_next_start": 0.04720895273840142,
+            "cell_b_delta": 2.842170943040401e-14
+          },
+          "LAM_ne [%]": {
+            "cell_a_end": 0.0018977538147595396,
+            "cell_a_next_start": 0.0018977538147595396,
+            "cell_a_delta": 0.0,
+            "cell_b_end": 0.0019999501747491877,
+            "cell_b_next_start": 0.0019999501747491877,
+            "cell_b_delta": 0.0
+          },
+          "LAM_pe [%]": {
+            "cell_a_end": -2.842170943040401e-14,
+            "cell_a_next_start": -2.842170943040401e-14,
+            "cell_a_delta": 0.0,
+            "cell_b_end": -2.842170943040401e-14,
+            "cell_b_next_start": -2.842170943040401e-14,
+            "cell_b_delta": 0.0
+          },
+          "Resistance [Ohm]": {
+            "cell_a_end": 4.177442508561039,
+            "cell_a_next_start": 0.0,
+            "cell_a_delta": -4.177442508561039,
+            "cell_b_end": 16.63426089362446,
+            "cell_b_next_start": 0.0,
+            "cell_b_delta": -16.63426089362446
+          },
+          "Loss of capacity to negative SEI [Ah]": {
+            "cell_a_end": 0.0033378742426520506,
+            "cell_a_next_start": 0.003337874242652101,
+            "cell_a_delta": 5.0306980803327406e-17,
+            "cell_b_end": 0.003517622845856298,
+            "cell_b_next_start": 0.00351762284585635,
+            "cell_b_delta": 5.204170427930421e-17
+          },
+          "Throughput capacity [Ah]": {
+            "cell_a_end": 29.425564604470903,
+            "cell_a_next_start": 29.425564604470903,
+            "cell_a_delta": 0.0,
+            "cell_b_end": 29.357952266211758,
+            "cell_b_next_start": 29.357952266211758,
+            "cell_b_delta": 0.0
+          }
+        }
+      },
+      {
+        "from_full_cycle": 4,
+        "to_full_cycle": 5,
+        "variables": {
+          "Loss of lithium inventory [%]": {
+            "cell_a_end": 0.06047626990053345,
+            "cell_a_next_start": 0.06047626990061872,
+            "cell_a_delta": 8.526512829121202e-14,
+            "cell_b_end": 0.06184345648114231,
+            "cell_b_next_start": 0.061843456481199155,
+            "cell_b_delta": 5.684341886080802e-14
+          },
+          "LAM_ne [%]": {
+            "cell_a_end": 0.002562678797929152,
+            "cell_a_next_start": 0.002562678797929152,
+            "cell_a_delta": 0.0,
+            "cell_b_end": 0.002620263701359704,
+            "cell_b_next_start": 0.002620263701359704,
+            "cell_b_delta": 0.0
+          },
+          "LAM_pe [%]": {
+            "cell_a_end": -2.842170943040401e-14,
+            "cell_a_next_start": -2.842170943040401e-14,
+            "cell_a_delta": 0.0,
+            "cell_b_end": -2.842170943040401e-14,
+            "cell_b_next_start": -2.842170943040401e-14,
+            "cell_b_delta": 0.0
+          },
+          "Resistance [Ohm]": {
+            "cell_a_end": 14.340012517303334,
+            "cell_a_next_start": 0.0,
+            "cell_a_delta": -14.340012517303334,
+            "cell_b_end": 4.180543415208505,
+            "cell_b_next_start": 0.0,
+            "cell_b_delta": -4.180543415208505
+          },
+          "Loss of capacity to negative SEI [Ah]": {
+            "cell_a_end": 0.004507381034166704,
+            "cell_a_next_start": 0.004507381034166752,
+            "cell_a_delta": 4.85722573273506e-17,
+            "cell_b_end": 0.004608664543041945,
+            "cell_b_next_start": 0.004608664543042002,
+            "cell_b_delta": 5.724587470723463e-17
+          },
+          "Throughput capacity [Ah]": {
+            "cell_a_end": 39.21454730770852,
+            "cell_a_next_start": 39.21454730770852,
+            "cell_a_delta": 0.0,
+            "cell_b_end": 38.923917080332366,
+            "cell_b_next_start": 38.923917080332366,
+            "cell_b_delta": 0.0
+          }
+        }
+      },
+      {
+        "from_full_cycle": 5,
+        "to_full_cycle": 6,
+        "variables": {
+          "Loss of lithium inventory [%]": {
+            "cell_a_end": 0.07496015427393843,
+            "cell_a_next_start": 0.07496015427392422,
+            "cell_a_delta": -1.4210854715202004e-14,
+            "cell_b_end": 0.07770379713934972,
+            "cell_b_next_start": 0.0777037971393213,
+            "cell_b_delta": -2.842170943040401e-14
+          },
+          "LAM_ne [%]": {
+            "cell_a_end": 0.0031766218733366713,
+            "cell_a_next_start": 0.0031766218733366713,
+            "cell_a_delta": 0.0,
+            "cell_b_end": 0.0032921542371440182,
+            "cell_b_next_start": 0.0032921542371440182,
+            "cell_b_delta": 0.0
+          },
+          "LAM_pe [%]": {
+            "cell_a_end": -2.842170943040401e-14,
+            "cell_a_next_start": -2.842170943040401e-14,
+            "cell_a_delta": 0.0,
+            "cell_b_end": -2.842170943040401e-14,
+            "cell_b_next_start": -2.842170943040401e-14,
+            "cell_b_delta": 0.0
+          },
+          "Resistance [Ohm]": {
+            "cell_a_end": 4.172543084825483,
+            "cell_a_next_start": 0.0,
+            "cell_a_delta": -4.172543084825483,
+            "cell_b_end": 15.071627636842594,
+            "cell_b_next_start": 0.0,
+            "cell_b_delta": -15.071627636842594
+          },
+          "Loss of capacity to negative SEI [Ah]": {
+            "cell_a_end": 0.005587218029683091,
+            "cell_a_next_start": 0.005587218029683148,
+            "cell_a_delta": 5.724587470723463e-17,
+            "cell_b_end": 0.005790422733147059,
+            "cell_b_next_start": 0.005790422733147119,
+            "cell_b_delta": 6.071532165918825e-17
+          },
+          "Throughput capacity [Ah]": {
+            "cell_a_end": 48.937852147749716,
+            "cell_a_next_start": 48.937852147749716,
+            "cell_a_delta": 0.0,
+            "cell_b_end": 48.71889179604809,
+            "cell_b_next_start": 48.71889179604809,
+            "cell_b_delta": 0.0
+          }
+        }
+      },
+      {
+        "from_full_cycle": 6,
+        "to_full_cycle": 7,
+        "variables": {
+          "Loss of lithium inventory [%]": {
+            "cell_a_end": 0.09071698355296576,
+            "cell_a_next_start": 0.09071698355297997,
+            "cell_a_delta": 1.4210854715202004e-14,
+            "cell_b_end": 0.09230852279056023,
+            "cell_b_next_start": 0.09230852279056023,
+            "cell_b_delta": 0.0
+          },
+          "LAM_ne [%]": {
+            "cell_a_end": 0.0038441192075566732,
+            "cell_a_next_start": 0.0038441192075566732,
+            "cell_a_delta": 0.0,
+            "cell_b_end": 0.003911217867752725,
+            "cell_b_next_start": 0.003911217867752725,
+            "cell_b_delta": 0.0
+          },
+          "LAM_pe [%]": {
+            "cell_a_end": -2.842170943040401e-14,
+            "cell_a_next_start": -2.842170943040401e-14,
+            "cell_a_delta": 0.0,
+            "cell_b_end": -2.842170943040401e-14,
+            "cell_b_next_start": -2.842170943040401e-14,
+            "cell_b_delta": 0.0
+          },
+          "Resistance [Ohm]": {
+            "cell_a_end": 15.224446043093113,
+            "cell_a_next_start": 0.0,
+            "cell_a_delta": -15.224446043093113,
+            "cell_b_end": 4.185054449291342,
+            "cell_b_next_start": 0.0,
+            "cell_b_delta": -4.185054449291342
+          },
+          "Loss of capacity to negative SEI [Ah]": {
+            "cell_a_end": 0.006761249214325622,
+            "cell_a_next_start": 0.006761249214325674,
+            "cell_a_delta": 5.204170427930421e-17,
+            "cell_b_end": 0.006879266044226775,
+            "cell_b_next_start": 0.006879266044226831,
+            "cell_b_delta": 5.551115123125783e-17
+          },
+          "Throughput capacity [Ah]": {
+            "cell_a_end": 58.73201536005484,
+            "cell_a_next_start": 58.73201536005484,
+            "cell_a_delta": 0.0,
+            "cell_b_end": 58.29688529292878,
+            "cell_b_next_start": 58.29688529292878,
+            "cell_b_delta": 0.0
+          }
+        }
+      },
+      {
+        "from_full_cycle": 7,
+        "to_full_cycle": 8,
+        "variables": {
+          "Loss of lithium inventory [%]": {
+            "cell_a_end": 0.10519515832959314,
+            "cell_a_next_start": 0.10519515832963577,
+            "cell_a_delta": 4.263256414560601e-14,
+            "cell_b_end": 0.10816222804417919,
+            "cell_b_next_start": 0.10816222804416498,
+            "cell_b_delta": -1.4210854715202004e-14
+          },
+          "LAM_ne [%]": {
+            "cell_a_end": 0.004457821456881561,
+            "cell_a_next_start": 0.004457821456881561,
+            "cell_a_delta": 0.0,
+            "cell_b_end": 0.0045828299561776475,
+            "cell_b_next_start": 0.0045828299561776475,
+            "cell_b_delta": 0.0
+          },
+          "LAM_pe [%]": {
+            "cell_a_end": -2.842170943040401e-14,
+            "cell_a_next_start": -2.842170943040401e-14,
+            "cell_a_delta": 0.0,
+            "cell_b_end": -2.842170943040401e-14,
+            "cell_b_next_start": -2.842170943040401e-14,
+            "cell_b_delta": 0.0
+          },
+          "Resistance [Ohm]": {
+            "cell_a_end": 4.170645288427042,
+            "cell_a_next_start": 0.0,
+            "cell_a_delta": -4.170645288427042,
+            "cell_b_end": 15.127405314696704,
+            "cell_b_next_start": 0.0,
+            "cell_b_delta": -15.127405314696704
+          },
+          "Loss of capacity to negative SEI [Ah]": {
+            "cell_a_end": 0.00784066263178867,
+            "cell_a_next_start": 0.007840662631788725,
+            "cell_a_delta": 5.551115123125783e-17,
+            "cell_b_end": 0.008060534485962263,
+            "cell_b_next_start": 0.008060534485962322,
+            "cell_b_delta": 5.898059818321144e-17
+          },
+          "Throughput capacity [Ah]": {
+            "cell_a_end": 68.44735774799672,
+            "cell_a_next_start": 68.44735774799672,
+            "cell_a_delta": 0.0,
+            "cell_b_end": 68.08807743723831,
+            "cell_b_next_start": 68.08807743723831,
+            "cell_b_delta": 0.0
+          }
+        }
+      },
+      {
+        "from_full_cycle": 8,
+        "to_full_cycle": 9,
+        "variables": {
+          "Loss of lithium inventory [%]": {
+            "cell_a_end": 0.12087333502478259,
+            "cell_a_next_start": 0.12087333502475417,
+            "cell_a_delta": -2.842170943040401e-14,
+            "cell_b_end": 0.1227464288166118,
+            "cell_b_next_start": 0.12274642881666864,
+            "cell_b_delta": 5.684341886080802e-14
+          },
+          "LAM_ne [%]": {
+            "cell_a_end": 0.00512201400142942,
+            "cell_a_next_start": 0.00512201400142942,
+            "cell_a_delta": 0.0,
+            "cell_b_end": 0.005201029743474805,
+            "cell_b_next_start": 0.005201029743474805,
+            "cell_b_delta": 0.0
+          },
+          "LAM_pe [%]": {
+            "cell_a_end": -2.842170943040401e-14,
+            "cell_a_next_start": -2.842170943040401e-14,
+            "cell_a_delta": 0.0,
+            "cell_b_end": -2.842170943040401e-14,
+            "cell_b_next_start": -2.842170943040401e-14,
+            "cell_b_delta": 0.0
+          },
+          "Resistance [Ohm]": {
+            "cell_a_end": 14.525574602879157,
+            "cell_a_next_start": 0.0,
+            "cell_a_delta": -14.525574602879157,
+            "cell_b_end": 4.180729486150282,
+            "cell_b_next_start": 0.0,
+            "cell_b_delta": -4.180729486150282
+          },
+          "Loss of capacity to negative SEI [Ah]": {
+            "cell_a_end": 0.009008881169600256,
+            "cell_a_next_start": 0.009008881169600315,
+            "cell_a_delta": 5.898059818321144e-17,
+            "cell_b_end": 0.009147858421549212,
+            "cell_b_next_start": 0.00914785842154926,
+            "cell_b_delta": 4.85722573273506e-17
+          },
+          "Throughput capacity [Ah]": {
+            "cell_a_end": 78.22886054969851,
+            "cell_a_next_start": 78.22886054969851,
+            "cell_a_delta": 0.0,
+            "cell_b_end": 77.63196019580678,
+            "cell_b_next_start": 77.63196019580678,
+            "cell_b_delta": 0.0
+          }
+        }
+      },
+      {
+        "from_full_cycle": 9,
+        "to_full_cycle": 10,
+        "variables": {
+          "Loss of lithium inventory [%]": {
+            "cell_a_end": 0.13532914952281772,
+            "cell_a_next_start": 0.13532914952288877,
+            "cell_a_delta": 7.105427357601002e-14,
+            "cell_b_end": 0.13859402764546758,
+            "cell_b_next_start": 0.138594027645496,
+            "cell_b_delta": 2.842170943040401e-14
+          },
+          "LAM_ne [%]": {
+            "cell_a_end": 0.005734777287329962,
+            "cell_a_next_start": 0.005734777287329962,
+            "cell_a_delta": 0.0,
+            "cell_b_end": 0.0058723827298621245,
+            "cell_b_next_start": 0.0058723827298621245,
+            "cell_b_delta": 0.0
+          },
+          "LAM_pe [%]": {
+            "cell_a_end": -2.842170943040401e-14,
+            "cell_a_next_start": -2.842170943040401e-14,
+            "cell_a_delta": 0.0,
+            "cell_b_end": -2.842170943040401e-14,
+            "cell_b_next_start": -2.842170943040401e-14,
+            "cell_b_delta": 0.0
+          },
+          "Resistance [Ohm]": {
+            "cell_a_end": 4.173399869575112,
+            "cell_a_next_start": 0.0,
+            "cell_a_delta": -4.173399869575112,
+            "cell_b_end": 15.28626647752926,
+            "cell_b_next_start": 0.0,
+            "cell_b_delta": -15.28626647752926
+          },
+          "Loss of capacity to negative SEI [Ah]": {
+            "cell_a_end": 0.010086643086274034,
+            "cell_a_next_start": 0.010086643086274086,
+            "cell_a_delta": 5.204170427930421e-17,
+            "cell_b_end": 0.010328671140155695,
+            "cell_b_next_start": 0.010328671140155751,
+            "cell_b_delta": 5.551115123125783e-17
+          },
+          "Throughput capacity [Ah]": {
+            "cell_a_end": 87.95037939192122,
+            "cell_a_next_start": 87.95037939192122,
+            "cell_a_delta": 0.0,
+            "cell_b_end": 87.41991419314766,
+            "cell_b_next_start": 87.41991419314766,
+            "cell_b_delta": 0.0
+          }
+        }
+      }
+    ],
+    "full_cycle_degradation_trace": [
+      {
+        "full_cycle": 1,
+        "lli_pct": 0.015633576223066825,
+        "lli_pct_unavailable_reason": null,
+        "lam_ne_pct": 0.0006623016671412074,
+        "lam_ne_pct_unavailable_reason": null,
+        "lam_pe_pct": -2.842170943040401e-14,
+        "lam_pe_pct_unavailable_reason": null,
+        "sei_capacity_loss_ah": 0.001164892757966004,
+        "sei_capacity_loss_ah_unavailable_reason": null,
+        "resistance_ohm": 12.08387019116224,
+        "resistance_ohm_unavailable_reason": null,
+        "throughput_capacity_ah": 9.954121755459948,
+        "throughput_capacity_ah_unavailable_reason": null
+      },
+      {
+        "full_cycle": 2,
+        "lli_pct": 0.030753536400894177,
+        "lli_pct_unavailable_reason": null,
+        "lam_ne_pct": 0.0013030278907777415,
+        "lam_ne_pct_unavailable_reason": null,
+        "lam_pe_pct": -2.842170943040401e-14,
+        "lam_pe_pct_unavailable_reason": null,
+        "sei_capacity_loss_ah": 0.0022918374343827135,
+        "sei_capacity_loss_ah_unavailable_reason": null,
+        "resistance_ohm": 8.552636568130417,
+        "resistance_ohm_unavailable_reason": null,
+        "throughput_capacity_ah": 19.61518941215685,
+        "throughput_capacity_ah_unavailable_reason": null
+      },
+      {
+        "full_cycle": 3,
+        "lli_pct": 0.04599484135481191,
+        "lli_pct_unavailable_reason": null,
+        "lam_ne_pct": 0.0019488519947543637,
+        "lam_ne_pct_unavailable_reason": null,
+        "lam_pe_pct": -2.842170943040401e-14,
+        "lam_pe_pct_unavailable_reason": null,
+        "sei_capacity_loss_ah": 0.0034277485442541743,
+        "sei_capacity_loss_ah_unavailable_reason": null,
+        "resistance_ohm": 10.40585170109275,
+        "resistance_ohm_unavailable_reason": null,
+        "throughput_capacity_ah": 29.39175843534133,
+        "throughput_capacity_ah_unavailable_reason": null
+      },
+      {
+        "full_cycle": 4,
+        "lli_pct": 0.06115986319083788,
+        "lli_pct_unavailable_reason": null,
+        "lam_ne_pct": 0.002591471249644428,
+        "lam_ne_pct_unavailable_reason": null,
+        "lam_pe_pct": -2.842170943040401e-14,
+        "lam_pe_pct_unavailable_reason": null,
+        "sei_capacity_loss_ah": 0.004558022788604324,
+        "sei_capacity_loss_ah_unavailable_reason": null,
+        "resistance_ohm": 9.26027796625592,
+        "resistance_ohm_unavailable_reason": null,
+        "throughput_capacity_ah": 39.069232194020444,
+        "throughput_capacity_ah_unavailable_reason": null
+      },
+      {
+        "full_cycle": 5,
+        "lli_pct": 0.07633197570664407,
+        "lli_pct_unavailable_reason": null,
+        "lam_ne_pct": 0.003234388055240345,
+        "lam_ne_pct_unavailable_reason": null,
+        "lam_pe_pct": -2.842170943040401e-14,
+        "lam_pe_pct_unavailable_reason": null,
+        "sei_capacity_loss_ah": 0.005688820381415075,
+        "sei_capacity_loss_ah_unavailable_reason": null,
+        "resistance_ohm": 9.622085360834038,
+        "resistance_ohm_unavailable_reason": null,
+        "throughput_capacity_ah": 48.8283719718989,
+        "throughput_capacity_ah_unavailable_reason": null
+      },
+      {
+        "full_cycle": 6,
+        "lli_pct": 0.091512753171763,
+        "lli_pct_unavailable_reason": null,
+        "lam_ne_pct": 0.0038776685376546993,
+        "lam_ne_pct_unavailable_reason": null,
+        "lam_pe_pct": -2.842170943040401e-14,
+        "lam_pe_pct_unavailable_reason": null,
+        "sei_capacity_loss_ah": 0.0068202576292761986,
+        "sei_capacity_loss_ah_unavailable_reason": null,
+        "resistance_ohm": 9.704750246192228,
+        "resistance_ohm_unavailable_reason": null,
+        "throughput_capacity_ah": 58.51445032649181,
+        "throughput_capacity_ah_unavailable_reason": null
+      },
+      {
+        "full_cycle": 7,
+        "lli_pct": 0.10667869318688616,
+        "lli_pct_unavailable_reason": null,
+        "lam_ne_pct": 0.004520325706529604,
+        "lam_ne_pct_unavailable_reason": null,
+        "lam_pe_pct": -2.842170943040401e-14,
+        "lam_pe_pct_unavailable_reason": null,
+        "sei_capacity_loss_ah": 0.007950598558875466,
+        "sei_capacity_loss_ah_unavailable_reason": null,
+        "resistance_ohm": 9.649025301561872,
+        "resistance_ohm_unavailable_reason": null,
+        "throughput_capacity_ah": 68.26771759261752,
+        "throughput_capacity_ah_unavailable_reason": null
+      },
+      {
+        "full_cycle": 8,
+        "lli_pct": 0.1218098819206972,
+        "lli_pct_unavailable_reason": null,
+        "lam_ne_pct": 0.005161521872452113,
+        "lam_ne_pct_unavailable_reason": null,
+        "lam_pe_pct": -2.842170943040401e-14,
+        "lam_pe_pct_unavailable_reason": null,
+        "sei_capacity_loss_ah": 0.009078369795574734,
+        "sei_capacity_loss_ah_unavailable_reason": null,
+        "resistance_ohm": 9.353152044514719,
+        "resistance_ohm_unavailable_reason": null,
+        "throughput_capacity_ah": 77.93041037275265,
+        "throughput_capacity_ah_unavailable_reason": null
+      },
+      {
+        "full_cycle": 9,
+        "lli_pct": 0.13696158858414265,
+        "lli_pct_unavailable_reason": null,
+        "lam_ne_pct": 0.005803580008596043,
+        "lam_ne_pct_unavailable_reason": null,
+        "lam_pe_pct": -2.842170943040401e-14,
+        "lam_pe_pct_unavailable_reason": null,
+        "sei_capacity_loss_ah": 0.010207657113214865,
+        "sei_capacity_loss_ah_unavailable_reason": null,
+        "resistance_ohm": 9.729833173552187,
+        "resistance_ohm_unavailable_reason": null,
+        "throughput_capacity_ah": 87.68514679253444,
+        "throughput_capacity_ah_unavailable_reason": null
+      },
+      {
+        "full_cycle": 10,
+        "lli_pct": 0.15208290367735344,
+        "lli_pct_unavailable_reason": null,
+        "lam_ne_pct": 0.00644436070559351,
+        "lam_ne_pct_unavailable_reason": null,
+        "lam_pe_pct": -2.842170943040401e-14,
+        "lam_pe_pct_unavailable_reason": null,
+        "sei_capacity_loss_ah": 0.011334697600152573,
+        "sei_capacity_loss_ah_unavailable_reason": null,
+        "resistance_ohm": 9.401101846214708,
+        "resistance_ohm_unavailable_reason": null,
+        "throughput_capacity_ah": 97.34547802461763,
+        "throughput_capacity_ah_unavailable_reason": null
+      }
+    ],
+    "degradation_trend_summary": {
+      "lli_pct": {
+        "initial_value": 0.015633576223066825,
+        "final_value": 0.15208290367735344,
+        "absolute_delta": 0.13644932745428662,
+        "percent_delta": 872.7966365940003,
+        "monotonic": true,
+        "monotonic_direction": "nondecreasing",
+        "max_cycle_to_cycle_delta": 0.015241304953917734,
+        "min_cycle_to_cycle_delta": 0.015119960177827352,
+        "unavailable_count": 0,
+        "unavailable_reasons": []
+      },
+      "lam_ne_pct": {
+        "initial_value": 0.0006623016671412074,
+        "final_value": 0.00644436070559351,
+        "absolute_delta": 0.005782059038452303,
+        "percent_delta": 873.0249862438482,
+        "monotonic": true,
+        "monotonic_direction": "nondecreasing",
+        "max_cycle_to_cycle_delta": 0.0006458241039766222,
+        "min_cycle_to_cycle_delta": 0.0006407262236365341,
+        "unavailable_count": 0,
+        "unavailable_reasons": []
+      },
+      "lam_pe_pct": {
+        "initial_value": -2.842170943040401e-14,
+        "final_value": -2.842170943040401e-14,
+        "absolute_delta": 0.0,
+        "percent_delta": null,
+        "monotonic": true,
+        "monotonic_direction": "constant",
+        "max_cycle_to_cycle_delta": 0.0,
+        "min_cycle_to_cycle_delta": 0.0,
+        "unavailable_count": 0,
+        "unavailable_reasons": []
+      },
+      "sei_capacity_loss_ah": {
+        "initial_value": 0.001164892757966004,
+        "final_value": 0.011334697600152573,
+        "absolute_delta": 0.010169804842186568,
+        "percent_delta": 873.024986432559,
+        "monotonic": true,
+        "monotonic_direction": "nondecreasing",
+        "max_cycle_to_cycle_delta": 0.0011359111098714608,
+        "min_cycle_to_cycle_delta": 0.0011269446764167095,
+        "unavailable_count": 0,
+        "unavailable_reasons": []
+      },
+      "resistance_ohm": {
+        "initial_value": 12.08387019116224,
+        "final_value": 9.401101846214708,
+        "absolute_delta": -2.682768344947533,
+        "percent_delta": -22.201234393510987,
+        "monotonic": false,
+        "monotonic_direction": "nonmonotonic",
+        "max_cycle_to_cycle_delta": 1.8532151329623332,
+        "min_cycle_to_cycle_delta": -3.5312336230318238,
+        "unavailable_count": 0,
+        "unavailable_reasons": []
+      },
+      "throughput_capacity_ah": {
+        "initial_value": 9.954121755459948,
+        "final_value": 97.34547802461763,
+        "absolute_delta": 87.39135626915768,
+        "percent_delta": 877.9414037328058,
+        "monotonic": true,
+        "monotonic_direction": "nondecreasing",
+        "max_cycle_to_cycle_delta": 9.776569023184479,
+        "min_cycle_to_cycle_delta": 9.660331232083195,
+        "unavailable_count": 0,
+        "unavailable_reasons": []
+      }
+    },
+    "degradation_trend_warnings": []
+  },
+  "cycle_rows": [
+    {
+      "cycle_index": 1,
+      "direction": "Discharge",
+      "time_start_s": 60.0,
+      "time_end_s": 18180.0,
+      "duration_s": 18120.0,
+      "start_soc_a_pct": 98.44444444444444,
+      "end_soc_a_pct": 0.0,
+      "delta_soc_a_pct": -98.44444444444444,
+      "start_soc_b_pct": 98.38271604938272,
+      "end_soc_b_pct": 0.0,
+      "delta_soc_b_pct": -98.38271604938272,
+      "throughput_a_ah": 2.953333333333333,
+      "throughput_b_ah": 2.656333333333334,
+      "throughput_pack_ah": 5.6096666666666675,
+      "fcc_estimate_a_ah": 2.9999999999999996,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 99.99999999999999,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 2.499999999999714,
+      "end_vb_v": 2.6319178318328675,
+      "termination_reason": "Cycle 1 (Discharge): Discharge end: at least one cell reached voltage cutoff (2.50 V)"
+    },
+    {
+      "cycle_index": 2,
+      "direction": "Charge",
+      "time_start_s": 18240.0,
+      "time_end_s": 37380.0,
+      "duration_s": 19140.0,
+      "start_soc_a_pct": 0.0,
+      "end_soc_a_pct": 91.74215325298897,
+      "delta_soc_a_pct": 91.74215325298897,
+      "start_soc_b_pct": 0.0,
+      "end_soc_b_pct": 96.52762969898235,
+      "delta_soc_b_pct": 96.52762969898235,
+      "throughput_a_ah": 2.752264597589669,
+      "throughput_b_ah": 2.6062460018725235,
+      "throughput_pack_ah": 5.358510599462193,
+      "fcc_estimate_a_ah": 3.0,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 100.0,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 4.200000000000013,
+      "end_vb_v": 4.17981350394675,
+      "termination_reason": "Cycle 2 (Charge): cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.190V, I_avg_abs=0.2077A)"
+    },
+    {
+      "cycle_index": 3,
+      "direction": "Discharge",
+      "time_start_s": 37440.0,
+      "time_end_s": 54840.0,
+      "duration_s": 17400.0,
+      "start_soc_a_pct": 91.19094372767921,
+      "end_soc_a_pct": 0.0,
+      "delta_soc_a_pct": -91.19094372767921,
+      "start_soc_b_pct": 95.90551682586975,
+      "end_soc_b_pct": 0.0,
+      "delta_soc_b_pct": -95.90551682586975,
+      "throughput_a_ah": 2.735728311830376,
+      "throughput_b_ah": 2.5894489542984833,
+      "throughput_pack_ah": 5.325177266128859,
+      "fcc_estimate_a_ah": 3.0,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 100.0,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 2.499999999999985,
+      "end_vb_v": 2.9206719539664157,
+      "termination_reason": "Cycle 3 (Discharge): Discharge end: at least one cell reached voltage cutoff (2.50 V)"
+    },
+    {
+      "cycle_index": 4,
+      "direction": "Charge",
+      "time_start_s": 54900.0,
+      "time_end_s": 73560.0,
+      "duration_s": 18660.0,
+      "start_soc_a_pct": 0.0,
+      "end_soc_a_pct": 94.52447546587483,
+      "delta_soc_a_pct": 94.52447546587483,
+      "start_soc_b_pct": 0.0,
+      "end_soc_b_pct": 90.89224181186182,
+      "delta_soc_b_pct": 90.89224181186182,
+      "throughput_a_ah": 2.835734263976245,
+      "throughput_b_ah": 2.4540905289202692,
+      "throughput_pack_ah": 5.289824792896514,
+      "fcc_estimate_a_ah": 3.0,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 100.0,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 4.168791438508004,
+      "end_vb_v": 4.200000000000001,
+      "termination_reason": "Cycle 4 (Charge): cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.184V, I_avg_abs=0.3206A)"
+    },
+    {
+      "cycle_index": 5,
+      "direction": "Discharge",
+      "time_start_s": 73620.0,
+      "time_end_s": 91140.0,
+      "duration_s": 17520.0,
+      "start_soc_a_pct": 93.9656365349944,
+      "end_soc_a_pct": 0.0,
+      "delta_soc_a_pct": -93.9656365349944,
+      "start_soc_b_pct": 90.27860605604994,
+      "end_soc_b_pct": 0.0,
+      "delta_soc_b_pct": -90.27860605604994,
+      "throughput_a_ah": 2.818969096049832,
+      "throughput_b_ah": 2.4375223635133483,
+      "throughput_pack_ah": 5.256491459563181,
+      "fcc_estimate_a_ah": 3.0,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 100.0,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 2.570173022611429,
+      "end_vb_v": 2.499999999999763,
+      "termination_reason": "Cycle 5 (Discharge): Discharge end: at least one cell reached voltage cutoff (2.50 V)"
+    },
+    {
+      "cycle_index": 6,
+      "direction": "Charge",
+      "time_start_s": 91200.0,
+      "time_end_s": 110280.0,
+      "duration_s": 19080.0,
+      "start_soc_a_pct": 0.0,
+      "end_soc_a_pct": 91.70536957239233,
+      "delta_soc_a_pct": 91.70536957239233,
+      "start_soc_b_pct": 0.0,
+      "end_soc_b_pct": 95.6197282586317,
+      "delta_soc_b_pct": 95.6197282586317,
+      "throughput_a_ah": 2.75116108717177,
+      "throughput_b_ah": 2.581732662983056,
+      "throughput_pack_ah": 5.332893750154826,
+      "fcc_estimate_a_ah": 3.0000000000000004,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 100.00000000000003,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 4.200000000000001,
+      "end_vb_v": 4.175736447080932,
+      "termination_reason": "Cycle 6 (Charge): cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.188V, I_avg_abs=0.2495A)"
+    },
+    {
+      "cycle_index": 7,
+      "direction": "Discharge",
+      "time_start_s": 110340.0,
+      "time_end_s": 127740.0,
+      "duration_s": 17400.0,
+      "start_soc_a_pct": 91.1533634419999,
+      "end_soc_a_pct": 0.0,
+      "delta_soc_a_pct": -91.1533634419999,
+      "start_soc_b_pct": 94.9985005022776,
+      "end_soc_b_pct": 0.0,
+      "delta_soc_b_pct": -94.9985005022776,
+      "throughput_a_ah": 2.734600903259997,
+      "throughput_b_ah": 2.564959513561495,
+      "throughput_pack_ah": 5.2995604168214925,
+      "fcc_estimate_a_ah": 3.0,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 100.0,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 2.4999999999997646,
+      "end_vb_v": 2.8759828066068795,
+      "termination_reason": "Cycle 7 (Discharge): Discharge end: at least one cell reached voltage cutoff (2.50 V)"
+    },
+    {
+      "cycle_index": 8,
+      "direction": "Charge",
+      "time_start_s": 127800.0,
+      "time_end_s": 146580.0,
+      "duration_s": 18780.0,
+      "start_soc_a_pct": 0.0,
+      "end_soc_a_pct": 95.16597559074323,
+      "delta_soc_a_pct": 95.16597559074323,
+      "start_soc_b_pct": 0.0,
+      "end_soc_b_pct": 90.90409161501248,
+      "delta_soc_b_pct": 90.90409161501248,
+      "throughput_a_ah": 2.854979267722297,
+      "throughput_b_ah": 2.454410473605337,
+      "throughput_pack_ah": 5.309389741327633,
+      "fcc_estimate_a_ah": 3.0,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 100.0,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 4.17188091718109,
+      "end_vb_v": 4.199999999999999,
+      "termination_reason": "Cycle 8 (Charge): cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2890A)"
+    },
+    {
+      "cycle_index": 9,
+      "direction": "Discharge",
+      "time_start_s": 146640.0,
+      "time_end_s": 164160.0,
+      "duration_s": 17520.0,
+      "start_soc_a_pct": 94.60656338446358,
+      "end_soc_a_pct": 0.0,
+      "delta_soc_a_pct": -94.60656338446358,
+      "start_soc_b_pct": 90.2910928318664,
+      "end_soc_b_pct": 0.0,
+      "delta_soc_b_pct": -90.2910928318664,
+      "throughput_a_ah": 2.8381969015339075,
+      "throughput_b_ah": 2.4378595064603927,
+      "throughput_pack_ah": 5.2760564079943,
+      "fcc_estimate_a_ah": 3.0,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 100.0,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 2.625928709602319,
+      "end_vb_v": 2.499999999999763,
+      "termination_reason": "Cycle 9 (Discharge): Discharge end: at least one cell reached voltage cutoff (2.50 V)"
+    },
+    {
+      "cycle_index": 10,
+      "direction": "Charge",
+      "time_start_s": 164220.0,
+      "time_end_s": 183180.0,
+      "duration_s": 18960.0,
+      "start_soc_a_pct": 0.0,
+      "end_soc_a_pct": 91.69192559729102,
+      "delta_soc_a_pct": 91.69192559729102,
+      "start_soc_b_pct": 0.0,
+      "end_soc_b_pct": 95.04768727163606,
+      "delta_soc_b_pct": 95.04768727163606,
+      "throughput_a_ah": 2.7507577679187305,
+      "throughput_b_ah": 2.566287556334174,
+      "throughput_pack_ah": 5.317045324252904,
+      "fcc_estimate_a_ah": 3.0,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 100.0,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 4.199999999999999,
+      "end_vb_v": 4.173202968358,
+      "termination_reason": "Cycle 10 (Charge): cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2755A)"
+    },
+    {
+      "cycle_index": 11,
+      "direction": "Discharge",
+      "time_start_s": 183240.0,
+      "time_end_s": 200640.0,
+      "duration_s": 17400.0,
+      "start_soc_a_pct": 91.13941004249277,
+      "end_soc_a_pct": 0.0,
+      "delta_soc_a_pct": -91.13941004249277,
+      "start_soc_b_pct": 94.42702554239955,
+      "end_soc_b_pct": 0.0,
+      "delta_soc_b_pct": -94.42702554239955,
+      "throughput_a_ah": 2.7341823012747835,
+      "throughput_b_ah": 2.549529689644788,
+      "throughput_pack_ah": 5.2837119909195716,
+      "fcc_estimate_a_ah": 3.0000000000000004,
+      "fcc_estimate_b_ah": 2.7000000000000006,
+      "fcc_estimate_pack_ah": 5.7,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 100.00000000000003,
+      "soh_b_pct": 100.00000000000003,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 2.4999999999997637,
+      "end_vb_v": 2.8424403546054293,
+      "termination_reason": "Cycle 11 (Discharge): Discharge end: at least one cell reached voltage cutoff (2.50 V)"
+    },
+    {
+      "cycle_index": 12,
+      "direction": "Charge",
+      "time_start_s": 200700.0,
+      "time_end_s": 219540.0,
+      "duration_s": 18840.0,
+      "start_soc_a_pct": 0.0,
+      "end_soc_a_pct": 95.50288232975635,
+      "delta_soc_a_pct": 95.50288232975635,
+      "start_soc_b_pct": 0.0,
+      "end_soc_b_pct": 90.91097377193621,
+      "delta_soc_b_pct": 90.91097377193621,
+      "throughput_a_ah": 2.8650864698926903,
+      "throughput_b_ah": 2.454596291842278,
+      "throughput_pack_ah": 5.319682761734969,
+      "fcc_estimate_a_ah": 3.0,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 100.0,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 4.173525079107282,
+      "end_vb_v": 4.200000000000016,
+      "termination_reason": "Cycle 12 (Charge): cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2722A)"
+    },
+    {
+      "cycle_index": 13,
+      "direction": "Discharge",
+      "time_start_s": 219600.0,
+      "time_end_s": 237120.0,
+      "duration_s": 17520.0,
+      "start_soc_a_pct": 94.94316915047466,
+      "end_soc_a_pct": 0.0,
+      "delta_soc_a_pct": -94.94316915047466,
+      "start_soc_b_pct": 90.29830940323686,
+      "end_soc_b_pct": 0.0,
+      "delta_soc_b_pct": -90.29830940323686,
+      "throughput_a_ah": 2.84829507451424,
+      "throughput_b_ah": 2.438054353887395,
+      "throughput_pack_ah": 5.2863494284016355,
+      "fcc_estimate_a_ah": 3.0,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 100.0,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 2.6494384138195555,
+      "end_vb_v": 2.499999999999747,
+      "termination_reason": "Cycle 13 (Discharge): Discharge end: at least one cell reached voltage cutoff (2.50 V)"
+    },
+    {
+      "cycle_index": 14,
+      "direction": "Charge",
+      "time_start_s": 237180.0,
+      "time_end_s": 256140.0,
+      "duration_s": 18960.0,
+      "start_soc_a_pct": 0.0,
+      "end_soc_a_pct": 91.68431531213037,
+      "delta_soc_a_pct": 91.68431531213037,
+      "start_soc_b_pct": 0.0,
+      "end_soc_b_pct": 95.06986468089711,
+      "delta_soc_b_pct": 95.06986468089711,
+      "throughput_a_ah": 2.750529459363911,
+      "throughput_b_ah": 2.566886346384222,
+      "throughput_pack_ah": 5.3174158057481336,
+      "fcc_estimate_a_ah": 3.0,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 100.0,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 4.2,
+      "end_vb_v": 4.17330270204644,
+      "termination_reason": "Cycle 14 (Charge): cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2744A)"
+    },
+    {
+      "cycle_index": 15,
+      "direction": "Discharge",
+      "time_start_s": 256200.0,
+      "time_end_s": 273540.0,
+      "duration_s": 17340.0,
+      "start_soc_a_pct": 91.13182681500238,
+      "end_soc_a_pct": 0.0,
+      "delta_soc_a_pct": -91.13182681500238,
+      "start_soc_b_pct": 94.44917288758252,
+      "end_soc_b_pct": 0.0,
+      "delta_soc_b_pct": -94.44917288758252,
+      "throughput_a_ah": 2.7339548044500717,
+      "throughput_b_ah": 2.5501276679647282,
+      "throughput_pack_ah": 5.2840824724148,
+      "fcc_estimate_a_ah": 3.0000000000000004,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 100.00000000000003,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 2.499999999999658,
+      "end_vb_v": 2.8740441170659974,
+      "termination_reason": "Cycle 15 (Discharge): Discharge end: at least one cell reached voltage cutoff (2.50 V)"
+    },
+    {
+      "cycle_index": 16,
+      "direction": "Charge",
+      "time_start_s": 273600.0,
+      "time_end_s": 292380.0,
+      "duration_s": 18780.0,
+      "start_soc_a_pct": 0.0,
+      "end_soc_a_pct": 95.23955593967642,
+      "delta_soc_a_pct": 95.23955593967642,
+      "start_soc_b_pct": 0.0,
+      "end_soc_b_pct": 90.89711630732542,
+      "delta_soc_b_pct": 90.89711630732542,
+      "throughput_a_ah": 2.857186678190293,
+      "throughput_b_ah": 2.4542221402977864,
+      "throughput_pack_ah": 5.311408818488079,
+      "fcc_estimate_a_ah": 3.0,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 100.0,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 4.172242717312098,
+      "end_vb_v": 4.2,
+      "termination_reason": "Cycle 16 (Charge): cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2853A)"
+    },
+    {
+      "cycle_index": 17,
+      "direction": "Discharge",
+      "time_start_s": 292440.0,
+      "time_end_s": 309960.0,
+      "duration_s": 17520.0,
+      "start_soc_a_pct": 94.68007041086241,
+      "end_soc_a_pct": 0.0,
+      "delta_soc_a_pct": -94.68007041086241,
+      "start_soc_b_pct": 90.28419899366197,
+      "end_soc_b_pct": 0.0,
+      "delta_soc_b_pct": -90.28419899366197,
+      "throughput_a_ah": 2.8404021123258723,
+      "throughput_b_ah": 2.4376733728288738,
+      "throughput_pack_ah": 5.278075485154746,
+      "fcc_estimate_a_ah": 2.9999999999999996,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 99.99999999999999,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 2.6165086821347137,
+      "end_vb_v": 2.499999999999765,
+      "termination_reason": "Cycle 17 (Discharge): Discharge end: at least one cell reached voltage cutoff (2.50 V)"
+    },
+    {
+      "cycle_index": 18,
+      "direction": "Charge",
+      "time_start_s": 310020.0,
+      "time_end_s": 328980.0,
+      "duration_s": 18960.0,
+      "start_soc_a_pct": 0.0,
+      "end_soc_a_pct": 91.68696548140976,
+      "delta_soc_a_pct": 91.68696548140976,
+      "start_soc_b_pct": 0.0,
+      "end_soc_b_pct": 95.13276911439787,
+      "delta_soc_b_pct": 95.13276911439787,
+      "throughput_a_ah": 2.750608964442293,
+      "throughput_b_ah": 2.5685847660887426,
+      "throughput_pack_ah": 5.319193730531035,
+      "fcc_estimate_a_ah": 3.0000000000000004,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 100.00000000000003,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 4.200000000000023,
+      "end_vb_v": 4.173581972831634,
+      "termination_reason": "Cycle 18 (Charge): cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.187V, I_avg_abs=0.2716A)"
+    },
+    {
+      "cycle_index": 19,
+      "direction": "Discharge",
+      "time_start_s": 329040.0,
+      "time_end_s": 346380.0,
+      "duration_s": 17340.0,
+      "start_soc_a_pct": 91.13453190394068,
+      "end_soc_a_pct": 0.0,
+      "delta_soc_a_pct": -91.13453190394068,
+      "start_soc_b_pct": 94.51201629924006,
+      "end_soc_b_pct": 0.0,
+      "delta_soc_b_pct": -94.51201629924006,
+      "throughput_a_ah": 2.7340359571182207,
+      "throughput_b_ah": 2.551824440079482,
+      "throughput_pack_ah": 5.285860397197703,
+      "fcc_estimate_a_ah": 3.0,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 100.0,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 2.4999999999997993,
+      "end_vb_v": 2.8725517287705644,
+      "termination_reason": "Cycle 19 (Discharge): Discharge end: at least one cell reached voltage cutoff (2.50 V)"
+    },
+    {
+      "cycle_index": 20,
+      "direction": "Charge",
+      "time_start_s": 346440.0,
+      "time_end_s": 365220.0,
+      "duration_s": 18780.0,
+      "start_soc_a_pct": 0.0,
+      "end_soc_a_pct": 95.27673805380581,
+      "delta_soc_a_pct": 95.27673805380581,
+      "start_soc_b_pct": 0.0,
+      "end_soc_b_pct": 90.8937842114004,
+      "delta_soc_b_pct": 90.8937842114004,
+      "throughput_a_ah": 2.8583021416141743,
+      "throughput_b_ah": 2.454132173707811,
+      "throughput_pack_ah": 5.312434315321985,
+      "fcc_estimate_a_ah": 3.0,
+      "fcc_estimate_b_ah": 2.7,
+      "fcc_estimate_pack_ah": 5.7,
+      "fcc_estimate_source": "nominal_derived",
+      "soh_a_pct": 100.0,
+      "soh_b_pct": 100.0,
+      "soh_pack_pct": 100.0,
+      "soh_estimate_source": "nominal_derived",
+      "end_va_v": 4.172425724989573,
+      "end_vb_v": 4.2,
+      "termination_reason": "Cycle 20 (Charge): cv_safety_timeout: cv_elapsed=1860s > 1800s (V_avg=4.186V, I_avg_abs=0.2834A)"
+    }
+  ]
+}
