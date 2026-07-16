@@ -718,8 +718,13 @@ def _cycle_end_reason(
     discharge_voltage_only: bool = False,
     charge_voltage_only: bool = False,
     discharge_voltage_cutoff_v: float = _DISCHARGE_VOLTAGE_CUTOFF_V,
+    charge_voltage_limit_v: float = 4.20,
 ) -> str:
-    """Return cycle end reason, or empty string when cycle should continue."""
+    """Return cycle end reason, or empty string when cycle should continue.
+    
+    Added: voltage-limit-aware charge termination to prevent continued CC charge
+    after cells reach the configured max voltage (PyBaMM DFN max voltage event surface).
+    """
     import math
     if is_discharge:
         if not math.isnan(va) and not math.isnan(vb):
@@ -728,6 +733,11 @@ def _cycle_end_reason(
         if (not discharge_voltage_only) and (soc_a <= soc_lower_bound or soc_b <= soc_lower_bound):
             return f"Discharge end: at least one cell reached lower SOC bound ({soc_lower_bound:.1f}%)"
     if not is_discharge:
+        # Charge: check voltage limit first (new behavior)
+        if not math.isnan(va) and not math.isnan(vb):
+            if va >= charge_voltage_limit_v or vb >= charge_voltage_limit_v:
+                v_max = max(va, vb)
+                return f"Charge end: at least one cell reached voltage limit ({charge_voltage_limit_v:.2f} V, max={v_max:.4f}V)"
         if (not charge_voltage_only) and (soc_a >= soc_upper_bound or soc_b >= soc_upper_bound):
             return f"Charge end: at least one cell reached upper SOC bound ({soc_upper_bound:.1f}%)"
     return ""
@@ -880,6 +890,7 @@ def run_simulation(
             discharge_voltage_only=discharge_voltage_only,
             charge_voltage_only=charge_voltage_only,
             discharge_voltage_cutoff_v=runtime_config.discharge_voltage_cutoff_v,
+            charge_voltage_limit_v=runtime_config.charge_voltage_target_v,
         )
         if start_reason:
             result.cycle_reasons.append(
@@ -999,7 +1010,8 @@ def run_simulation(
             cycle_reason = ""
             termination_logged = False
             
-            # Candidate 1: Generic cycle boundary (discharge SOC/voltage, charge SOC)
+            # Candidate 1: Generic cycle boundary (discharge SOC/voltage, charge SOC/voltage)
+            # Added: charge voltage limit to prevent continued CC after max voltage event
             cycle_reason = _cycle_end_reason(
                 is_discharge,
                 soc_a,
@@ -1011,6 +1023,7 @@ def run_simulation(
                 discharge_voltage_only=discharge_voltage_only,
                 charge_voltage_only=charge_voltage_only,
                 discharge_voltage_cutoff_v=runtime_config.discharge_voltage_cutoff_v,
+                charge_voltage_limit_v=runtime_config.charge_voltage_target_v,
             )
             
             # Candidate 2: CV taper termination (charge only, when in CV)
