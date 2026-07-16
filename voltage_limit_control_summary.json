@@ -1,0 +1,19 @@
+{
+  "case_target_4p15_limit_4p20": {
+    "steps": 1578,
+    "stop_reason": "capacity_limit: cv_taper_current: V_avg=4.150V >= 4.15V AND I_avg_abs=0.0050A <= 0.2500A",
+    "cycle_reason": "Cycle 1 (Charge): capacity_limit: cv_taper_current: V_avg=4.150V >= 4.15V AND I_avg_abs=0.0050A <= 0.2500A",
+    "plateau_samples_vmax_gte_4p199_and_charging": 0,
+    "final_vmax_v": 4.150269517018993,
+    "final_ipack_a": -0.009986675722753777
+  },
+  "case_target_4p25_limit_4p20": {
+    "steps": 44,
+    "stop_reason": "max_voltage_reached: Charge end: at least one cell reached voltage limit (4.20 V, max=4.2000V)",
+    "cycle_reason": "Cycle 1 (Charge): max_voltage_reached: Charge end: at least one cell reached voltage limit (4.20 V, max=4.2000V)",
+    "plateau_samples_vmax_gte_4p199_and_charging": 2,
+    "final_vmax_v": 4.200000000000001,
+    "final_ipack_a": -2.0
+  },
+  "trace_csv": "/home/dahong/work/pathsim_playground/voltage_limit_control_trace.csv"
+}
