@@ -13,6 +13,38 @@ from typing import Any, Callable, List
 from pathsim import Simulation
 
 
+UPPER_VOLTAGE_CUTOFF_KEY = "Upper voltage cut-off [V]"
+
+
+def round_up_to_0p01(value: float) -> float:
+    """Round up to the nearest 0.01V."""
+    return math.ceil(float(value) * 100.0) / 100.0
+
+
+def derive_charge_voltage_limit(charge_voltage_target_v: float) -> float:
+    """Derive controller voltage limit as +1% target rounded up to 0.01V."""
+    return round_up_to_0p01(float(charge_voltage_target_v) * 1.01)
+
+
+def derive_upper_voltage_cutoff(charge_voltage_target_v: float) -> float:
+    """Derive PyBaMM upper voltage cut-off from charge target."""
+    return float(charge_voltage_target_v) + 0.10
+
+
+def apply_derived_upper_voltage_cutoff(
+    parameter_overrides: dict[str, float] | None,
+    charge_voltage_target_v: float,
+) -> dict[str, float]:
+    """Return overrides with derived upper cut-off injected when missing.
+
+    Explicit override is always preserved.
+    """
+    out: dict[str, float] = {} if parameter_overrides is None else dict(parameter_overrides)
+    if UPPER_VOLTAGE_CUTOFF_KEY not in out:
+        out[UPPER_VOLTAGE_CUTOFF_KEY] = derive_upper_voltage_cutoff(charge_voltage_target_v)
+    return out
+
+
 @dataclass
 class SimulationResult:
     """Container for traces and termination metadata."""
@@ -42,11 +74,11 @@ class SimulationConfig:
     """Runtime simulation configuration for charge/discharge control limits."""
 
     charge_voltage_target_v: float = 4.15
-    charge_voltage_limit_v: float = 4.20
+    charge_voltage_limit_v: float | None = None
     discharge_voltage_cutoff_v: float = 2.5
     discharge_voltage_limit_v: float | None = None
     cv_entry_v_per_cell: float | None = None
-    safety_max_cell_v: float = 4.2
+    safety_max_cell_v: float | None = None
     cv_taper_current_threshold_a_fraction: float = 0.05
     cv_safety_timeout_s: float = 43200.0
     charge_cv_min_current_a: float = 0.01
@@ -55,9 +87,15 @@ class SimulationConfig:
 
     def __post_init__(self) -> None:
         self.charge_voltage_target_v = float(self.charge_voltage_target_v)
-        self.charge_voltage_limit_v = float(self.charge_voltage_limit_v)
+        if self.charge_voltage_limit_v is None:
+            self.charge_voltage_limit_v = derive_charge_voltage_limit(self.charge_voltage_target_v)
+        else:
+            self.charge_voltage_limit_v = float(self.charge_voltage_limit_v)
         self.discharge_voltage_cutoff_v = float(self.discharge_voltage_cutoff_v)
-        self.safety_max_cell_v = float(self.safety_max_cell_v)
+        if self.safety_max_cell_v is None:
+            self.safety_max_cell_v = float(self.charge_voltage_limit_v)
+        else:
+            self.safety_max_cell_v = float(self.safety_max_cell_v)
         self.cv_taper_current_threshold_a_fraction = float(self.cv_taper_current_threshold_a_fraction)
         self.cv_safety_timeout_s = float(self.cv_safety_timeout_s)
         self.charge_cv_min_current_a = float(self.charge_cv_min_current_a)

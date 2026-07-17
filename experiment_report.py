@@ -372,6 +372,7 @@ class ExperimentReport:
             },
             "configuration": {
                 "charge_voltage_target_v": float(self.sim_config.charge_voltage_target_v),
+                "charge_voltage_limit_v": float(self.sim_config.charge_voltage_limit_v),
                 "discharge_voltage_cutoff_v": float(self.sim_config.discharge_voltage_cutoff_v),
                 "cv_safety_timeout_s": float(self.sim_config.cv_safety_timeout_s),
                 "cv_taper_current_threshold_a_fraction": float(

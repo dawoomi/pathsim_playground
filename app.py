@@ -15,7 +15,12 @@ from cell_model import LookupCellModel
 from pybamm_cell_model import PyBaMMCellModel
 from current_block import CurrentSource
 from parallel_pack_block import ParallelPackBlock
-from simulation_engine import SimulationConfig, run_simulation
+from simulation_engine import (
+    SimulationConfig,
+    apply_derived_upper_voltage_cutoff,
+    derive_charge_voltage_limit,
+    run_simulation,
+)
 from experiment_report import ExperimentReport
 
 
@@ -127,6 +132,8 @@ else:
             f"Note: Max Cycle Time ({max_cycle_time:.0f}s) is lower than CV Safety Timeout ({cv_safety_timeout_s:.0f}s), "
             "so cycle may terminate by max-cycle-time first."
         )
+
+derived_charge_voltage_limit_v = derive_charge_voltage_limit(float(charge_voltage_target_v))
 
 # Display controls should not trigger simulation rerun; they only filter stored results.
 prev_result = st.session_state.get("simulation_result")
@@ -283,17 +290,23 @@ if cell_model_backend == "LookupCellModel":
         soc_dcir_table=cellB_dcir_table,
     )
 else:
+    _preview_overrides = apply_derived_upper_voltage_cutoff(
+        parameter_overrides=None,
+        charge_voltage_target_v=float(charge_voltage_target_v),
+    )
     cellA_preview_model = PyBaMMCellModel(
         capacity_ah=cellA_capacity_ah,
         initial_soc_pct=initial_soc_a_pct,
         resistance_offset_ohm=cellA_resistance,
         parameter_set="Chen2020",
+        parameter_overrides=_preview_overrides,
     )
     cellB_preview_model = PyBaMMCellModel(
         capacity_ah=cellB_capacity_ah,
         initial_soc_pct=initial_soc_b_pct,
         resistance_offset_ohm=cellB_resistance,
         parameter_set="Chen2020",
+        parameter_overrides=_preview_overrides,
     )
 
 initial_total_a_mohm = cellA_preview_model.get_resistance() * 1000.0
@@ -338,18 +351,27 @@ def _build_pack_system(current_sharing_source_mode: str, cell_b_parameter_overri
             soc_dcir_table=cellB_dcir_table,
         )
     else:
+        cell_a_parameter_overrides = apply_derived_upper_voltage_cutoff(
+            parameter_overrides=None,
+            charge_voltage_target_v=float(charge_voltage_target_v),
+        )
+        cell_b_merged_overrides = apply_derived_upper_voltage_cutoff(
+            parameter_overrides=cell_b_parameter_overrides,
+            charge_voltage_target_v=float(charge_voltage_target_v),
+        )
         cellA_model_local = PyBaMMCellModel(
             capacity_ah=cellA_capacity_ah,
             initial_soc_pct=initial_soc_a_pct,
             resistance_offset_ohm=cellA_resistance,
             parameter_set="Chen2020",
+            parameter_overrides=cell_a_parameter_overrides,
         )
         cellB_model_local = PyBaMMCellModel(
             capacity_ah=cellB_capacity_ah,
             initial_soc_pct=initial_soc_b_pct,
             resistance_offset_ohm=cellB_resistance,
             parameter_set="Chen2020",
-            parameter_overrides=cell_b_parameter_overrides,
+            parameter_overrides=cell_b_merged_overrides,
         )
     parallel_pack_local = ParallelPackBlock(
         cell_a=cellA_model_local,
@@ -377,6 +399,8 @@ simulation_signature = {
     "soc_lower_bound": soc_lower_bound,
     "soc_upper_bound": soc_upper_bound,
     "charge_voltage_target_v": charge_voltage_target_v,
+    "charge_voltage_limit_v": derived_charge_voltage_limit_v,
+    "upper_voltage_cutoff_v": float(charge_voltage_target_v) + 0.10,
     "discharge_voltage_cutoff_v": discharge_voltage_cutoff_v,
     "cv_safety_timeout_s": cv_safety_timeout_s,
     "cycle_pattern": cycle_pattern,
@@ -436,8 +460,9 @@ if run_simulation_clicked:
         print(f"Display Mode: {display_mode}")
         runtime_sim_config = SimulationConfig(
             charge_voltage_target_v=float(charge_voltage_target_v),
+            charge_voltage_limit_v=float(derived_charge_voltage_limit_v),
             cv_entry_v_per_cell=float(charge_voltage_target_v),
-            safety_max_cell_v=max(4.2, float(charge_voltage_target_v) + 0.05),
+            safety_max_cell_v=float(derived_charge_voltage_limit_v),
             discharge_voltage_cutoff_v=float(discharge_voltage_cutoff_v),
             cv_safety_timeout_s=float(cv_safety_timeout_s),
         )
@@ -691,6 +716,12 @@ if "experiment_report_markdown" in st.session_state:
                 sim_result=st.session_state["simulation_result"],
                 sim_config=SimulationConfig(
                     charge_voltage_target_v=float(stored_signature.get("charge_voltage_target_v", 4.15)),
+                    charge_voltage_limit_v=float(
+                        stored_signature.get(
+                            "charge_voltage_limit_v",
+                            derive_charge_voltage_limit(float(stored_signature.get("charge_voltage_target_v", 4.15))),
+                        )
+                    ),
                     discharge_voltage_cutoff_v=float(stored_signature.get("discharge_voltage_cutoff_v", 2.5)),
                     cv_safety_timeout_s=float(stored_signature.get("cv_safety_timeout_s", 43200.0)),
                 ),
