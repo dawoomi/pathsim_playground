@@ -487,6 +487,7 @@ if run_simulation_clicked:
                         alternate_charge_discharge=alternate_charge_discharge,
                         soc_lower_bound=soc_lower_bound,
                         soc_upper_bound=soc_upper_bound,
+                        rest_duration_s=1800.0,
                         sim_config=runtime_sim_config,
                     )
                     sharing_compare_packs[sharing_mode] = pack_mode
@@ -511,6 +512,7 @@ if run_simulation_clicked:
                     alternate_charge_discharge=alternate_charge_discharge,
                     soc_lower_bound=soc_lower_bound,
                     soc_upper_bound=soc_upper_bound,
+                    rest_duration_s=1800.0,
                     sim_config=runtime_sim_config,
                 )
             except ValueError as exc:

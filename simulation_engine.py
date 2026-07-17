@@ -826,6 +826,28 @@ def _print_cycle_debug(cycle_idx: int, phase: str, soc_a: float, soc_b: float, d
     )
 
 
+def _run_rest_phase(
+    sim,
+    current_source,
+    parallel_pack,
+    dt: float,
+    rest_duration_s: float,
+    elapsed: float,
+    result: SimulationResult,
+    cycle_idx: int,
+) -> float:
+    """Execute rest phase at 0A for specified duration."""
+    rest_steps = int(rest_duration_s / dt)
+    current_source.current = 0.0
+    print(f"[Cycle {cycle_idx + 1}] Rest phase: {rest_duration_s:.0f}s ({rest_steps} steps)")
+    
+    for _ in range(rest_steps):
+        elapsed = _record_step(sim, parallel_pack, dt, elapsed, result, cycle_index=cycle_idx + 1)
+    
+    print(f"[Cycle {cycle_idx + 1}] Rest phase complete")
+    return elapsed
+
+
 def run_simulation(
     blocks,
     connections,
@@ -844,6 +866,7 @@ def run_simulation(
     charge_policy_params: dict[str, Any] | None = None,
     discharge_voltage_only: bool = False,
     charge_voltage_only: bool = False,
+    rest_duration_s: float = 1800.0,
     sim_config: SimulationConfig | None = None,
 ) -> SimulationResult:
     """
@@ -1144,6 +1167,12 @@ def run_simulation(
         end_soc_a, end_soc_b = _get_current_soc(parallel_pack)
         _print_cycle_debug(cycle_idx, "Cycle End", end_soc_a, end_soc_b, direction)
         result.cycle_reasons.append(f"Cycle {cycle_idx + 1} ({direction}): {cycle_reason}")
+
+        # ===== Rest Phase =====
+        # Insert rest period after each cycle (except on time_limit early exit)
+        if cycle_reason != "time_limit: Max cycle time reached" and rest_duration_s > 0.0:
+            if cycle_idx < event_count_requested - 1:
+                elapsed = _run_rest_phase(sim, current_source, parallel_pack, dt, rest_duration_s, elapsed, result, cycle_idx)
 
         if cycle_reason == "time_limit: Max cycle time reached":
             result.completed_cycles = cycle_idx + 1
