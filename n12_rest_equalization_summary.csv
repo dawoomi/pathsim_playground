@@ -1,0 +1,2 @@
+segment_id,phase,rest_start_time_s,rest_end_time_s,delta_v_start_mv,delta_v_end_mv,abs_delta_v_reduction_mv,ia_mean_a,ib_mean_a,ia_peak_abs_a,ib_peak_abs_a,soc_gap_start_pct,soc_gap_end_pct,equalization_direction_consistent,kcl_peak_abs_a,kvl_a_peak_abs_v,kvl_b_peak_abs_v,wrapper_err_count
+seg1,rest_excitation,10.0,1800.0,10.579728,6.224476,4.355252,0.041576484,-0.041576484,0.082029336,0.082029336,1.983965,0.537124,True,0.000e+00,6.787e-10,6.787e-10,0
