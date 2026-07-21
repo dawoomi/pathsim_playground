@@ -1,0 +1,7 @@
+{
+  "rows": 450,
+  "kcl_max_abs_a": 2.220446049250313e-16,
+  "kvl_a_max_abs_v": 8.881784197001252e-16,
+  "kvl_b_max_abs_v": 8.881784197001252e-16,
+  "wrapper_errors": 0
+}

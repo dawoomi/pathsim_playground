@@ -13,6 +13,38 @@ from typing import Any, Callable, List
 from pathsim import Simulation
 
 
+UPPER_VOLTAGE_CUTOFF_KEY = "Upper voltage cut-off [V]"
+
+
+def round_up_to_0p01(value: float) -> float:
+    """Round up to the nearest 0.01V."""
+    return math.ceil(float(value) * 100.0) / 100.0
+
+
+def derive_charge_voltage_limit(charge_voltage_target_v: float) -> float:
+    """Derive controller voltage limit as +1% target rounded up to 0.01V."""
+    return round_up_to_0p01(float(charge_voltage_target_v) * 1.01)
+
+
+def derive_upper_voltage_cutoff(charge_voltage_target_v: float) -> float:
+    """Derive PyBaMM upper voltage cut-off from charge target."""
+    return float(charge_voltage_target_v) + 0.10
+
+
+def apply_derived_upper_voltage_cutoff(
+    parameter_overrides: dict[str, float] | None,
+    charge_voltage_target_v: float,
+) -> dict[str, float]:
+    """Return overrides with derived upper cut-off injected when missing.
+
+    Explicit override is always preserved.
+    """
+    out: dict[str, float] = {} if parameter_overrides is None else dict(parameter_overrides)
+    if UPPER_VOLTAGE_CUTOFF_KEY not in out:
+        out[UPPER_VOLTAGE_CUTOFF_KEY] = derive_upper_voltage_cutoff(charge_voltage_target_v)
+    return out
+
+
 @dataclass
 class SimulationResult:
     """Container for traces and termination metadata."""
@@ -42,9 +74,11 @@ class SimulationConfig:
     """Runtime simulation configuration for charge/discharge control limits."""
 
     charge_voltage_target_v: float = 4.15
+    charge_voltage_limit_v: float | None = None
     discharge_voltage_cutoff_v: float = 2.5
+    discharge_voltage_limit_v: float | None = None
     cv_entry_v_per_cell: float | None = None
-    safety_max_cell_v: float = 4.2
+    safety_max_cell_v: float | None = None
     cv_taper_current_threshold_a_fraction: float = 0.05
     cv_safety_timeout_s: float = 43200.0
     charge_cv_min_current_a: float = 0.01
@@ -53,8 +87,15 @@ class SimulationConfig:
 
     def __post_init__(self) -> None:
         self.charge_voltage_target_v = float(self.charge_voltage_target_v)
+        if self.charge_voltage_limit_v is None:
+            self.charge_voltage_limit_v = derive_charge_voltage_limit(self.charge_voltage_target_v)
+        else:
+            self.charge_voltage_limit_v = float(self.charge_voltage_limit_v)
         self.discharge_voltage_cutoff_v = float(self.discharge_voltage_cutoff_v)
-        self.safety_max_cell_v = float(self.safety_max_cell_v)
+        if self.safety_max_cell_v is None:
+            self.safety_max_cell_v = float(self.charge_voltage_limit_v)
+        else:
+            self.safety_max_cell_v = float(self.safety_max_cell_v)
         self.cv_taper_current_threshold_a_fraction = float(self.cv_taper_current_threshold_a_fraction)
         self.cv_safety_timeout_s = float(self.cv_safety_timeout_s)
         self.charge_cv_min_current_a = float(self.charge_cv_min_current_a)
@@ -64,6 +105,11 @@ class SimulationConfig:
             self.cv_entry_v_per_cell = self.charge_voltage_target_v
         else:
             self.cv_entry_v_per_cell = float(self.cv_entry_v_per_cell)
+
+        if self.discharge_voltage_limit_v is None:
+            self.discharge_voltage_limit_v = self.discharge_voltage_cutoff_v
+        else:
+            self.discharge_voltage_limit_v = float(self.discharge_voltage_limit_v)
 
         if self.charge_cv_margin_v is None:
             self.charge_cv_margin_v = max(1e-6, self.safety_max_cell_v - self.charge_voltage_target_v)
@@ -692,14 +738,14 @@ def _check_cv_termination(
     # Voltage must reach target first
     if v_avg >= v_target and i_avg_abs <= taper_current_threshold:
         return (
-            "cv_taper_current: "
+            "capacity_limit: cv_taper_current: "
             f"V_avg={v_avg:.3f}V >= {v_target:.2f}V "
             f"AND I_avg_abs={i_avg_abs:.4f}A <= {taper_current_threshold:.4f}A"
         )
 
     if cv_duration_elapsed > cv_safety_timeout_s:
         return (
-            "cv_safety_timeout: "
+            "time_limit: cv_safety_timeout: "
             f"cv_elapsed={cv_duration_elapsed:.0f}s > {cv_safety_timeout_s:.0f}s "
             f"(V_avg={v_avg:.3f}V, I_avg_abs={i_avg_abs:.4f}A)"
         )
@@ -718,18 +764,41 @@ def _cycle_end_reason(
     discharge_voltage_only: bool = False,
     charge_voltage_only: bool = False,
     discharge_voltage_cutoff_v: float = _DISCHARGE_VOLTAGE_CUTOFF_V,
+    charge_voltage_limit_v: float = 4.20,
 ) -> str:
-    """Return cycle end reason, or empty string when cycle should continue."""
+    """Return cycle end reason, or empty string when cycle should continue.
+    
+    Added: voltage-limit-aware charge termination to prevent continued CC charge
+    after cells reach the configured max voltage (PyBaMM DFN max voltage event surface).
+    """
     import math
     if is_discharge:
         if not math.isnan(va) and not math.isnan(vb):
             if va <= discharge_voltage_cutoff_v or vb <= discharge_voltage_cutoff_v:
-                return f"Discharge end: at least one cell reached voltage cutoff ({discharge_voltage_cutoff_v:.2f} V)"
+                v_min = min(va, vb)
+                return (
+                    "min_voltage_reached: Discharge end: at least one cell reached voltage cutoff "
+                    f"({discharge_voltage_cutoff_v:.2f} V, min={v_min:.4f}V)"
+                )
         if (not discharge_voltage_only) and (soc_a <= soc_lower_bound or soc_b <= soc_lower_bound):
-            return f"Discharge end: at least one cell reached lower SOC bound ({soc_lower_bound:.1f}%)"
+            return (
+                "capacity_limit: Discharge end: at least one cell reached lower SOC bound "
+                f"({soc_lower_bound:.1f}%)"
+            )
     if not is_discharge:
+        # Charge: check voltage limit first (new behavior)
+        if not math.isnan(va) and not math.isnan(vb):
+            if va >= charge_voltage_limit_v or vb >= charge_voltage_limit_v:
+                v_max = max(va, vb)
+                return (
+                    "max_voltage_reached: Charge end: at least one cell reached voltage limit "
+                    f"({charge_voltage_limit_v:.2f} V, max={v_max:.4f}V)"
+                )
         if (not charge_voltage_only) and (soc_a >= soc_upper_bound or soc_b >= soc_upper_bound):
-            return f"Charge end: at least one cell reached upper SOC bound ({soc_upper_bound:.1f}%)"
+            return (
+                "capacity_limit: Charge end: at least one cell reached upper SOC bound "
+                f"({soc_upper_bound:.1f}%)"
+            )
     return ""
 
 
@@ -757,6 +826,28 @@ def _print_cycle_debug(cycle_idx: int, phase: str, soc_a: float, soc_b: float, d
     )
 
 
+def _run_rest_phase(
+    sim,
+    current_source,
+    parallel_pack,
+    dt: float,
+    rest_duration_s: float,
+    elapsed: float,
+    result: SimulationResult,
+    cycle_idx: int,
+) -> float:
+    """Execute rest phase at 0A for specified duration."""
+    rest_steps = int(rest_duration_s / dt)
+    current_source.current = 0.0
+    print(f"[Cycle {cycle_idx + 1}] Rest phase: {rest_duration_s:.0f}s ({rest_steps} steps)")
+    
+    for _ in range(rest_steps):
+        elapsed = _record_step(sim, parallel_pack, dt, elapsed, result, cycle_index=cycle_idx + 1)
+    
+    print(f"[Cycle {cycle_idx + 1}] Rest phase complete")
+    return elapsed
+
+
 def run_simulation(
     blocks,
     connections,
@@ -775,6 +866,7 @@ def run_simulation(
     charge_policy_params: dict[str, Any] | None = None,
     discharge_voltage_only: bool = False,
     charge_voltage_only: bool = False,
+    rest_duration_s: float = 1800.0,
     sim_config: SimulationConfig | None = None,
 ) -> SimulationResult:
     """
@@ -879,7 +971,8 @@ def run_simulation(
             soc_upper_bound,
             discharge_voltage_only=discharge_voltage_only,
             charge_voltage_only=charge_voltage_only,
-            discharge_voltage_cutoff_v=runtime_config.discharge_voltage_cutoff_v,
+            discharge_voltage_cutoff_v=runtime_config.discharge_voltage_limit_v,
+            charge_voltage_limit_v=runtime_config.charge_voltage_limit_v,
         )
         if start_reason:
             result.cycle_reasons.append(
@@ -998,20 +1091,28 @@ def run_simulation(
             # Check all termination conditions and build candidates
             cycle_reason = ""
             termination_logged = False
+
+            # Candidate 0: wrapper error detected in Sequence A block update
+            if bool(getattr(parallel_pack, "last_wrapper_err", False)):
+                cycle_reason = "wrapper_error: Sequence A pack wrapper reported error"
+                termination_logged = True
             
-            # Candidate 1: Generic cycle boundary (discharge SOC/voltage, charge SOC)
-            cycle_reason = _cycle_end_reason(
-                is_discharge,
-                soc_a,
-                soc_b,
-                soc_lower_bound,
-                soc_upper_bound,
-                va,
-                vb,
-                discharge_voltage_only=discharge_voltage_only,
-                charge_voltage_only=charge_voltage_only,
-                discharge_voltage_cutoff_v=runtime_config.discharge_voltage_cutoff_v,
-            )
+            # Candidate 1: Generic cycle boundary (discharge SOC/voltage, charge SOC/voltage)
+            # Added: charge voltage limit to prevent continued CC after max voltage event
+            if not cycle_reason:
+                cycle_reason = _cycle_end_reason(
+                    is_discharge,
+                    soc_a,
+                    soc_b,
+                    soc_lower_bound,
+                    soc_upper_bound,
+                    va,
+                    vb,
+                    discharge_voltage_only=discharge_voltage_only,
+                    charge_voltage_only=charge_voltage_only,
+                    discharge_voltage_cutoff_v=runtime_config.discharge_voltage_limit_v,
+                    charge_voltage_limit_v=runtime_config.charge_voltage_limit_v,
+                )
             
             # Candidate 2: CV taper termination (charge only, when in CV)
             if not is_discharge and cv_mode_active:
@@ -1038,7 +1139,7 @@ def run_simulation(
             # Candidate 3: Safety termination (charge only, any phase)
             if not is_discharge and v_max >= runtime_config.safety_max_cell_v:
                 cycle_reason = (
-                    "charge_safety_max_cell_v: "
+                    "max_voltage_reached: charge_safety_max_cell_v: "
                     f"V_max={v_max:.4f}V >= {runtime_config.safety_max_cell_v:.4f}V"
                 )
                 print(
@@ -1061,13 +1162,19 @@ def run_simulation(
                 break
 
         if not cycle_reason:
-            cycle_reason = "Max cycle time reached"
+            cycle_reason = "time_limit: Max cycle time reached"
 
         end_soc_a, end_soc_b = _get_current_soc(parallel_pack)
         _print_cycle_debug(cycle_idx, "Cycle End", end_soc_a, end_soc_b, direction)
         result.cycle_reasons.append(f"Cycle {cycle_idx + 1} ({direction}): {cycle_reason}")
 
-        if cycle_reason == "Max cycle time reached":
+        # ===== Rest Phase =====
+        # Insert rest period after each cycle (except on time_limit early exit)
+        if cycle_reason != "time_limit: Max cycle time reached" and rest_duration_s > 0.0:
+            if cycle_idx < event_count_requested - 1:
+                elapsed = _run_rest_phase(sim, current_source, parallel_pack, dt, rest_duration_s, elapsed, result, cycle_idx)
+
+        if cycle_reason == "time_limit: Max cycle time reached":
             result.completed_cycles = cycle_idx + 1
             result.event_count_executed = result.completed_cycles
             result.full_cycles_completed = (
